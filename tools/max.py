@@ -12,6 +12,21 @@ mesh = body.data
 mesh.name = 'Max • letter jacket and chinstrap'
 mesh.materials[0].name = 'Max • cardinal wool, cream sleeves, auburn hair'
 
+def mustache(x,y,z,feather):
+    # The mouth is 4 mm off the rig centerline. Arch just under the nose,
+    # round the corners and keep the two drops vertical into the jaw band.
+    u = abs(x+4)
+    top = 1607 - 2.3*ramp(8,0,u) - 11*ramp(12,42,u)
+    bottom = 1596 - 4*ramp(16,30,u)
+    # Blend only the corners. The inner edge widens slightly at the jaw.
+    def rounded_min(a,b,radius):
+        return np.minimum(a,b)-np.maximum(0,radius-abs(a-b))**2/(4*radius)
+    outer = rounded_min(top-y,38.5-u,10)
+    inner = rounded_min(bottom-y,28-u-2*ramp(1575,1566,y),6)
+    edge = np.minimum(np.minimum(outer,-inner),y-1562)
+    edge += .42*np.sin(1.9*u+.47*y)+.24*np.cos(1.1*u-.84*y)
+    return ramp(-feather,feather,edge)*ramp(78,88,z)
+
 def pigment(sample,base):
     x,y,z,arm = sample.T
     r,g,b = base.T
@@ -142,9 +157,16 @@ def pigment(sample,base):
     band *= ramp(16,33,z + .48*ax-14)
     whiskers = .023+.56*tone+.018*np.sin(1.31*y+.44*x+.6*z)
     ink(band,auburn(whiskers*.73))
+    # Brush outwards over the upper lip, turning down beside the mouth.
+    # Match the chinstrap at the join without carrying stubble onto the cheeks.
+    sweep = abs(x+4)+.63*(y-1601)*ramp(34,16,abs(x+4))
+    grain = .018*np.sin(1.54*sweep+.3*y)+.011*np.cos(2.37*sweep-.2*y)
+    hair = .052+.155*tone+grain+.022*ramp(1595,1604,y)
+    ink(mustache(x,y,z,1.7)*(1-band),auburn(hair))
     return np.clip(col,0,1)
 
 paint_skin(body,surface,node,pigment)
+relief = mustache(*surface[:,:3].T,4.5)
 for v in mesh.vertices:
     x,y,z,arm = surface[v.index].tolist()
     ax=abs(x)
@@ -169,6 +191,11 @@ for v in mesh.vertices:
         v.co.x += .001*jaw*(.55*ridge-1.1*cheek)*max(-1,min(1,(x+4)/45))
         v.co.y -= .0015*ridge*jaw*smooth(44,96,z)
         v.co.z -= .0015*jaw*smooth(edge+2,edge-9,y)
+        # Lift the trimmed hair off the upper lip, tapering into the
+        # existing chinstrap relief. Keep the lip line and nostrils clear.
+        tuft = relief[v.index]*smooth(1566,1576,y)
+        v.co.y -= .0019*tuft
+        v.co.x += .0009*tuft*(x+4)/33
     # Puff the shoulders, stack the wool above a close ribbed waistband
     # and pinch the cuffs back in before the hand weights begin.
     if 920<y<1190 and ax<202 and z>-122:

@@ -6,6 +6,8 @@ Max wears a cardinal letter jacket with cream sleeves, navy knit, gold piping an
 
 The close crop has a darker auburn tone than Zack’s hair. Its crown sits at 1.780 m in the bind pose, compared with 1.810 m for Nick and Zack. The cheek paint feathers into the temples above the old beard line. Blended normals keep the old ridge from throwing a stripe across the cheek in three-quarter light. The beard follows the jaw to the underside of the chin and stops clear of the throat.
 
+The mustache curves over the upper lip and drops straight into the chinstrap on both sides. The paint and the slight raised contour follow the same outline on the original face mesh. The offline check samples the export along both connections and checks that the cheeks stay clear.
+
 ## Rebuild and inspect
 
 Open [the packed Blender file](../pulp/models/max.blend) for hand edits. [The build script](../tools/max.py) starts from the packed Nick-v2 rig and uses [the shared costume exporter](../tools/survivor_skin.py) to bake UV paint, contact and wear. Make changes to the script for a repeatable rebuild. Regenerating archives the existing pair in the ignored max-history folder. It does not merge manual edits.

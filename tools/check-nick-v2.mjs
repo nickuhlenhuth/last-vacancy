@@ -206,6 +206,11 @@ try {
       for (const [r,g,b] of samples.slice(0,3))
         assert(r>143 && g>75 && r>b+62, 'Max needs clear cheeks: '+[r,g,b])
       for (const [r] of samples.slice(3)) assert(r<122, 'Missing chinstrap: '+r)
+      // Follow each half of the mustache from the lip down into the chinstrap.
+      const hair = await samplePaint([[8,1601,113],[19,1600,109],[28,1597,105],
+        ...[1593,1588,1583,1578,1573,1568].map(y=>[33,y,101])]
+        .map(([x,y,z])=>[side*x-4,y,z]))
+      for (const [r] of hair) assert(r<134, 'Gap between mustache and beard: '+r)
     }
   }
   // The survivors share the thumb UVs. Check the wrist too, where
