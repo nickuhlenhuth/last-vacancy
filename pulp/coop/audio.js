@@ -157,5 +157,8 @@ export function partyAudio(room, iceServers, update) {
     stop()
     for (const call of incoming.values()) end(call, false)
   }
-  return { toggle, enabled, sync, receive, close, get pending() { return !!request } }
+  return { toggle, enabled, sync, receive, close,
+    get pending() { return !!request },
+    get active() { return !!mic || incoming.size > 0 },
+  }
 }

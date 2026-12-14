@@ -28,6 +28,8 @@ The ammo counter shows **loaded / reserve**. Each gun starts with two spare maga
 
 ## Blood spray and sound
 
+[Hear the motel at night](docs/art/motel-ambience.mp3). Gutter drips, rain tapping on metal and cricket calls come and go between thunderclaps. The preview raises the volume and shortens the pauses. In **Pause**, switch **Ambience** off to silence the environment, including thunder, while keeping voices and gameplay sounds.
+
 [Listen to Nick and Zack](docs/art/nick-zack.mp3) trade compliments, yell for help and argue over the honeymoon suite. Their [20 conversations](docs/team-lines.md) play in solo Survival and co-op.
 
 Press **P** or tap **Pause** and switch **Player voice** off to silence recorded survivor dialogue, including nearby teammates. The browser remembers this preference when local storage is available. **M** mutes all playback independently.
@@ -157,4 +159,4 @@ This earlier 2D test has one encounter. For escalating waves, a partner and the 
 
 With Node.js and npm, run `npm ci` and `npm run build`. The latter writes a new standalone **Last Vacancy.html**. Run `npm test` for an offline desktop and touch playthrough with Playwright. It uses installed Chrome on macOS or Playwright Chromium elsewhere. The tests place screenshots in `.test/`.
 
-The [art notes](ART_DIRECTION.md) and [generation prompts](docs/art/prompts.md) record the visual direction and six original images made with built-in OpenAI image generation. The game uses WebP versions in [art](art/). Web Audio plays [local effects](public/audio/manifest.json), including occasional thunder. The rain is visual only. The bundled fonts are Anton, Barlow Condensed and Permanent Marker from Fontsource, with their licenses embedded in the HTML.
+The [art notes](ART_DIRECTION.md) and [generation prompts](docs/art/prompts.md) record the visual direction and six original images made with built-in OpenAI image generation. The game uses WebP versions in [art](art/). Web Audio mixes [local effects](public/audio/manifest.json) with the same intermittent courtyard sounds as Survival. The bundled fonts are Anton, Barlow Condensed and Permanent Marker from Fontsource, with their licenses embedded in the HTML.

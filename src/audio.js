@@ -1,3 +1,5 @@
+import { courtyard } from './ambience.js'
+
 // Decode local one-shots while the art loads. No network or playback permission needed.
 const clips = new Map()
 const levels = {
@@ -121,7 +123,7 @@ function sample(name, stereo, now, rate = 1) {
   }
 }
 
-let ctx, master, noise, casingImpacts, party
+let ctx, master, noise, casingImpacts, party, outdoors
 let muted = false,
   suspended = false
 export function wake() {
@@ -134,6 +136,8 @@ export function wake() {
   master = ctx.createGain()
   effects = ctx.createGain()
   effects.connect(master)
+  outdoors = ctx.createGain()
+  outdoors.connect(effects)
   // Keep the recorded clink and its ringing tail subtle during long bursts.
   casingImpacts = ctx.createGain()
   casingImpacts.gain.value = 0.2
@@ -158,6 +162,58 @@ export function volume(mute, pause = false) {
   if (ctx) party.gain.value = mute ? 0 : 1
 }
 
+// Shared by the illustrated encounter and Survival. Storage can be blocked
+// for a local HTML file, in which case the switch lasts for this session.
+export function soundSwitch(button, changed) {
+  const key = 'last-vacancy-' + button.id
+  let enabled = true
+  try { enabled = localStorage.getItem(key) !== 'off' } catch {}
+  function render() {
+    button.setAttribute('aria-checked', String(enabled))
+    button.querySelector('span').textContent = enabled ? 'On' : 'Off'
+  }
+  button.onclick = () => {
+    enabled = !enabled
+    render()
+    changed(enabled)
+    try { localStorage.setItem(key, enabled ? 'on' : 'off') } catch {}
+  }
+  render()
+  return () => enabled
+}
+
+export function ambience(button) {
+  let level = 1
+  const enabled = soundSwitch(button, on => {
+    if (ctx) outdoors.gain.setTargetAtTime(on ? level : 0, ctx.currentTime, .02)
+  })
+  const kinds = ['drips', 'canopy', 'crickets']
+  let last, wait = 1.6
+  function tick(dt, covered = false, chatting = false) {
+    if (!enabled() || !ctx || muted || suspended) return
+    // Soften even a sound already playing as you move inside or open a mic.
+    const gain = (covered ? .45 : 1) * (chatting ? .5 : 1)
+    if (level !== gain) {
+      level = gain
+      outdoors.gain.setTargetAtTime(level, ctx.currentTime, .08)
+    }
+    wait -= dt
+    if (wait > 0) return
+    // Leave room for dialogue and avoid stacking events in a slow frame.
+    if (voice) { wait = 1; return }
+    const choices = kinds.filter(kind => kind !== last)
+    last = choices[Math.floor(Math.random() * choices.length)]
+    wait = 5 + Math.random() * 6
+    courtyard(ctx, outdoors, noise, last, Math.random() * 1.4 - .7)
+  }
+  function thunder(pan) {
+    if (!enabled()) return
+    wait = Math.max(wait, 3.4)
+    play('thunder', pan)
+  }
+  return { tick, thunder }
+}
+
 export function hearPlayer(track) {
   const stream = new MediaStream([track])
   // Chrome needs a media element to pull remote WebRTC samples into Web
@@ -178,7 +234,7 @@ export function play(type, pan = 0, id = 0, rate = 1) {
   if (!ctx || muted || suspended) return
   const stereo = ctx.createStereoPanner()
   stereo.pan.value = Math.min(1, Math.max(-1, pan))
-  stereo.connect(type === 'brass-fall' ? casingImpacts : effects)
+  stereo.connect(type === 'brass-fall' ? casingImpacts : type === 'thunder' ? outdoors : effects)
   return startEffect(type, stereo, id, rate)
 }
 

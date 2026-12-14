@@ -32,7 +32,15 @@ In **Last Vacancy 3D.html**, let a body hit settle for a second or two. Press **
 
 The [manifest](../public/audio/manifest.json) holds 27 sound prompts, three variations each, with paths, request settings, generation times, byte counts, SHA-256 hashes and the credits reported by ElevenLabs. The six infected sounds are grunts and growls. [Nick’s manifest](../public/audio/nick/manifest.json) holds 84 Neehawk2 recordings. [Zack’s manifest](../public/audio/zack/manifest.json) holds 84 Zayhawk recordings. [The shared dialogue logic](../src/banter.js) remembers what actually played and follows the action for 17 possible callbacks.
 
-[The build](../tools/audio-bank.mjs) includes only verified MP3s. The browser never requests files from ElevenLabs. [Web Audio](../src/audio.js) decodes the samples while the game loads, trims leading quiet during playback, balances levels and avoids consecutive repeats. Rain is visual only. Occasional thunder still plays, and the rising victory notes use the original synthesis. Missing sound effects fall back to synthesis. Missing voice lines are skipped. The mix lowers other sounds during dialogue. The 3D game includes both voices. The illustrated game includes Nick’s 64 solo recordings. The [20 two-person exchanges](team-lines.md) use the same ID for both voices. The [director](../pulp/survival/dialogue.js) picks who speaks first. The [voice controller](../src/player-voice.js) waits for the first take to finish before starting the reply.
+[The build](../tools/audio-bank.mjs) includes only verified MP3s. The browser never requests files from ElevenLabs. [Web Audio](../src/audio.js) decodes the samples while the game loads, trims leading quiet during playback, balances levels and avoids consecutive repeats. The rising victory notes use the original synthesis. Missing sound effects fall back to synthesis. Missing voice lines are skipped. The mix lowers other sounds during dialogue. The 3D game includes both voices. The illustrated game includes Nick’s 64 solo recordings. The [20 two-person exchanges](team-lines.md) use the same ID for both voices. The [director](../pulp/survival/dialogue.js) picks who speaks first. The [voice controller](../src/player-voice.js) waits for the first take to finish before starting the reply.
+
+## Courtyard ambience
+
+[Listen to the three sounds in isolation](art/motel-ambience.mp3). The preview adds 20 dB and shortens the pauses. The game plays the sounds quietly at irregular intervals. **Pause → Ambience** controls these sounds and thunder in both games. The browser saves the setting separately from dialogue when storage is available.
+
+[Web Audio](../src/ambience.js) creates small splashes with a rising pitch, rain taps that excite the same metal panel and brief groups of cricket chirps. Each sound ends after a short echo. The next group starts 5–11 seconds after the last group began, with extra time for thunder or dialogue. In Survival, shelter and open party mics soften the environment.
+
+Run `node tools/check-ambience.mjs` to measure the gaps, playback levels and mute controls in offline Chrome. Add `--preview` to rebuild the listening sample with FFmpeg. The game synthesizes the sounds locally and needs no extra downloads.
 
 ## Loadout sounds
 

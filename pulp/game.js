@@ -1,5 +1,5 @@
 import * as T from 'three'
-import { play, wake, volume } from '../src/audio.js'
+import { ambience, play, wake, volume } from '../src/audio.js'
 import { playerVoice } from '../src/player-voice.js'
 import { rain, effects, glow, star, reticle } from '../src/paint.js'
 import { textures, renderer, u } from './render.js'
@@ -35,6 +35,7 @@ const scene = new T.Scene(),
   cam = new T.PerspectiveCamera(59, 1, 0.035, 125)
 const spray = blood(scene)
 const voice = playerVoice(el('player-voice'))
+const weather = ambience(el('ambience'))
 const hand = new T.Scene(),
   eye = new T.PerspectiveCamera(59, 1, 0.153, 30)
 let survivor, actions, panel
@@ -420,8 +421,9 @@ function tick(dt) {
   if (g.storm <= 0) {
     g.storm = 8 + Math.random() * 6
     g.thunder = 0.38
-    play('thunder', -0.3)
+    weather.thunder(-0.3)
   }
+  if (g.mode === 'playing') weather.tick(dt, run && sheltered(cam.position), run?.team?.audio.active)
   g.thunder = max(0, (g.thunder || 0) - dt)
   if (g.mode === 'playing') walk(dt)
   if (!run) {

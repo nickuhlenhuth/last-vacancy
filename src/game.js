@@ -1,11 +1,12 @@
 import { spawn, advance, setPhase, testHit, load, clamp, rand } from './actors.js'
 import { draw, impact } from './paint.js'
 import { stain } from './blood-canvas.js'
-import { wake, volume, play } from './audio.js'
+import { ambience, wake, volume, play } from './audio.js'
 import { playerVoice } from './player-voice.js'
 
 const el = (id) => document.getElementById(id)
 const nick = playerVoice(el('player-voice'))
+const weather = ambience(el('ambience'))
 const canvas = el('scene')
 const c = canvas.getContext('2d', { alpha: false })
 const keys = new Set()
@@ -206,7 +207,7 @@ function update(dt) {
   if (g.nextStorm <= 0) {
     g.nextStorm = rand(7, 14)
     g.flashTime = 0
-    play('thunder', -0.35)
+    weather.thunder(-0.35)
   }
   g.light = Math.max(
     0,
@@ -215,6 +216,7 @@ function update(dt) {
   )
   if (g.mode !== 'playing') return
   g.time += dt
+  weather.tick(dt)
   if (!g.finish) move(dt)
   for (const a of g.actors) advance(a, g, dt, play, hurt)
   if (g.mode === 'playing') nick.tick(dt, {

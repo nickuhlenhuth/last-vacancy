@@ -444,21 +444,24 @@ h1 {
   margin: 1.7em auto 2em;
   width: 34em;
 }
-#player-voice {
+.sound-settings {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .6em;
+  margin-bottom: 1.2em;
+}
+.sound-settings button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.6em;
-  font-size: max(14px, 1.32em);
+  font-size: max(14px, 1.46em);
   letter-spacing: 0.06em;
   min-height: 2em;
   white-space: nowrap;
 }
-.settings > #player-voice {
-  margin-bottom: 0.85em;
-  font-size: max(15px, 1.55em);
-}
-#player-voice span {
+.sound-settings span {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -468,23 +471,26 @@ h1 {
   transform: skew(-5deg);
   background: #354852;
 }
-#player-voice span::after {
+.sound-settings span::after {
   content: '';
   width: 0.82em;
   height: 0.94em;
   background: currentColor;
 }
-#player-voice[aria-checked='true'] span {
+.sound-settings [aria-checked='true'] span {
   background: var(--yellow);
   color: var(--black);
 }
-#player-voice[aria-checked='false'] span {
+.sound-settings [aria-checked='false'] span {
   flex-direction: row-reverse;
 }
 @media (pointer: coarse) {
-  #player-voice {
+  .sound-settings button {
     min-height: 40px;
   }
+}
+@media (max-width: 360px) {
+  .sound-settings button {font-size: 12px; gap: .35em}
 }
 #colors,
 .shortcuts,

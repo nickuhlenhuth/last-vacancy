@@ -92,8 +92,7 @@ body:not([data-mode='playing']) :is(#stance, #reload) {
 }
 .sensitivity {
   white-space: nowrap;
-  gap: 1.9em;
-  margin-bottom: 1.75em;
+  margin-bottom: .55em;
 }
 .sensitivity label {
   min-width: 0;

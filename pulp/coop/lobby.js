@@ -91,7 +91,7 @@ export function multiplayer(options) {
     room = connect(code, {
       lobby, start: launch, error: quit,
       audio: message => {
-        options.voice.party(room.roster.some(p => room.audio.enabled(p.id)))
+        options.voice.party(room.audio.active)
         showMics(room, message)
       },
       data: (id, message) => run.team?.receive(id, message),
