@@ -34,28 +34,43 @@ function shuffleBag(choices, random) {
 export function courtyardSchedule(random = Math.random) {
   const gust = shuffleBag(Object.keys(winds), random)
   const nearby = shuffleBag(['drips', 'canopy', 'crickets'], random)
-  const distant = ['moan', 'horn', 'moan', 'car']
-  let next = Math.floor(random() * 2)
-  let wind = 1.6, other = Infinity, quiet = 0, far = true
+  let time = 0, quietUntil = 0
+  let wind = 1.6, windBy = 4, previousWind = Infinity
+  let traffic = Infinity, trafficBy = Infinity
+  let other = Infinity, otherBy = Infinity
+  let honk = random() < .5, moan = true
   function tick(dt, speaking) {
-    wind -= dt
-    other -= dt
-    quiet -= dt
-    if (speaking || quiet > 0) return
-    if (wind <= 0) {
-      // Bias toward 10–12 seconds, with occasional gaps up to 16.
-      wind = 10 + 6 * random() ** 2.5
-      other = 5 + random() * (wind - 10)
+    time += dt
+    const busy = speaking || time < quietUntil
+    if (time >= wind && (!busy || time >= windBy)) {
+      // A moan and a horn each recur every two gusts. Cap that span at
+      // 28s, leaving room for timing variation and the onset of the horn.
+      windBy = Math.min(time + 16, previousWind + 28)
+      previousWind = time
+      wind = time + 11 + (windBy - time - 11) * random() ** 3
+
+      // Stagger the car and the next courtyard sound with quiet gaps.
+      // Speech and thunder can defer a sound only to the end of its window.
+      const slack = Math.min(.6, (wind - time - 11) / 3)
+      trafficBy = time + 3.5 + slack
+      traffic = time + 3.5 + random() * slack
+      otherBy = trafficBy + 4 + slack
+      other = trafficBy + 4 + random() * slack
       return gust()
     }
-    // Leave the space empty when thunder or speech ran too close to a gust.
-    if (other > 0 || wind < 4.5) return
-    other = Infinity
-    const kind = far ? distant[next++ % distant.length] : nearby()
-    far = !far
-    return kind
+    if (time >= traffic && (!busy || time >= trafficBy)) {
+      traffic = Infinity
+      honk = !honk
+      return honk ? 'horn' : 'car'
+    }
+    if (time >= other && (!busy || time >= otherBy)) {
+      other = Infinity
+      const kind = moan ? 'moan' : busy ? undefined : nearby()
+      moan = !moan
+      return kind
+    }
   }
-  return { tick, thunder() { quiet = 3 } }
+  return { tick, thunder() { quietUntil = time + 3 } }
 }
 
 // Each sound has a finite end, including its reflections.

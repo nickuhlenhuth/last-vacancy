@@ -26,6 +26,37 @@ assert(Math.min(...gaps) >= 10 && Math.max(...gaps) <= 16.02)
 assert(gaps.some(n => n >= 15) && gaps.filter(n => n < 12).length > gaps.length / 2)
 console.log('Gusts per hour', gusts.length, 'mean interval', 3600 / gusts.length)
 
+// Include the wait for the first cue and stress the deadlines even when
+// dialogue occupies every available gap. The horn itself starts .62–1.12s
+// into a pass, so leave half a second for its variable onset.
+for (const mode of ['Survival', 'illustrated', 'continuous speech']) {
+  const random = () => (seed = seed * 16807 % 2147483647) / 2147483647
+  const clock = courtyardSchedule(random)
+  const last = { moan:0, car:0, horn:0 }, longest = { ...last }
+  let storm = mode === 'illustrated' ? 2.9 : 5.8, time = 0, lastPass
+  while (time < 3600) {
+    const dt = .01 + random() * .054
+    time += dt
+    if (time >= storm) {
+      storm = time + (mode === 'illustrated' ? 7 + random() * 7 : 8 + random() * 6)
+      clock.thunder()
+    }
+    const kind = clock.tick(dt, mode === 'continuous speech' || time % 9 < 2)
+    if (kind in last) {
+      longest[kind] = Math.max(longest[kind], time - last[kind])
+      last[kind] = time
+      if (kind !== 'moan') {
+        assert.notEqual(kind, lastPass)
+        lastPass = kind
+      }
+    }
+    for (const name of Object.keys(last))
+      assert(time - last[name] <= 30, mode + ' missed ' + name)
+  }
+  assert(longest.horn <= 29.5 && longest.moan <= 30 && longest.car <= 30)
+  console.log(mode, 'longest gaps in seconds', longest)
+}
+
 const delayed = courtyardSchedule()
 delayed.thunder()
 assert.equal(delayed.tick(2.9, false), undefined)
@@ -63,7 +94,7 @@ async function render(mode) {
     audio.wake()
     if (mode === 'off') { button.click(); weather.thunder(0) }
     if (mode === 'mute') audio.volume(true)
-    for (let frame = 0; frame < seconds * 60 && kinds.length < 14; frame++) {
+    for (let frame = 0; frame < seconds * 60 && kinds.length < 18; frame++) {
       clock = frame / 60
       const kind = weather.tick(1 / 60, mode === 'covered', mode === 'chat')
       if (kind) kinds.push(kind)
@@ -106,15 +137,15 @@ async function render(mode) {
 try {
   const { events, peak, data, growls } = await render('outside')
   console.table(events)
-  assert.equal(events.length, 14)
+  assert.equal(events.length, 18)
   assert(peak < .095)
   assert.equal(growls, events.filter(e => e.kind === 'moan').length)
   assert.deepEqual(new Set(events.map(e => e.kind)), new Set([...winds, 'moan', 'car', 'horn', 'crickets', 'drips', 'canopy']))
   for (const [i,event] of events.entries()) {
     assert(event.peak > .003 && event.end - event.start < 3)
-    assert.equal(winds.includes(event.kind), i % 2 === 0)
+    assert.equal(winds.includes(event.kind), i % 3 === 0)
     if (winds.includes(event.kind)) assert(event.end - event.start > 1.3 && event.peak > .018)
-    if (i) assert(event.start - events[i-1].end > 2)
+    if (i) assert(event.start - events[i-1].end > 1)
   }
   for (const [mode, factor] of [['covered',.45],['chat',.5],['off',0],['mute',0]]) {
     const result = await render(mode)

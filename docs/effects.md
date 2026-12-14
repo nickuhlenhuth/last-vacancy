@@ -38,11 +38,13 @@ The [manifest](../public/audio/manifest.json) holds 27 sound prompts, three vari
 
 [Listen to the motel at night](art/motel-ambience.mp3). The preview plays each sound once, adds 20 dB and shortens the pauses. **Pause → Ambience** controls these sounds and thunder in both games. The browser saves the setting separately from dialogue when storage is available.
 
-[Web Audio](../src/ambience.js) shuffles a light breeze, a low rolling gust, a whistle past the eaves and a double gust. Each plays once before the next shuffle, with no consecutive repeats. The first gust starts about 1.6 seconds into play. The next gust comes 10–16 seconds later, most often after 10–12 seconds. Thunder or dialogue can delay it. Every gust fades to silence.
+[Web Audio](../src/ambience.js) shuffles a light breeze, a low rolling gust, a whistle past the eaves and a double gust. Each plays once before the next shuffle, with no consecutive repeats. The first gust starts about 1.6 seconds into play. Gusts typically come 11–12 seconds apart, with longer gaps up to 16 seconds. Every gust fades to silence.
 
-Between gusts, you may hear gutter drips, rain on metal, crickets or distant activity. For the zombie moan, the game layers a slowed recording from the [infected growls](../public/audio/infected/) over a wavering vowel. Passing cars shift in pitch and direction, with a two-tone honk on alternate passes. Filtering and longer echoes place these sounds beyond the courtyard. In Survival, shelter and open party mics soften the environment.
+A car passes between gusts, with a two-tone honk on alternate passes. Distant zombie moans and horns each recur about every 25 seconds. Thunder and dialogue can shift the timing, but each sound returns within 30 seconds of active play with ambience on. Gutter drips, rain on metal and crickets fill some of the quieter gaps.
 
-Run `node tools/check-ambience.mjs` to check an hour of wind timing and measure the gaps, playback levels and mute controls in offline Chrome. Add `--preview` to rebuild the listening sample with FFmpeg. All sounds work offline.
+For the zombie moan, the game layers a slowed recording from the [infected growls](../public/audio/infected/) over a wavering vowel. Passing cars shift in pitch and direction. Filtering and longer echoes place these sounds beyond the courtyard. In Survival, shelter and open party mics soften the environment.
+
+Run `node tools/check-ambience.mjs` to simulate an hour of timing under different speech and thunder conditions and measure gaps, playback levels and mute controls in offline Chrome. Add `--preview` to rebuild the listening sample with FFmpeg. All sounds work offline.
 
 ## Loadout sounds
 
