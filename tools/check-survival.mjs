@@ -257,14 +257,17 @@ async function desktop() {
     if (sprint) await page.keyboard.up('Shift')
     return result
   }
-  // Collect the nearest bills by walking through their final resting positions.
+  // Keep the trip to the register on the ground. An upstairs arrival
+  // can now leave a bill on the balcony, beyond a straight walk.
   await walk(0.45, 2.9)
   for (let i = 0; i < 5; i++) {
     const run = await state()
     if (!run.drops.length || run.cash >= 80) break
     const [px, , pz] = (await lot()).position
     const dist = ([x, , z]) => Math.hypot(x - px, z - pz)
-    const [x, , z] = run.drops.sort((a, b) => dist(a) - dist(b))[0]
+    const nearest = run.drops.filter(([,y])=>y<1.25).sort((a, b) => dist(a) - dist(b))[0]
+    if (!nearest) break
+    const [x, , z] = nearest
     await walk(x, z)
   }
   const money = await state()

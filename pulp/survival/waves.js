@@ -1,12 +1,11 @@
 import * as T from 'three'
 import { play } from '../../src/audio.js'
 import { u } from '../render.js'
-import { deck, flights, stairAt, wings } from '../motel/layout.js'
+import { deck, flights, openRooms, stairAt, wings } from '../motel/layout.js'
 
 export const waveSize = wave => 6 + (wave - 1) * 3
 
-// Stagger arrivals around the edges, keeping the first pack in view from
-// check-in. Only reuse a rig once its fall has retired from Rapier.
+// Keep the opening pair and first runner in view from check-in.
 const arrivals = [
   [-2.3, -1.7],
   [1.1, -2.8],
@@ -26,6 +25,15 @@ const arrivals = [
   [-11.95, 3.2],
   [7.5, -1.3],
 ].map(([x, z]) => new T.Vector3(x, 0, z))
+// The clear aisle behind each room pickup leads straight to the balcony.
+// In door order the four open upstairs rooms alternate between wings.
+const upstairs = openRooms.filter(r => r.floor === 1)
+  .sort((a,b) => a.door - b.door)
+  .map(({x, side, y, door, yaw}) => ({
+    spot: new T.Vector3(x + side * 3.2, y, door),
+    exit: new T.Vector3(x, y, door),
+    yaw,
+  }))
 const types = {
   limp: [0.74, 0.82, 0.86],
   stalk: [1.09, 1, 1],
@@ -57,7 +65,7 @@ function flank(a, target, actors) {
 }
 
 export function waves({ run, g, player, actors, nav, ally, hurt }) {
-  let remaining, next, cursor, pack
+  let remaining, next, cursor, pack, roomCursor
   let lastStep
   function crowdSound(type, pan, voice) {
     if (type === 'step') {
@@ -75,9 +83,22 @@ export function waves({ run, g, player, actors, nav, ally, hurt }) {
   function reset() {
     for (const a of actors) park(a)
     cursor = 0
+    roomCursor = null
     lastStep = -1
   }
+  function clear(p) {
+    if (run.team ? run.team.members.some(m => m.hero.hp && p.distanceTo(m.body) < 4.2)
+      : p.distanceTo(player) < 5.5 || p.distanceTo(ally.state.body) < 3.4) return false
+    return !actors.some(other => other.hp && p.distanceTo(other.body) < 1.5)
+  }
+  function nextRoom() {
+    for (let k = 0; k < upstairs.length; k++) {
+      const room = upstairs[roomCursor++ % upstairs.length]
+      if (clear(room.spot) && clear(room.exit)) return room
+    }
+  }
   function spawn() {
+    // Only reuse a rig once its fall has retired from Rapier.
     let a
     for (let n = 0; n < actors.length; n++) {
       const actor = actors[cursor++ % actors.length]
@@ -91,14 +112,14 @@ export function waves({ run, g, player, actors, nav, ally, hurt }) {
     const i = total - remaining
     const first = wave === 1
     const start = first ? i : 6 + ((pack + i * 7) % 11)
-    let spot
-    for (let k = 0; k < arrivals.length; k++) {
+    // Use an existing wave slot. If all rooms are occupied, keep the
+    // normal arrival cadence by falling back to the courtyard.
+    const upstairsSlot = first ? i === 2 : i % 4 === 3
+    const room = upstairsSlot ? nextRoom() : null
+    let spot = room?.spot
+    for (let k = 0; !spot && k < arrivals.length; k++) {
       const p = arrivals[(start + k) % arrivals.length]
-      if (run.team ? run.team.members.some(m => m.hero.hp && p.distanceTo(m.body) < 4.2)
-        : p.distanceTo(player) < 5.5 || p.distanceTo(ally.state.body) < 3.4) continue
-      if (actors.some((other) => other.hp && p.distanceTo(other.body) < 1.5)) continue
-      spot = p
-      break
+      if (clear(p)) spot = p
     }
     if (!spot) return false
     a.reset(wave)
@@ -107,7 +128,7 @@ export function waves({ run, g, player, actors, nav, ally, hurt }) {
     a.root.visible = true
     a.body.copy(spot)
     nav.constrain(a.body, a)
-    a.root.rotation.y = Math.atan2(player.x - spot.x, player.z - spot.z)
+    a.root.rotation.y = room?.yaw ?? Math.atan2(player.x - spot.x, player.z - spot.z)
     const roll = first ? [0.96, 0.54, 0.84, 0.12, 0.5, 0.9][i] : Math.random()
     a.gait = roll < Math.min(0.57, 0.11 + wave * 0.06) ? 'rush' : roll > 0.78 ? 'limp' : 'stalk'
     const [speed, temper, strideScale] = types[a.gait]
@@ -128,7 +149,9 @@ export function waves({ run, g, player, actors, nav, ally, hurt }) {
     run.phase = 'horde'
     run.unhurt = true
     run.total = run.left = remaining = waveSize(run.wave)
-    pack = Math.floor(Math.random() * 11)
+    const roll = Math.random()
+    pack = Math.floor(roll * 11)
+    roomCursor ??= Math.floor(roll * upstairs.length)
     const count = run.wave === 1 ? 4 : Math.min(3 + run.wave, 8)
     for (let i = 0; i < count; i++) spawn()
     next = run.wave === 1 ? 3.4 : 1.4

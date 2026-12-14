@@ -223,13 +223,67 @@ try {
   async function soloWave() {
     await key('t')
     await key('Enter')
-    assert.equal((await frame(5)).barrier,0)
+    await frame(4.99)
+    // Use the same first room for the scripted walks. A random occupant
+    // of 202 or 212 can physically block the route under test.
     await page.evaluate(()=>{
+      const random=Math.random
+      try {
+        Math.random=()=>.375
+        stepRun(.01)
+      } finally { Math.random=random }
       const {run}=profileLot
       run.ally.dead=true
       run.ally.hp=0
     })
+    assert.equal((await frame()).barrier,0)
   }
+  // Advance only the opening pack of each wave. The first four packs
+  // have one upstairs slot each, and the fifth has two.
+  await soloWave()
+  const upper = openRooms.filter(r=>r.floor===1)
+  const visited = new Set()
+  let firstRoom
+  for (let wave=1;wave<=5;wave++) {
+    if (wave>1) await page.evaluate(room=>{
+      const {run,player}=profileLot
+      if (room) player.set(room.x,room.y,room.door)
+      run.phase='break'
+      run.wait=.01
+      stepRun(.01)
+    },wave===5 ? firstRoom : null)
+    const state=await frame()
+    assert.equal(state.left,6+3*(wave-1))
+    assert.equal(state.live.length,wave+3)
+    const upstairs=state.live.filter(a=>a[3][1]===deck)
+    assert.equal(upstairs.length,wave===5 ? 2 : 1)
+    const rooms=upstairs.map(([,,,[x,,z]])=>{
+      const room=upper.find(r=>(x-r.x)*r.side>0 && (x-r.x)*r.side<4 && Math.abs(z-r.door)<.5)
+      assert(room,'Upstairs arrival outside a usable room')
+      return room
+    })
+    if (wave===5) {
+      assert.equal(new Set(rooms).size,2)
+      assert(!rooms.includes(firstRoom),'Spawned at a guarded doorway')
+      break
+    }
+    // Follow the actual rig through its door without advancing the next
+    // batch of reinforcements or allowing the partner to interfere.
+    const [room]=rooms
+    firstRoom ??= room
+    visited.add(room.number)
+    const exit=await page.evaluate(room=>{
+      const {actors,player,nav}=profileLot
+      const a=actors.find(a=>a.hp && a.body.y===room.y)
+      for(let i=0;i<600 && (a.body.x-room.x)*room.side>0;i++)
+        a.tick(1/60,player,true,nav,()=>{},()=>{})
+      return a.body.toArray()
+    },room)
+    assert((exit[0]-room.x)*room.side<=0 && exit[1]===deck && Math.abs(exit[2]-room.door)<.84,
+      'Blocked exit from '+room.number)
+  }
+  assert.deepEqual(visited,new Set(upper.map(r=>r.number)))
+  console.log('Upstairs spawns, clear doorways and room exits passed', [...visited])
   await soloWave()
   await climb(east,gate)
   await walk(10.27,-8.155)
