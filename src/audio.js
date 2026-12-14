@@ -1,4 +1,4 @@
-import { courtyard } from './ambience.js'
+import { courtyard, courtyardSchedule } from './ambience.js'
 
 // Decode local one-shots while the art loads. No network or playback permission needed.
 const clips = new Map()
@@ -188,8 +188,7 @@ export function ambience(button) {
   const enabled = soundSwitch(button, on => {
     if (ctx) outdoors.gain.setTargetAtTime(on ? level : 0, ctx.currentTime, .02)
   })
-  const kinds = ['drips', 'canopy', 'crickets', 'wind']
-  let last, wait = 1.6
+  const schedule = courtyardSchedule()
   function tick(dt, covered = false, chatting = false) {
     if (!enabled() || !ctx || muted || suspended) return
     // Soften even a sound already playing as you move inside or open a mic.
@@ -198,18 +197,14 @@ export function ambience(button) {
       level = gain
       outdoors.gain.setTargetAtTime(level, ctx.currentTime, .08)
     }
-    wait -= dt
-    if (wait > 0) return
-    // Leave room for dialogue and avoid stacking events in a slow frame.
-    if (voice) { wait = 1; return }
-    const choices = kinds.filter(kind => kind !== last)
-    last = choices[Math.floor(Math.random() * choices.length)]
-    wait = 5 + Math.random() * 6
-    courtyard(ctx, outdoors, noise, last, Math.random() * 1.4 - .7)
+    const kind = schedule.tick(dt, !!voice)
+    if (!kind) return
+    courtyard(ctx, outdoors, noise, kind, Math.random() * 1.4 - .7, clips.get('growl'))
+    return kind
   }
   function thunder(pan) {
     if (!enabled()) return
-    wait = Math.max(wait, 3.4)
+    schedule.thunder()
     play('thunder', pan)
   }
   return { tick, thunder }

@@ -36,11 +36,13 @@ The [manifest](../public/audio/manifest.json) holds 27 sound prompts, three vari
 
 ## Courtyard ambience
 
-[Listen to the wind, gutter drips, crickets and rain on metal](art/motel-ambience.mp3). The preview adds 20 dB and shortens the pauses. The game plays the sounds quietly at irregular intervals. **Pause → Ambience** controls these sounds and thunder in both games. The browser saves the setting separately from dialogue when storage is available.
+[Listen to the motel at night](art/motel-ambience.mp3). The preview plays each sound once, adds 20 dB and shortens the pauses. **Pause → Ambience** controls these sounds and thunder in both games. The browser saves the setting separately from dialogue when storage is available.
 
-[Web Audio](../src/ambience.js) creates small splashes with a rising pitch, rain taps that excite the same metal panel and brief groups of cricket chirps. Occasional gusts drift across the courtyard for 1.6–2.25 seconds and fade to silence. Each sound ends after a short echo. The next group starts 5–11 seconds after the last group began, with extra time for thunder or dialogue. In Survival, shelter and open party mics soften the environment.
+[Web Audio](../src/ambience.js) shuffles a light breeze, a low rolling gust, a whistle past the eaves and a double gust. Each plays once before the next shuffle, with no consecutive repeats. The first gust starts about 1.6 seconds into play. The next gust comes 10–16 seconds later, most often after 10–12 seconds. Thunder or dialogue can delay it. Every gust fades to silence.
 
-Run `node tools/check-ambience.mjs` to measure the gaps, playback levels and mute controls in offline Chrome. Add `--preview` to rebuild the listening sample with FFmpeg. The game synthesizes the sounds locally and needs no extra downloads.
+Between gusts, you may hear gutter drips, rain on metal, crickets or distant activity. For the zombie moan, the game layers a slowed recording from the [infected growls](../public/audio/infected/) over a wavering vowel. Passing cars shift in pitch and direction, with a two-tone honk on alternate passes. Filtering and longer echoes place these sounds beyond the courtyard. In Survival, shelter and open party mics soften the environment.
+
+Run `node tools/check-ambience.mjs` to check an hour of wind timing and measure the gaps, playback levels and mute controls in offline Chrome. Add `--preview` to rebuild the listening sample with FFmpeg. All sounds work offline.
 
 ## Loadout sounds
 
