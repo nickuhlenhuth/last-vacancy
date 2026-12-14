@@ -134,3 +134,71 @@
   .in-room #game .check-in {margin-bottom:4em}
   .in-room #game .turn-hint {display:none}
 }
+
+/* Keep the live mic visible and reachable in the shop, settings and rematch. */
+body:not(.in-room) :is(#party-audio, #mic-binding),
+.in-room #camera-binding {display:none}
+#party-audio {
+  position:absolute;
+  z-index:6;
+  top:calc(var(--pad) + env(safe-area-inset-top));
+  right:calc(var(--pad) + env(safe-area-inset-right));
+  font-size:clamp(14px,calc(17 * var(--u)),23px);
+}
+.in-room[data-mode=ready] #party-audio {
+  margin-right:calc(max(37px,44 * var(--u)) * 2 + 1.5em);
+}
+.in-room[data-mode=playing] #party-audio {
+  margin-top:calc(max(37px,44 * var(--u)) + .75em);
+}
+#mic {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:.38em;
+  height:max(36px,2.35em);
+  padding:0 .7em;
+  letter-spacing:.05em;
+  transform:skew(-4deg) rotate(1deg);
+}
+#mic:hover {color:var(--yellow)}
+#mic[aria-pressed=true] {color:#74ffdc;--paint:#0d2428}
+#mic kbd {font:inherit;color:var(--yellow);border:1px solid;padding:0 .24em}
+.mic-icon {width:1.23em;height:1.23em;vertical-align:-.23em;fill:#9ab1ba}
+.mic-icon path+path {fill:#ff815e;stroke:#091220;stroke-width:1.6;paint-order:stroke}
+.mic-icon.live {fill:#74ffdc}
+.mic-icon.live path+path {display:none}
+:is(#party,#team-name) .mic-icon {margin-left:.3em}
+#team-name .mic-icon {font-size:.62em;vertical-align:.02em}
+#partner .mic-icon {margin-right:.38em}
+#mic-note:not(:empty) {
+  position:absolute;
+  top:calc(100% + .7em);
+  right:0;
+  width:max-content;
+  max-width:min(20em,80vw);
+  background:var(--black);
+  padding:.55em .8em;
+  color:var(--yellow);
+  border-left:.24em solid;
+  pointer-events:none;
+}
+[data-mode=ready] #mic-note {right:-4em}
+@media(max-width:610px) {
+  .in-room[data-mode=ready] #party-audio {margin-right:74px}
+  .in-room[data-mode=playing] #party-audio {margin-top:0;right:12px}
+  .in-room[data-mode=playing] #tools {right:50px}
+  .in-room #chapter {left:calc(50% - 27px)}
+  [data-mode=playing] #mic {width:34px;height:34px;padding:0}
+  [data-mode=playing] #mic :is(kbd,span) {display:none}
+  [data-mode=ready] #mic {padding:0 .35em}
+}
+@media(max-width:369px) {
+  .in-room #tally {font-size:18px;left:10px}
+  .in-room #chapter {font-size:12px;left:calc(50% - 32px)}
+  .in-room[data-mode=playing] #tools {gap:2px;right:47px}
+  .in-room[data-mode=playing] #party-audio {right:8px}
+}
+@media(pointer:coarse) {
+  #mic kbd {display:none}
+}

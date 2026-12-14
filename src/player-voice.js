@@ -10,11 +10,12 @@ function clip(name, id) {
 
 export function playerVoice(toggle) {
   const key = 'last-vacancy-player-voice'
-  let enabled = true
+  let enabled = true, chatting = false
   // Some browsers block storage for local HTML files. Keep the switch usable.
   try { enabled = localStorage.getItem(key) !== 'off' } catch {}
   let speaker = 'Nick', conversation, remaining = 0
   function speak(name, id, spatial) {
+    if (chatting) return 0
     const duration = say(clip(name, id), spatial, name === 'Max' ? .94 : 1)
     if (duration) remaining = duration + .12
     return duration
@@ -24,6 +25,13 @@ export function playerVoice(toggle) {
     conversation = null
     remaining = 0
   })
+  // A live party temporarily takes over dialogue without changing the
+  // player's saved preference or queuing a reply for after the call.
+  lines.party = active => {
+    if (chatting === active) return
+    chatting = active
+    lines.interrupt()
+  }
   lines.select = name => {
     if (name === speaker) return
     speaker = name
@@ -37,7 +45,7 @@ export function playerVoice(toggle) {
   // Keep both halves on the same voice channel. A rescue may replace a
   // pending reply without cutting off the words already being spoken.
   lines.exchange = (id, speakerAt, valid, urgent) => {
-    if (!enabled || !valid()) return
+    if (chatting || !enabled || !valid()) return
     if (urgent) lines.interrupt()
     conversation = { id, speakerAt, valid, turn: 0 }
   }

@@ -12,6 +12,16 @@ Two or three friends can play Survival on separate internet connections. Use Chr
 
 ![Three players in the lot during the shared countdown](art/coop.jpg)
 
+## Party audio
+
+Press **K** or tap the mic in the upper right to talk. Allow microphone access when prompted. Your mic starts off each time you join a room. You can hear your friends without granting access. A mint mic means enabled and a slashed mic means off. Look beside each name in the lobby, above teammates in the lot or on the **Tab** team panel.
+
+Everyone in the room can hear an open mic regardless of distance, including while shopping, in settings, spectating or waiting for a rematch. **M** and the speaker button mute what you hear, including voice chat. **K** turns your own mic off and releases it. Leaving the room also releases it.
+
+While any mic is on, the party skips recorded survivor lines and conversations. After the last mic turns off, the game follows your saved **Dialogue** setting again. This is the same switch as **Player voice** in solo play.
+
+If the browser blocks the mic, check the site's microphone permission and your input device, then press **K** again. Use HTTPS or localhost for web play. Each speaker sends audio over WebRTC to each other player using the room's connection settings. If one pair can't hear each other, try turning the speaker's mic off and on or use the [optional relay](#connections-and-optional-relay).
+
 ## Playing together
 
 - The squad faces the same infected. **Tab** or the skull shows teammates’ health, kills, cash and upgrades. Each zombie has a **1 in 3 chance** to drop cash for the team. Collecting it pays every surviving player $15. Everyone shops independently. Gear, ammo and power-ups go to the person who collects them.
@@ -44,5 +54,7 @@ To enable a private relay for friends on Vercel, deploy the project with [api/ic
 The [room code](../pulp/coop/room.js) assigns seats. The [host](../pulp/coop/squad.js) resolves enemy health, kills, pickups, purchases, rescues and wave timing. Each player runs local movement and checks contacts against their visible pose. World updates target 24 per second. Recycled enemies get new spawn numbers so late hits cannot damage the next occupant. Cosmetic physics and weather can differ.
 
 Run `npm run test:coop` to exercise the web build in separate Chrome contexts with local discovery and real WebRTC data channels. For the live discovery check, build both versions and run `node tools/check-coop.mjs --cloud --standalone --latency`. That puts one guest on the local file and the others on the web version. The optional `--latency` flag adds 55 ms of delay in each direction. The test covers invites, capacity, readiness, the shared countdown, starting equipment, shared combat, payouts, individual purchases, rescues, spectating, defeat and a two-player rematch. It runs on one computer. It does not measure latency between households.
+
+The [party audio check](../tools/check-party.mjs) substitutes distinct tones for each microphone and measures the decoded mix in Chrome. It checks permission handling, listen-only players, late joins, guest-to-guest audio, overlapping voices, playback mute, mic indicators, recorded dialogue and cleanup. It does not use your hardware microphone.
 
 For the optional relay check, install a test-only server with `npm install --prefix .test/turn --ignore-scripts node-turn@0.0.6` and run `node tools/check-coop.mjs --relay --latency` after the web build. This forces every connection through a temporary TURN server bound to loopback. It exercises the credential endpoint, including rejection of a wrong pass, with a simulated Cloudflare response. No provider account is used.

@@ -1,3 +1,5 @@
+import { partyAudio } from './audio.js'
+
 // Only the handshake uses PeerServer. Each guest has one ordered data
 // channel to the host. The sender's seat always comes from that channel.
 const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
@@ -39,6 +41,7 @@ export function connect(code, handlers, pass) {
     closed = true
     clearTimeout(timeout)
     clearTimeout(retry)
+    room.audio?.close()
     peer?.destroy()
     links.clear()
     if (reason) handlers.error(reasons[reason] || 'Could not connect. Check your internet and try again.')
@@ -63,6 +66,7 @@ export function connect(code, handlers, pass) {
     room.live = false
     if (host) for (const id of links.keys()) send({ type: 'lobby', id, roster: room.roster }, id)
     handlers.lobby(room)
+    room.audio.sync()
   }
   function ready(choice, ready) {
     if (room.live) return
@@ -83,6 +87,15 @@ export function connect(code, handlers, pass) {
   }
   function message(id, data) {
     if (!data || typeof data.type !== 'string') return
+    if (data.type === 'audio') {
+      if (!joined) return
+      // Route guest-to-guest setup only between occupied seats. Always
+      // derive a guest's identity from their own established data channel.
+      if (host && data.to !== 0) {
+        if (id !== data.to && links.has(data.to)) send({ ...data, from:id }, data.to)
+      } else if (data.to === room.id) room.audio.receive(host ? id : data.from, data)
+      return
+    }
     if (host) {
       if (data.type === 'ready' && !room.live && [0,1,2].includes(data.choice)) {
         const p = room.roster.find(p => p.id === id)
@@ -101,6 +114,7 @@ export function connect(code, handlers, pass) {
     } else if (data.type === 'leave') {
       room.roster = room.roster.filter(p => p.id !== data.id)
       handlers.leave(data.id)
+      room.audio.sync()
     } else if (room.live) handlers.data(0, data)
   }
   function watch(link) {
@@ -113,6 +127,7 @@ export function connect(code, handlers, pass) {
       if (room.live) {
         send({ type: 'leave', id })
         handlers.leave(id)
+        room.audio.sync()
       } else lobby()
     }
     link.on('close', drop)
@@ -149,6 +164,7 @@ export function connect(code, handlers, pass) {
     try { iceServers = await servers(pass) }
     catch (e) { return close(e.message === 'pass' ? 'pass' : 'relay') }
     if (closed) return
+    room.audio = partyAudio(room, iceServers, handlers.audio)
     peer = new Peer(host ? address(code) : 'survivor-' + randomId(16), { secure:true, config:{ iceServers } })
     peer.on('open', () => {
       if (joined || closed) return

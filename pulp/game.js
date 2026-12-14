@@ -764,8 +764,10 @@ function events() {
       e.preventDefault()
     }
     if (e.target.tagName === 'BUTTON' && ['Space', 'Enter'].includes(k)) return
+    if (k === 'KeyK' && document.body.classList.contains('in-room')) return el('mic').click()
+    if (k === 'KeyM') return el('sound').click()
     if (run) {
-      if (g.mode === 'book' && !['KeyF','KeyM'].includes(k)) {
+      if (g.mode === 'book' && k !== 'KeyF') {
         if (k==='Space' || k==='Enter') e.preventDefault()
         return issue.key(k)
       }
@@ -792,7 +794,6 @@ function events() {
       }
     }
     if (k === 'KeyT') return reset()
-    if (k === 'KeyM') return el('sound').click()
     if (k === 'KeyF') return el('full').click()
     if (k === 'Escape' || k === 'KeyP') return pause()
     if (k === 'KeyG' || (k === 'KeyC' && ['frame', 'ready'].includes(g.mode))) return free()

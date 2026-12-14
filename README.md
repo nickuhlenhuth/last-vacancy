@@ -8,7 +8,9 @@ With Node.js 22 and npm installed, run `npm ci` and `npm run build:3d` in the pr
 
 Open [Last Vacancy 3D.html](Last%20Vacancy%203D.html) in Chrome and choose **Online co-op** for **2–3 players**. Select **Host a room** and share the code, or copy an invite link on the hosted site. Guests choose **Join room** and **Ready up**. The host selects **Enter the lot**. Everyone starts with a pistol. Wave one arrives after a shared **5-second countdown**.
 
-[Co-op guide, connection notes and Vercel build](docs/coop.md) · [The co-op countdown](docs/art/coop.jpg)
+Press **K** or tap the mic to talk to the whole party. Your mic starts off. While anyone’s mic is on, recorded survivor dialogue goes quiet. **M** mutes playback, including the party, and leaves your mic unchanged.
+
+[Co-op guide, party audio and Vercel build](docs/coop.md) · [The co-op countdown](docs/art/coop.jpg)
 
 ## Play solo Survival
 
@@ -28,7 +30,7 @@ The ammo counter shows **loaded / reserve**. Each gun starts with two spare maga
 
 [Listen to Nick and Zack](docs/art/nick-zack.mp3) trade compliments, yell for help and argue over the honeymoon suite. Their [20 conversations](docs/team-lines.md) play in solo Survival and co-op.
 
-Press **P** or tap **Pause** and switch **Player voice** off to silence survivor dialogue, including nearby teammates. The browser remembers this preference when local storage is available. **M** still mutes all audio independently.
+Press **P** or tap **Pause** and switch **Player voice** off to silence recorded survivor dialogue, including nearby teammates. The browser remembers this preference when local storage is available. **M** mutes all playback independently.
 
 [Watch Nick brag, miss three times and recover](docs/art/blood-spray.mp4) or [inspect the stain on the clerk’s shirt](docs/art/impact-mark.jpg). Open **Blood Study.html** offline to orbit a burst, step through the motion and press **C** to compare red, green and purple. The sound bank includes 39 original effects, [42 loadout takes](docs/art/loadout.mp4) and 84 lines each for [Nick](docs/nick-lines.md) and [Zack](docs/zack-lines.md). [Hear Zack’s voice](docs/art/zack-voice.mp3). See the [build and generation notes](docs/effects.md).
 

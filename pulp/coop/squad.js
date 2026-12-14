@@ -5,6 +5,7 @@ import { station } from '../survival/lot.js'
 import { catalog } from '../survival/store.js'
 import { pushBack, shove } from '../movement.js'
 import { rescues } from './aid.js'
+import { badge } from './microphone.js'
 import { move, pose, vector, world, xyz } from './world.js'
 
 // The host runs a single director, resolves claims and owns all balances,
@@ -31,7 +32,7 @@ export function squad(options) {
   const me = seat(room.id)
   g.yaw = Math.atan2(player.x, player.z + 2)
   const others = members.filter(p => p !== me)
-  const team = { host, members, me, others, tick, publish, receive, display, attack, hit, impact,
+  const team = { host, members, me, others, audio:room.audio, tick, publish, receive, display, attack, hit, impact,
     target, harm, collect, tell, announce, buy, needs, spent, blast, remove, end,
     dispose:models.hide, push: () => { if (!host) send({ type:'push', pose:pose(me) }) } }
   const aid = rescues({ ...options, team })
@@ -40,6 +41,7 @@ export function squad(options) {
   run.hideAI()
   models.assign(others)
   el('team-name').previousElementSibling.textContent = 'P' + (me.id+1) + ' · You'
+  el('team-name').append(badge(room.audio, me.id))
   let elapsed = 0, pending = false, lastUpdate = performance.now()
   function remove(id) {
     const p = seat(id)
@@ -189,7 +191,15 @@ export function squad(options) {
       return [p.name,health,p.hero.kills+' kills','$'+p.bag.cash,p.bag.quick && 'Quick hands',
         p.bag.armor && 'Armor',p.bag.magnet && 'Magnet'].filter(Boolean).join('  /  ')
     }).join('\n') || 'No teammates connected'
-    if (el('partner').textContent !== rows) el('partner').textContent = rows
+    const partner = el('partner')
+    if (partner.textContent !== rows) {
+      partner.replaceChildren()
+      rows.split('\n').forEach((row, i) => {
+        if (i) partner.append('\n')
+        if (others[i]) partner.append(badge(room.audio, others[i].id))
+        partner.append(row)
+      })
+    }
   }
   function attack(slot) {
     send({ type:'attack', id:me.id, slot })

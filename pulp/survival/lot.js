@@ -7,6 +7,7 @@ import { pickupModels, floatItem } from '../pickups/model.js'
 import { u } from '../render.js'
 import { play } from '../../src/audio.js'
 import { names } from './book.js'
+import { drawMic } from '../coop/microphone.js'
 
 const V = T.Vector3
 const mint = '#74ffdc',
@@ -334,7 +335,7 @@ export async function lot({ scene, g, run, player, actors, survivor, counter, ca
   function draw(ctx) {
     const { w, h } = g
     const unit = T.MathUtils.clamp(h / 740, 0.77, 1.45)
-    function tag(p, y, label, color, edge = false) {
+    function tag(p, y, label, color, edge = false, mic) {
       const v = point.copy(p).setY(y).project(cam)
       let x = ((1 + v.x) * w) / 2,
         top = ((1 - v.y) * h) / 2
@@ -352,11 +353,13 @@ export async function lot({ scene, g, run, player, actors, survivor, counter, ca
       ctx.rotate(-0.035)
       ctx.font = '17px Type'
       ctx.textAlign = 'center'
-      const radius = ctx.measureText(label).width / 2 + 9
+      const shift = mic === undefined ? 0 : 10
+      const radius = ctx.measureText(label).width / 2 + 9 + shift
       ctx.fillStyle = ink
       ctx.fillRect(-radius, -28, 2 * radius, 23)
       ctx.fillStyle = color
-      ctx.fillText(label, 0, -11)
+      ctx.fillText(label, -shift, -11)
+      if (shift) drawMic(ctx, radius - 23, -25, mic)
       ctx.beginPath()
       ctx.moveTo(-6, -4)
       ctx.lineTo(6, -4)
@@ -371,7 +374,7 @@ export async function lot({ scene, g, run, player, actors, survivor, counter, ca
         if (p.dead || p.body.distanceTo(player) < .8) continue
         const status = p.down ? 'DOWN · ' + Math.ceil(p.down) + 's' : p.hero.hp + ' HP'
         tag(p.body, p.body.y + (p.down ? 1.3 : 1.94 + p.hero.height - .45*p.hero.duck),
-          p.name.toUpperCase() + ' / ' + status, p.down ? '#ff7451' : mint, !!p.down)
+          p.name.toUpperCase() + ' / ' + status, p.down ? '#ff7451' : mint, !!p.down, run.team.audio.enabled(p.id))
       }
     } else if (!bot.dead && bot.body.distanceTo(player) > .8 && !run.rescue.near) {
       const status = bot.hp ? 'AI' : 'DOWN · ' + Math.ceil(run.rescue.left) + 's'

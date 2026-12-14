@@ -122,7 +122,7 @@ function sample(name, stereo, now, rate = 1) {
 }
 
 // Keep synthesized rain and wind, and use the original effects as per-cue fallbacks.
-let ctx, master, noise, room, casingImpacts
+let ctx, master, noise, room, casingImpacts, party
 let muted = false,
   suspended = false
 export function wake(ambience = true) {
@@ -142,6 +142,10 @@ export function wake(ambience = true) {
   master.gain.value = muted || suspended ? 0 : 0.58
   const comp = ctx.createDynamicsCompressor()
   master.connect(comp).connect(ctx.destination)
+  // Co-op stays live in settings. Only the speaker mute silences the party.
+  party = ctx.createGain()
+  party.gain.value = muted ? 0 : 1
+  party.connect(comp)
   noise = ctx.createBuffer(1, ctx.sampleRate * 3, ctx.sampleRate)
   const d = noise.getChannelData(0)
   for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1
@@ -176,6 +180,23 @@ export function volume(mute, pause = false) {
   muted = mute
   suspended = pause
   if (ctx) master.gain.setTargetAtTime(mute || pause ? 0 : 0.58, ctx.currentTime, 0.035)
+  if (ctx) party.gain.value = mute ? 0 : 1
+}
+
+export function hearPlayer(track) {
+  const stream = new MediaStream([track])
+  // Chrome needs a media element to pull remote WebRTC samples into Web
+  // Audio. Keep it silent so playback goes through our mixer exactly once.
+  const sink = new Audio()
+  sink.muted = true
+  sink.autoplay = true
+  sink.srcObject = stream
+  const source = ctx.createMediaStreamSource(stream)
+  source.connect(party)
+  return () => {
+    source.disconnect()
+    sink.srcObject = null
+  }
 }
 
 export function play(type, pan = 0, id = 0, rate = 1) {

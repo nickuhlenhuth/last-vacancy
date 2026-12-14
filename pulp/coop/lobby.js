@@ -1,6 +1,7 @@
 import { play, wake } from '../../src/audio.js'
 import { el, names } from '../survival/book.js'
 import { connect, validCode } from './room.js'
+import { badge, showMics } from './microphone.js'
 import { squad } from './squad.js'
 import { teammates } from './teammates.js'
 
@@ -24,6 +25,9 @@ export function multiplayer(options) {
   function quit(message) {
     room?.close()
     room = null
+    options.voice.party(false)
+    el('mic-note').textContent = ''
+    el('player-voice').firstChild.textContent = 'Player voice '
     shown = false
     document.body.classList.remove('in-room')
     el('room').hidden = el('waiting').hidden = true
@@ -41,6 +45,7 @@ export function multiplayer(options) {
       shown = true
       form.hidden = true
       document.body.classList.add('in-room')
+      el('player-voice').firstChild.textContent = 'Dialogue '
       el('room').hidden = false
       el('invite').textContent = room.code
       copy.textContent = online ? 'Copy invite' : 'Copy code'
@@ -58,6 +63,7 @@ export function multiplayer(options) {
       const span = document.createElement('span')
       const title = document.createElement('b')
       title.textContent = 'P' + (id+1) + ' · ' + (p ? names[p.choice] : 'Open')
+      if (p) title.append(badge(room.audio, id))
       span.append(title)
       span.append(!p ? 'Vacant' : (id === room.id ? 'You / ' : '') + (!id ? 'Host' : p.ready ? 'Ready' : 'Choosing'))
       span.classList.toggle('ready', !!p?.ready)
@@ -84,6 +90,10 @@ export function multiplayer(options) {
     pass.disabled = input.disabled = el('host-room').disabled = el('join-room').disabled = true
     room = connect(code, {
       lobby, start: launch, error: quit,
+      audio: message => {
+        options.voice.party(room.roster.some(p => room.audio.enabled(p.id)))
+        showMics(room, message)
+      },
       data: (id, message) => run.team?.receive(id, message),
       leave: id => run.team?.remove(id),
     }, pass.hidden ? '' : pass.value.trim())
@@ -108,6 +118,7 @@ export function multiplayer(options) {
   function key(k) {
     if (g.mode === 'book' && !form.hidden) {
       if (k === 'Escape') quit()
+      if (k === 'KeyM' && document.activeElement?.tagName !== 'INPUT') return false
       return true
     }
     if (!room) return false
@@ -119,6 +130,12 @@ export function multiplayer(options) {
     return false
   }
   el('coop').disabled = false
+  el('mic').onclick = () => {
+    if (!shown) return
+    wake()
+    room.audio.toggle()
+    el('mic').blur()
+  }
   el('coop').onclick = () => panel(true)
   el('exit-online').onclick = () => quit()
   el('host-room').onclick = () => join()

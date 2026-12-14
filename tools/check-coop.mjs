@@ -5,6 +5,7 @@ import { extname } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { chromium } from 'playwright'
 import { audioBank } from './audio-bank.mjs'
+import { fakeMic, hear, checkPair, checkParty, checkInGame, checkDeparture, checkExit } from './check-party.mjs'
 import { traceClips } from './trace-clips.mjs'
 
 const labels = Object.entries(await audioBank()).flatMap(([id,files]) => files.map(() => id))
@@ -66,6 +67,7 @@ async function open(name, phone=false, hash='#survival-qa') {
     hasTouch:phone, isMobile:phone, viewport:phone ? {width:390,height:844} : {width:1024,height:640},
   })
   await page.addInitScript(traceClips)
+  await page.addInitScript(fakeMic, { host:440, second:880, third:1320 }[name])
   page.on('pageerror',e=>{errors.push(e.message); console.log(name,e)})
   page.on('console',m=>{
     if (relay && m.text().startsWith('ICE ')) console.log(name,m.text())
@@ -129,10 +131,12 @@ try {
   await join(b,code)
   await wait(host,()=>!document.querySelector('#trigger').disabled)
   console.log('Two survivors ready')
+  await checkPair(host,b)
   const c = await open('third',true)
   await join(c,code)
   await wait(host,()=>document.querySelectorAll('#party .ready').length === 3)
   assert.match(await host.textContent('#party'), /P3 · Max/)
+  await checkParty(host,b,c)
   await snap(host,'lobby')
   await snap(c,'mobile-lobby')
   const extra = await open('extra',false,'#join-'+code)
@@ -153,6 +157,7 @@ try {
   }
   await step(host,.2)
   await snap(host,'countdown')
+  await checkInGame(host,b,c)
   for (const page of all) {
     const s = await state(page)
     assert.equal(s.phase,'countdown')
@@ -384,9 +389,7 @@ try {
     await mode(page,'lost')
     assert(!(await page.textContent('#stats')).includes('AI'))
   }
-  await key(host,'Enter')
-  for (const page of all) await mode(page,'ready')
-  await key(c,'Escape')
+  await checkDeparture(host,b,c)
   await mode(c,'book')
   await wait(host,()=>document.querySelector('#party').innerText.includes('VACANT'))
   // A guest can switch to Max in a different seat for the next run.
@@ -409,12 +412,16 @@ try {
   assert.equal((await state(b)).hp,100)
   assert.equal((await state(b)).quick,true)
   assert.equal(await b.evaluate(()=>inspectLot().survivor.name),'Max')
+  await Promise.all([key(host,'k'),key(b,'k')])
+  await Promise.all([hear(host,[880]),hear(b,[440])])
   await key(host,'p')
+  await snap(host,'mic-settings')
   await step(host,.4)
   await wait(b,()=>profileLot.actors[0].delay < .3)
   await host.locator('#retry').dispatchEvent('click')
   await mode(b,'book')
   assert.match(await b.textContent('#network-status'),/host left/i)
+  await checkExit(host,b)
   console.log('Loss, rematch, two-player game and host exit passed')
   assert.deepEqual(errors,[])
 } finally {
