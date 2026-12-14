@@ -24,6 +24,10 @@ Each footstep stays at the contact point. A growl follows the moving zombie at h
 
 Co-op shares footfall and growl counts with the movement snapshots. Receiving the same frame twice stays quiet. After a gap, only the latest contact plays. Teammate gunfire uses the location sent with each event. The renderer uses the camera you are watching, including in spectator mode. These cues reuse the existing recordings.
 
+### Future work on sound occlusion
+
+- [ ] Muffle sounds that pass through walls, floors and closed doors. A zombie’s footsteps and growls should sound muffled from inside a closed room, grow clearer as the door swings open and soften again if it closes between the zombie and the player. Preserve directional cues throughout.
+
 ## Model and study
 
 The door uses the proportions and red paint of the old painted facade. The unseen back repeats the raised panels, hardware and kick plate. The origin is on the left hinge. The packed [Blender file](../pulp/models/motel-door.blend) includes the swing. The [runtime mesh](../pulp/models/motel-door.glb) uses the same pivot with the motion driven by the game. Rebuilding archives the prior files under the ignored motel-door-history directory. Preserve hand edits there before replacing the working model.
