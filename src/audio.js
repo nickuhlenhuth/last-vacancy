@@ -127,12 +127,27 @@ function sample(name, stereo, now, rate = 1) {
 let ctx, master, noise, casingImpacts, party, outdoors
 let muted = false,
   suspended = false
+
+// iOS can put Web Audio on the ringer channel by default. Request media
+// playback before opening the mixer, and allow capture only during voice chat.
+export function setAudioSession(type) {
+  try {
+    if (navigator.audioSession) navigator.audioSession.type = type
+  } catch {
+    // Some browsers expose the API but reject individual session types.
+  }
+}
+
+function resumeAudio() {
+  if (document.hidden || (ctx.state !== 'suspended' && ctx.state !== 'interrupted')) return
+  // A foreground resume can require a fresh user gesture. Retry on input.
+  ctx.resume().catch(() => {})
+}
+
 export function wake() {
   if (!window.AudioContext) return
-  if (ctx) {
-    if (ctx.state === 'suspended') ctx.resume().catch(() => {})
-    return
-  }
+  if (ctx) return resumeAudio()
+  setAudioSession('playback')
   ctx = new AudioContext()
   master = ctx.createGain()
   effects = ctx.createGain()
@@ -154,7 +169,11 @@ export function wake() {
   noise = ctx.createBuffer(1, ctx.sampleRate * 3, ctx.sampleRate)
   const d = noise.getChannelData(0)
   for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1
-  ctx.resume().catch(() => {})
+  document.addEventListener('visibilitychange', resumeAudio)
+  document.addEventListener('touchend', resumeAudio, { capture: true, passive: true })
+  document.addEventListener('keydown', resumeAudio, true)
+  document.addEventListener('click', resumeAudio, true)
+  resumeAudio()
 }
 export function volume(mute, pause = false) {
   muted = mute

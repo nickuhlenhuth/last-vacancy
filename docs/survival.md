@@ -35,6 +35,8 @@ For two or three human players, choose **Online co-op** and follow the [room and
 
 Touch controls include drag to look, a movement stick, action buttons, equipment slots and a tappable register prompt.
 
+On a phone, tap the cover and listen for the page turn. If it’s silent, check the speaker icon and your media volume. After a call or an app switch, tap **Resume** to continue. The game retries interrupted audio when you return and on the next tap.
+
 ## The Clerk and Waitress
 
 Look for the Clerk's loose red tie and the Waitress's red headband and torn apron. Both have triple the health of a regular infected and deal **40 damage** per strike. Each takes **three headshots** from full health on every wave. Damage from teammates counts toward the same health total. See [damage and range](loadout.md#damage-and-range) for the details.

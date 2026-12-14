@@ -5,7 +5,9 @@ import assert from 'node:assert/strict'
 export function fakeMic(hz) {
   window.requests = []
   window.tracks = []
+  Object.defineProperty(navigator, 'audioSession', { value:{ type:'auto' } })
   navigator.mediaDevices.getUserMedia = async options => {
+    if (navigator.audioSession.type !== 'play-and-record') throw Error('Mic capture needs a duplex session')
     requests.push(options)
     if (window.denyMic) throw new DOMException('denied', 'NotAllowedError')
     if (window.delayMic) await new Promise(resolve => window.allowMic = resolve)
@@ -48,7 +50,8 @@ export async function hear(page, tones) {
 }
 
 const toggle = page => page.keyboard.press('k')
-const stopped = page => page.waitForFunction(() => tracks.length && tracks.every(t => t.readyState === 'ended'),
+const stopped = page => page.waitForFunction(() => navigator.audioSession.type === 'playback' &&
+  tracks.length && tracks.every(t => t.readyState === 'ended'),
   undefined, { timeout:4000, polling:50 })
 
 export async function checkPair(host, b) {
@@ -59,6 +62,7 @@ export async function checkPair(host, b) {
   await host.evaluate(() => window.denyMic = true)
   await toggle(host)
   assert.match(await host.textContent('#mic-note'), /blocked/)
+  assert.equal(await host.evaluate(() => navigator.audioSession.type), 'playback')
   assert.equal(await host.getAttribute('#mic', 'aria-pressed'), 'false')
   await host.evaluate(() => { window.denyMic = false; window.delayMic = true })
   await toggle(host)
@@ -69,6 +73,8 @@ export async function checkPair(host, b) {
   await b.keyboard.down('k')
   await b.keyboard.up('k')
   await hear(host,[880])
+  assert.equal(await b.evaluate(() => navigator.audioSession.type), 'play-and-record')
+  assert.equal(await host.evaluate(() => navigator.audioSession.type), 'playback')
   assert.equal(await host.locator('#party .mic-icon.live[data-seat="1"]').count(),1)
   assert.equal(await b.textContent('#mic-note'), '')
   assert.equal(await b.evaluate(() => requests.length),1)

@@ -1,4 +1,4 @@
-import { hearPlayer } from '../../src/audio.js'
+import { hearPlayer, setAudioSession } from '../../src/audio.js'
 
 // One send-only WebRTC stream per listener. This lets a player listen without
 // ever opening their mic. Only setup messages travel over the game channels.
@@ -106,12 +106,14 @@ export function partyAudio(room, iceServers, update) {
     }
   }
   function stop() {
+    const capturing = request || mic
     request = null
     if (mic) {
       mic.onended = null
       mic.stop()
     }
     mic = null
+    if (capturing) setAudioSession('playback')
     for (const call of outgoing.values()) end(call)
   }
   async function toggle() {
@@ -126,12 +128,13 @@ export function partyAudio(room, iceServers, update) {
     update('')
     let stream
     try {
+      setAudioSession('play-and-record')
       stream = await navigator.mediaDevices.getUserMedia({
         audio:{ echoCancellation:true, noiseSuppression:true, autoGainControl:true },
       })
     } catch (error) {
       if (request !== pending) return
-      request = null
+      stop()
       return update(error.name === 'NotAllowedError' ? 'Mic blocked. Allow microphone access and try again.'
         : 'Mic unavailable. Check your input device and try again.')
     }
@@ -140,12 +143,12 @@ export function partyAudio(room, iceServers, update) {
       for (const track of stream.getTracks()) track.stop()
       return
     }
-    request = null
     mic = stream.getAudioTracks()[0]
     if (!mic || mic.readyState === 'ended') {
       stop()
       return update('Mic unavailable. Check your input device and try again.')
     }
+    request = null
     mic.onended = () => {
       stop()
       update('Mic disconnected. Reconnect it and try again.')

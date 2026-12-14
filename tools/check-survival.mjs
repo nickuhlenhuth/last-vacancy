@@ -14,6 +14,37 @@ const browser = await chromium.launch({
   args: ['--enable-unsafe-swiftshader'],
 })
 const errors = []
+
+// Chrome has no iOS ringer switch. Check the requested route at mixer
+// creation and measure real samples on the way to the speaker.
+function monitorPhoneAudio() {
+  Object.defineProperty(navigator, 'audioSession', { value: { type: 'auto' } })
+  window.AudioContext = class extends AudioContext {
+    constructor() {
+      super()
+      window.initialRoute = navigator.audioSession.type
+      window.mix = this
+    }
+    get state() {
+      return window.interrupted && super.state === 'suspended' ? 'interrupted' : super.state
+    }
+  }
+  const connect = AudioNode.prototype.connect
+  AudioNode.prototype.connect = function (target, ...args) {
+    if (target === this.context.destination) {
+      const meter = this.context.createAnalyser()
+      meter.fftSize = 16384
+      connect.call(this, meter)
+      const samples = new Float32Array(meter.fftSize)
+      window.audible = () => {
+        meter.getFloatTimeDomainData(samples)
+        return samples.some(n => Math.abs(n) > .001)
+      }
+    }
+    return connect.call(this, target, ...args)
+  }
+}
+
 async function checkWave(page, wave, wait = 0) {
   const number = page.locator('#wave-number')
   const timer = page.locator('#next-wave')
@@ -49,7 +80,8 @@ async function open(phone = false) {
   page.on('request', (r) => {
     if (r.url().startsWith('http')) errors.push(r.url())
   })
-  if (!phone) {
+  if (phone) await page.addInitScript(monitorPhoneAudio)
+  else {
     await page.addInitScript(traceClips)
     const time = Date.now()
     await page.clock.install({ time })
@@ -78,6 +110,10 @@ async function open(phone = false) {
   const mode = (name) => page.waitForSelector('body[data-mode=' + name + ']', { timeout: 5000 })
   await snap('cover')
   await pick('#front-cover')
+  if (phone) {
+    assert.equal(await page.evaluate(() => window.initialRoute), 'playback')
+    await page.waitForFunction(() => audible(), null, { timeout: 3000 })
+  }
   await page.waitForTimeout(950)
   await snap('spread')
   assert.equal(await page.locator('#comic-toggle').isVisible(), phone)
@@ -107,7 +143,22 @@ async function open(phone = false) {
 
 async function phone() {
   const { page, snap, pick, mode } = await open(true)
+  await page.evaluate(async () => {
+    await mix.suspend()
+    window.interrupted = true
+    document.dispatchEvent(new Event('visibilitychange'))
+  })
+  await page.waitForFunction(() => mix.state === 'running', null, { timeout: 3000 })
+  // The browser may still require a gesture. Character selection plays a
+  // sound without explicitly waking the mixer.
+  await page.waitForFunction(() => !audible())
+  await page.evaluate(async () => {
+    window.interrupted = false
+    await mix.suspend()
+  })
   await pick('#zack-card')
+  await page.waitForFunction(() => mix.state === 'running' && audible(), null, { timeout: 3000 })
+  console.log('Phone playback session, audible cover, interruption and touch recovery passed.')
   await snap('select')
   await pick('#trigger')
   await mode('playing')
