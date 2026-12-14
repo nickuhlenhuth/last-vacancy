@@ -179,10 +179,34 @@ export function volume(mute, pause = false) {
 
 export function play(type, pan = 0, id = 0, rate = 1) {
   if (!ctx || muted || suspended) return
-  const now = ctx.currentTime,
-    stereo = ctx.createStereoPanner()
+  const stereo = ctx.createStereoPanner()
   stereo.pan.value = Math.min(1, Math.max(-1, pan))
   stereo.connect(type === 'brass-fall' ? casingImpacts : effects)
+  return startEffect(type, stereo, id, rate)
+}
+
+const shots = ['sidearm', 'scatter', 'rapid']
+export function playShot(slot, source, listener, yaw) {
+  if (!source) return play(shots[slot])
+  if (!ctx || muted || suspended) return
+  // Keep the same attack and variations as the local shot. Place the whole
+  // sound, including the shotgun's second layer, relative to the listener.
+  const distance = listener.distanceTo(source)
+  const side = (source.x - listener.x) * Math.cos(yaw) - (source.z - listener.z) * Math.sin(yaw)
+  const stereo = ctx.createStereoPanner()
+  stereo.pan.value = .75 * side / Math.max(2.5, distance)
+  const level = ctx.createGain()
+  level.gain.value = .36 / (1 + .16 * distance)
+  const treble = ctx.createBiquadFilter()
+  treble.type = 'highshelf'
+  treble.frequency.value = 4300
+  treble.gain.value = -Math.min(9, 2 + .45 * distance)
+  stereo.connect(treble).connect(level).connect(effects)
+  return startEffect(shots[slot], stereo, 0, 1)
+}
+
+function startEffect(type, stereo, id, rate) {
+  const now = ctx.currentTime
   const name = type === 'cry' ? (id ? 'growl' : 'grunt') : type
   const sampled = sample(name, stereo, now, rate)
   // Pair a dry transient with an outdoor tail, and air with the blade's ring.
@@ -266,10 +290,6 @@ export function play(type, pan = 0, id = 0, rate = 1) {
       tone(note*2,note*2.01,.023,.105,.017)
       break
     }
-    case 'partner':
-      band(1580,.42,.14)
-      tone(151,61,.28,.13)
-      break
     case 'draw':
     case 'rattle':
     case 'select':

@@ -26,9 +26,11 @@ The ammo counter shows **loaded / reserve**. Each gun starts with two spare maga
 
 ## Blood spray and sound
 
+[Listen to Nick and Zack](docs/art/nick-zack.mp3) trade compliments, yell for help and argue over the honeymoon suite. Their [20 conversations](docs/team-lines.md) play in solo Survival and co-op.
+
 Press **P** or tap **Pause** and switch **Player voice** off to silence survivor dialogue, including nearby teammates. The browser remembers this preference when local storage is available. **M** still mutes all audio independently.
 
-[Watch Nick brag, miss three times and recover](docs/art/blood-spray.mp4) or [inspect the stain on the clerk’s shirt](docs/art/impact-mark.jpg). Open **Blood Study.html** offline to orbit a burst, step through the motion and press **C** to compare red, green and purple. The sound bank includes 39 original effects, [42 loadout takes](docs/art/loadout.mp4) and 64 lines each for [Nick](docs/nick-lines.md) and [Zack](docs/zack-lines.md). [Hear Zack’s voice](docs/art/zack-voice.mp3). See the [build and generation notes](docs/effects.md).
+[Watch Nick brag, miss three times and recover](docs/art/blood-spray.mp4) or [inspect the stain on the clerk’s shirt](docs/art/impact-mark.jpg). Open **Blood Study.html** offline to orbit a burst, step through the motion and press **C** to compare red, green and purple. The sound bank includes 39 original effects, [42 loadout takes](docs/art/loadout.mp4) and 84 lines each for [Nick](docs/nick-lines.md) and [Zack](docs/zack-lines.md). [Hear Zack’s voice](docs/art/zack-voice.mp3). See the [build and generation notes](docs/effects.md).
 
 ## Inspect the survivors
 

@@ -4,7 +4,7 @@
 
 ElevenLabs’ Zayhawk voices Zack. He shares [Nick’s](nick-lines.md) confidence that someone saw the last great shot. When the next three miss, he’s mad enough to admit he had one eye shut. Give the jokes a straight face and save the sharpest delivery for getting grabbed.
 
-Choose **Zack** in Survival or co-op to hear the full set. The 64 recordings include 17 callbacks. A nearby teammate can react to a hit or kill during gaps in your dialogue. These quieter lines come from the teammate’s direction and play at most once every 18 seconds. **Pause → Player voice** controls both.
+Choose **Zack** in Survival or co-op to hear the full set. Zack has 64 solo recordings, including 17 callbacks, plus [20 exchanges with Nick](team-lines.md). A nearby teammate can react to a hit or kill during gaps in your dialogue. These quieter lines come from the teammate’s direction and play at most once every 18 seconds. **Pause → Player voice** controls both.
 
 Select a line ID to hear the original recording.
 

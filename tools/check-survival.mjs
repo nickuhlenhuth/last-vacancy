@@ -2,7 +2,10 @@ import { chromium } from 'playwright'
 import { existsSync, mkdirSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import assert from 'node:assert/strict'
+import { audioBank } from './audio-bank.mjs'
+import { traceClips } from './trace-clips.mjs'
 
+const clips = Object.entries(await audioBank()).flatMap(([id, files]) => files.map(() => id))
 const dir = '.test/survival'
 mkdirSync(dir, { recursive: true })
 const file = pathToFileURL('Last Vacancy 3D.html').href
@@ -47,6 +50,7 @@ async function open(phone = false) {
     if (r.url().startsWith('http')) errors.push(r.url())
   })
   if (!phone) {
+    await page.addInitScript(traceClips)
     const time = Date.now()
     await page.clock.install({ time })
     await page.clock.pauseAt(time + 10000)
@@ -377,11 +381,23 @@ async function desktop() {
     let kills = 0
     profileLot.run.pickups.drop = a => drop(a, undefined, ++kills === 2 ? .2 : .8)
   }, drop)
-  // Give the partner time to finish both 9 HP targets without player fire.
+  // Stagger the two 9 HP arrivals in this fixture. The AI can finish the
+  // first and a regular infected in quick succession without player fire.
+  const beforeShots = (await state()).ally.shots
+  await page.evaluate(() => {
+    profileLot.actors[1].delay = 6
+    window.started.length = 0
+  })
   const covered = await frame(12)
   console.log('AI kills', covered.ally.kills, 'money drops', covered.drops.length)
   assert(covered.ally.kills >= 2)
   assert(covered.ally.shots >= 8)
+  const played = (await page.evaluate(() => window.started)).map(i => clips[i])
+  const partnerShots = played.filter(id => id === 'sidearm')
+  assert.equal(partnerShots.length, covered.ally.shots - beforeShots, 'One pistol recording per AI shot')
+  const praise = played.filter(id => /^(zack\/)?T[12]$/.test(id))
+  assert.equal(praise.length, 2, 'Nick praises the AI streak and Zack answers')
+  assert.equal(praise[1], 'zack/' + praise[0])
   assert.equal(covered.ally.cash, covered.cash)
   assert.equal(covered.drops.length * 15 + covered.cash, 15)
   await page.evaluate(drop => { profileLot.run.pickups.drop = drop }, drop)

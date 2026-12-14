@@ -8,7 +8,7 @@ import { animateNick } from '../nick/model.js'
 import { sidearm } from '../nick/carry.js'
 import { teammateCarry } from '../nick/teammate.js'
 import { u } from '../render.js'
-import { play } from '../../src/audio.js'
+import { play, playShot } from '../../src/audio.js'
 import { decal } from '../geometry.js'
 import { star } from '../../src/paint.js'
 
@@ -335,7 +335,7 @@ export async function partner(scene, print, player, actors, nav, actions, rigs) 
           hold = 0.13
           cooldown = ++burst % 4 ? 0.43 : state.quick ? 0.65 : 0.98
           actions.assist(target, aim, ray.direction)
-          play('partner', T.MathUtils.clamp((body.x - player.x) * 0.2, -0.7, 0.7))
+          playShot(0, body, player, yaw)
         }
       }
     }

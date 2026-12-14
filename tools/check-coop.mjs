@@ -229,6 +229,9 @@ try {
   await step(host)
   await wait(c,()=>profileLot.run.team.others[1].body.x>-2.4)
   console.log('Movement propagated across both hops')
+  const shotCue = ['sidearm', 'scatter', 'rapid'][(await state(c)).slot]
+  const shotCount = async page => (await page.evaluate(() => window.started)).filter(i => labels[i] === shotCue).length
+  const beforeShots = await Promise.all(all.map(shotCount))
   // Aim a guest's own camera at an actual posed face. The host and a
   // second guest must see the same kill, without double-counting.
   const shoot = (page,index) => page.evaluate(index=>{
@@ -260,6 +263,8 @@ try {
   await step(host,.51)
   await wait(c,()=>inspectRun().kills===1 && inspectRun().drops[0]?.[1] > 0)
   await wait(b,()=>inspectRun().left===5)
+  for (const [i,page] of all.entries())
+    assert.equal(await shotCount(page) - beforeShots[i], 3, 'Each seat hears all three ' + shotCue + ' shots once')
   assert.equal(await c.evaluate(()=>inspectLot().line),'A1')
   // A guest playing Zack should react to damage reported by the host.
   await host.evaluate(()=>{

@@ -41,7 +41,7 @@
     "test:effects": "npm run build:blood && npm run build && npm run build:3d && node tools/check-effects.mjs",
     "test:audio": "node tools/check-audio.mjs",
     "voice": "node tools/generate-voice.mjs",
-    "test:voice": "node tools/check-banter.mjs"
+    "test:voice": "node tools/check-banter.mjs && node tools/check-dialogue.mjs"
   },
   "devDependencies": {
     "@fontsource/anton": "5.3.1",

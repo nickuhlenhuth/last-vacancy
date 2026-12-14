@@ -7,7 +7,7 @@ import { brassAudio, exchangeAudio } from './rifle-sounds.js'
 import { slots } from './kit.js'
 import { reserves } from './ammo.js'
 import { shoving } from '../movement.js'
-import { play } from '../../src/audio.js'
+import { play, playShot } from '../../src/audio.js'
 import { impact, star } from '../../src/paint.js'
 
 const V = T.Vector3
@@ -323,7 +323,7 @@ export function combat({ g, scene, cam, camera, actors, nav, physics, spray, hud
       if (g.fireTimes.length > 4) g.fireTimes.shift()
       g.fire = 0.105
       g.kick = 1
-      play(['sidearm', 'scatter', 'rapid'][i])
+      playShot(i)
       const hits = contacts()
       if (hits.size) g.hits++
       let mark = null

@@ -1,5 +1,5 @@
 import * as T from 'three'
-import { play } from '../../src/audio.js'
+import { play, playShot } from '../../src/audio.js'
 import { el, names } from '../survival/book.js'
 import { station } from '../survival/lot.js'
 import { catalog } from '../survival/store.js'
@@ -237,8 +237,8 @@ export function squad(options) {
         if (![0,1,2,3,4].includes(data.slot) || (host && !p.bag.owned[data.slot])) return
         p.hero.slot = data.slot
         p.flash = .11
-        play(data.slot < 3 ? 'partner' : data.slot === 3 ? 'slice' : 'cast',
-          T.MathUtils.clamp((p.body.x-player.x)*.2,-.7,.7))
+        if (data.slot < 3) playShot(data.slot, p.body, player, g.yaw)
+        else play(data.slot === 3 ? 'slice' : 'cast', T.MathUtils.clamp((p.body.x-player.x)*.2,-.7,.7))
       } else if (vector(data.at)) actions.remoteBlast(data.at)
       else return
       if (host) send({ type, id:p.id, slot:data.slot, at:data.at })

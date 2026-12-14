@@ -1,6 +1,6 @@
 # Nick’s lines
 
-Neehawk2 performs 64 lines, including 17 situational callbacks. [Watch the three-part aim joke](art/blood-spray.mp4) or listen to the [boast](../public/audio/nick/brags/A1.mp3), [revision](../public/audio/nick/callbacks/B1.mp3) and [recovery](../public/audio/nick/callbacks/B15.mp3).
+Neehawk2 performs 64 solo lines, including 17 situational callbacks, plus [20 exchanges with Zack](team-lines.md). [Watch the three-part aim joke](art/blood-spray.mp4) or listen to the [boast](../public/audio/nick/brags/A1.mp3), [revision](../public/audio/nick/callbacks/B1.mp3) and [recovery](../public/audio/nick/callbacks/B15.mp3).
 
 Nick is pretty sure somebody just saw him do something incredible. Even alone, he plays to the room. He sounds most confident just after he screws up. Let a real yelp or a breath slip out before he gets the swagger back. For the dad jokes, he’s barely holding in a laugh at his own punchline.
 
