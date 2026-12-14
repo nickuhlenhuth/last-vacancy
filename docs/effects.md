@@ -36,9 +36,9 @@ The [manifest](../public/audio/manifest.json) holds 27 sound prompts, three vari
 
 ## Courtyard ambience
 
-[Listen to the three sounds in isolation](art/motel-ambience.mp3). The preview adds 20 dB and shortens the pauses. The game plays the sounds quietly at irregular intervals. **Pause → Ambience** controls these sounds and thunder in both games. The browser saves the setting separately from dialogue when storage is available.
+[Listen to the wind, gutter drips, crickets and rain on metal](art/motel-ambience.mp3). The preview adds 20 dB and shortens the pauses. The game plays the sounds quietly at irregular intervals. **Pause → Ambience** controls these sounds and thunder in both games. The browser saves the setting separately from dialogue when storage is available.
 
-[Web Audio](../src/ambience.js) creates small splashes with a rising pitch, rain taps that excite the same metal panel and brief groups of cricket chirps. Each sound ends after a short echo. The next group starts 5–11 seconds after the last group began, with extra time for thunder or dialogue. In Survival, shelter and open party mics soften the environment.
+[Web Audio](../src/ambience.js) creates small splashes with a rising pitch, rain taps that excite the same metal panel and brief groups of cricket chirps. Occasional gusts drift across the courtyard for 1.6–2.25 seconds and fade to silence. Each sound ends after a short echo. The next group starts 5–11 seconds after the last group began, with extra time for thunder or dialogue. In Survival, shelter and open party mics soften the environment.
 
 Run `node tools/check-ambience.mjs` to measure the gaps, playback levels and mute controls in offline Chrome. Add `--preview` to rebuild the listening sample with FFmpeg. The game synthesizes the sounds locally and needs no extra downloads.
 

@@ -28,7 +28,7 @@ The ammo counter shows **loaded / reserve**. Each gun starts with two spare maga
 
 ## Blood spray and sound
 
-[Hear the motel at night](docs/art/motel-ambience.mp3). Gutter drips, rain tapping on metal and cricket calls come and go between thunderclaps. The preview raises the volume and shortens the pauses. In **Pause**, switch **Ambience** off to silence the environment, including thunder, while keeping voices and gameplay sounds.
+[Hear the motel at night](docs/art/motel-ambience.mp3). Soft gusts of wind, gutter drips, rain tapping on metal and cricket calls come and go between thunderclaps. The preview raises the volume and shortens the pauses. In **Pause**, switch **Ambience** off to silence the environment, including thunder, while keeping voices and gameplay sounds.
 
 [Listen to Nick and Zack](docs/art/nick-zack.mp3) trade compliments, yell for help and argue over the honeymoon suite. Their [20 conversations](docs/team-lines.md) play in solo Survival and co-op.
 

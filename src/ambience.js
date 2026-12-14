@@ -10,8 +10,9 @@ export function courtyard(ctx, output, noise, kind, pan) {
     const level = ctx.createGain()
     level.gain.value = gain
     source.connect(stereo).connect(level).connect(output)
+    return stereo.pan
   }
-  route(dry, pan, 1)
+  const position = route(dry, pan, 1)
   const echo = ctx.createDelay()
   echo.delayTime.value = range(.062, .1)
   dry.connect(echo)
@@ -68,6 +69,35 @@ export function courtyard(ctx, output, noise, kind, pan) {
       ring(at, base * 4.18, range(.005, .019) * size, .082)
       at += range(.028, .23)
     }
+  } else if (kind === 'wind') {
+    // One gust passes through the courtyard. A low roll and a softer
+    // whistle rise together, then trail off as the gust moves away.
+    const duration = range(1.6, 2.25)
+    const crest = range(.33, .48)
+    const shape = [[0, 0], [.15, .18], [crest, 1], [.59, .56], [.7, range(.6, .85)], [.89, .12], [1, 0]]
+    position.setValueAtTime(pan, now)
+    position.linearRampToValueAtTime(-pan, now + duration)
+    const air = ctx.createBufferSource()
+    air.buffer = noise
+    const cutoff = ctx.createBiquadFilter()
+    cutoff.type = 'lowpass'
+    cutoff.frequency.value = 1050
+    air.connect(cutoff)
+    function band(hz, q, gain) {
+      const filter = ctx.createBiquadFilter()
+      filter.type = 'bandpass'
+      filter.Q.value = q
+      const level = ctx.createGain()
+      for (const [fraction, strength] of shape) {
+        const t = now + duration * fraction
+        filter.frequency.linearRampToValueAtTime(hz * (1 + .52 * strength), t)
+        level.gain.linearRampToValueAtTime(gain * strength, t)
+      }
+      cutoff.connect(filter).connect(level).connect(dry)
+    }
+    band(range(135, 205), .85, .12)
+    band(range(360, 495), 6, .043)
+    air.start(now, range(0, noise.duration - duration), duration)
   } else {
     // Cricket calls come in short groups of wing strokes, with a rest
     // between calls. Keep the high frequencies well below the other cues.

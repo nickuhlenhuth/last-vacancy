@@ -16,8 +16,9 @@ async function render(mode) {
   const page = await browser.newPage({ offline:true })
   await page.addScriptTag({content:outputFiles[0].text})
   const result = await page.evaluate(async ({mode, preview}) => {
-    const rate = 44100, seconds = 24
-    let clock = 0, mix, seed = 27
+    // This sequence starts with a gust, then drips, crickets and rain on metal.
+    const rate = 44100, seconds = 27
+    let clock = 0, mix, seed = 30
     Math.random = () => (seed = seed * 16807 % 2147483647) / 2147483647
     window.AudioContext = class extends OfflineAudioContext {
       constructor() { super(2, seconds * rate, rate); mix = this }
@@ -66,14 +67,21 @@ async function render(mode) {
 try {
   const { events, peak, data } = await render('outside')
   console.log('Outdoor events',events)
-  assert(events.length >= 2 && peak > .003 && peak < .12)
+  assert(events.length === 4 && peak > .003 && peak < .12)
+  const gust = events[0]
+  assert(gust.end - gust.start > 1.5 && gust.peak > .003 && gust.peak < .04)
   for (const [i,event] of events.entries()) {
     assert(event.end - event.start < 2.5)
     if (i) assert(event.start - events[i-1].end > 2.5)
   }
   for (const [mode, factor] of [['covered',.45],['chat',.5],['off',0],['mute',0]]) {
     const result = await render(mode)
-    assert(Math.abs(result.peak - peak * factor) < .0001, mode + ' peak ' + result.peak)
+    if (!factor) assert.equal(result.peak, 0, mode)
+    else {
+      assert.equal(result.events.length, events.length, mode)
+      for (const [i, event] of result.events.entries())
+        assert(Math.abs(event.peak - events[i].peak * factor) < .0001, mode + ' peak ' + event.peak)
+    }
   }
   console.log('Verified gaps, cover, voice chat attenuation, ambience off and playback mute.')
   if (preview) {

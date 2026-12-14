@@ -187,7 +187,7 @@ export function ambience(button) {
   const enabled = soundSwitch(button, on => {
     if (ctx) outdoors.gain.setTargetAtTime(on ? level : 0, ctx.currentTime, .02)
   })
-  const kinds = ['drips', 'canopy', 'crickets']
+  const kinds = ['drips', 'canopy', 'crickets', 'wind']
   let last, wait = 1.6
   function tick(dt, covered = false, chatting = false) {
     if (!enabled() || !ctx || muted || suspended) return
