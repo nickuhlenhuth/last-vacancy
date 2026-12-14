@@ -1,0 +1,136 @@
+/* The yellow solo and mint online buttons share the cover illustration. */
+#contents .play-panel .caption { font-size: 2.04em }
+#contents #survival {
+  font-size: 5em;
+  bottom: 1.93em;
+  padding: .12em .45em;
+}
+#coop {
+  --paint: #77efd1;
+  color: var(--black);
+  position: absolute;
+  bottom: .34em;
+  left: .54em;
+  width: 96%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: 4.9em/1.2 Digits;
+  letter-spacing: .02em;
+  padding: .14em .45em;
+  transform: rotate(-3deg) skew(-7deg);
+  filter: drop-shadow(.07em .08em 0 #000);
+}
+#coop span {font: .54em Type}
+#coop:is(:hover,:focus-visible) {--paint: var(--paper)}
+#online {
+  height: 100%;
+  display: flex;
+  gap: 2.1em;
+  flex-direction: column;
+}
+#online h3 {font-size: 6.4em; margin: .2em 0 0}
+#online p {margin: 0; font: 2.62em/1.15 Type}
+#online small {font: 2.15em/1.13 Type; color: #655344}
+#online:has(#relay-pass:not([hidden])) {gap:1.45em}
+#relay-pass {
+  width:100%;
+  font:2.6em Type;
+  user-select:text;
+  -webkit-user-select:text;
+  padding:.35em;
+  border:.09em solid #655344;
+  background:#fff9e7;
+  color:var(--black);
+}
+#join-form {
+  border-top: .32em solid;
+  margin-top: 1em;
+  padding-top: 2em;
+  display: grid;
+  gap: 1.3em;
+}
+#join-form label {font: 3em Brush}
+#room-code {
+  user-select: text;
+  -webkit-user-select: text;
+  font: 4.4em/1.2 Digits;
+  letter-spacing: .14em;
+  text-align: center;
+  text-transform: uppercase;
+  padding: .38em;
+  color: #0e1c24;
+  background: #fff9e7;
+  border: .08em dashed #211f19;
+  width: 100%;
+}
+#host-room,#join-room {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: 4.25em/1.2 Digits;
+  letter-spacing: .04em;
+  padding: .38em .64em;
+  background: var(--yellow);
+  border: .085em solid var(--black);
+  box-shadow: .11em .12em var(--black);
+  transform: skew(-5deg);
+}
+#join-room {background:#72edce}
+#online :is(#host-room,#join-room):hover {background:var(--black); color:var(--paper)}
+#online button:disabled {opacity:.55;cursor:progress}
+#online #network-status {color:#a92a16; min-height:2.25em}
+.in-room #game .check-in h1, .in-room #game #prompt .tips {display:none}
+#room {
+  padding: 1.05em 1.4em;
+  background: #081322ef;
+  border-left:.4em solid #76ffda;
+  transform: rotate(-1.5deg);
+  margin-bottom: 2em;
+}
+#room > div {display:flex; justify-content:space-between; align-items:center; gap:.5em; font:1.35em Type}
+#invite {
+  font:1.44em Digits;
+  letter-spacing:.08em;
+  color:#76ffda;
+  user-select:all;
+  -webkit-user-select:all;
+  pointer-events:auto;
+}
+#copy-code {color:var(--yellow);border-bottom:.12em solid; padding:.25em}
+#room #party {border-top:1px solid #4f6266; margin-top:.6em; padding-top:.6em; font-size:1.22em}
+#party span {color:#96bdca}
+#party b {display:block; color:var(--paper);font-weight:inherit}
+#party .ready {color:#76ffda}
+#game #trigger:disabled {opacity:.75;cursor:default;--paint:#adc0bd}
+.in-room #game #trigger {font-size:2em}
+.in-room #partner {white-space:pre-line;line-height:1.55}
+#waiting {
+  position:absolute;
+  bottom:24%;
+  left:50%;
+  translate:-50% 0;
+  width:max-content;
+  max-width:90%;
+  padding:.5em 1em;
+  transform:skew(-5deg);
+  color:#76ffda;
+  letter-spacing:.05em;
+}
+@media(max-aspect-ratio:89/100) {
+  .in-room #room {
+    position:fixed;
+    top:calc(var(--pad) + 46px);
+    left:50%;
+    translate:-50% 0;
+    width:83vw;
+    font-size:min(2.77vw,1.36vh);
+  }
+  .in-room #room #party {font-size:1.15em}
+  .in-room #waiting {bottom:40%}
+}
+@media(max-aspect-ratio:89/100) {
+  .in-room #game #trigger {font-size:4.1em}
+  .in-room #game .check-in {margin-bottom:4em}
+  .in-room #game .turn-hint {display:none}
+}

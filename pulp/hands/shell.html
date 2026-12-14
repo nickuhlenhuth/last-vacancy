@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Nick · Hand study · Last Vacancy</title>
+  <!--STYLE-->
+</head>
+<body>
+  <header>
+    <h1>Last <em>Vacancy</em> <small>Hand study</small></h1>
+    <nav aria-label="Artwork">
+      <button id="sidearm" title="Sidearm (Q)">Sidearm</button>
+      <button id="rifle" title="Rifle (W)">Rifle</button>
+    </nav>
+    <nav aria-label="Layout">
+      <button id="both">Compare</button><button id="one">A only</button><button id="two">B only</button>
+    </nav>
+    <nav aria-label="Appearance">
+      <button id="prop" title="Toggle artwork (G)">Prop</button>
+      <button id="back" title="Swap the background (B)">Paper</button>
+      <button id="hide" title="Clean view (H)">Hide</button>
+    </nav>
+  </header>
+  <main id="stage" aria-label="Drag either view to orbit, scroll to zoom, shift-drag to pan">
+    <section><canvas aria-label="Current first-person model"></canvas>
+      <h2><b>A</b> Current <small id="current">Authored hands</small></h2></section>
+    <section><canvas aria-label="Nick-v2 foreground arms"></canvas>
+      <h2><b>B</b> Nick-v2 <small id="status">Fitted</small></h2></section>
+    <div id="loading" role="status">Loading both rigs…</div>
+  </main>
+  <footer>
+    <div class="tools">
+      <nav aria-label="Camera">
+        <button id="detail">Close</button><button id="pov">Player</button>
+        <button id="left">Left</button><button id="right">Right</button>
+        <button id="reverse">Reverse</button><button id="palm">Palm</button>
+        <button id="reset" title="Reset camera (R)">Reset</button>
+      </nav>
+      <span class="help">Drag to turn &nbsp; / &nbsp; Scroll to zoom &nbsp; / &nbsp; Shift-drag to pan</span>
+      <nav aria-label="Motion">
+        <button id="fit" title="Toggle Nick-v2 contact correction (C)" aria-pressed="true">Fit B</button>
+        <button id="idle">Idle</button><button id="roll">Turn</button><button id="flex">Flex</button>
+      </nav>
+    </div>
+    <div class="timeline">
+      <button id="play" title="Play / pause (Space)">Play</button>
+      <button id="rate" title="Speed (S)">1×</button>
+      <button id="step" title="Next frame (.)">Step</button>
+      <input type="range" id="frame" min="0" max="180" value="0" step="1" aria-label="Animation frame">
+      <output for="frame">0 / 180</output>
+    </div>
+  </footer>
+  <!--GAME-->
+  <!--LICENSES-->
+</body>
+</html>

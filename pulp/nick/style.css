@@ -1,0 +1,248 @@
+#spin,
+#portrait {
+  transform: skewX(-8deg);
+  height: 54px;
+  font-size: 19px;
+}
+#spin[aria-pressed='true'],
+#portrait[aria-pressed='true'] {
+  background: var(--cyan);
+  color: var(--slab);
+}
+#timeline {
+  position: absolute;
+  top: -21px;
+  left: 0;
+  width: 100%;
+  height: 16px;
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  pointer-events: auto;
+  cursor: ew-resize;
+  touch-action: none;
+  --p: 0%;
+}
+#timeline::-webkit-slider-runnable-track {
+  height: 4px;
+  background: linear-gradient(to right, var(--gold) var(--p), #0a121c99 var(--p));
+}
+#timeline::-webkit-slider-thumb {
+  appearance: none;
+  background: var(--gold);
+  width: 9px;
+  height: 14px;
+  margin-top: -5px;
+  box-shadow: 0 0 0 1px #070d17;
+  transform: skewX(-8deg);
+}
+#timeline::-moz-range-track {
+  height: 4px;
+  background: #0a121c99;
+}
+#timeline::-moz-range-progress {
+  height: 4px;
+  background: var(--gold);
+}
+#timeline::-moz-range-thumb {
+  border: 1px solid #0a121c;
+  border-radius: 0;
+  background: var(--gold);
+  width: 9px;
+  height: 14px;
+}
+#panel {
+  max-height: calc(100% - 2 * var(--pad) - 145px);
+}
+body[data-back='Paper'] .help {
+  color: var(--slab);
+  text-shadow: none;
+}
+body[data-back='Paper'] .help button {
+  color: var(--ivory);
+}
+body[data-back='Paper'] #ui:before,
+body[data-back='Paper'] #ui:after {
+  display: none;
+}
+@media (max-width: 1040px) {
+  .help span {
+    display: none;
+  }
+}
+@media (max-width: 835px), (max-height: 510px) {
+  #spin,
+  #portrait,
+  .row {
+    height: 43px;
+    font-size: 16px;
+    padding: 0 8px;
+    gap: 4px;
+  }
+  .row button {
+    font-size: 16px;
+    height: 35px;
+    min-width: 32px;
+    padding: 0 7px;
+  }
+  #spin svg,
+  #portrait svg {
+    width: 17px;
+  }
+}
+@media (max-width: 680px) {
+  .playback {
+    display: grid;
+    grid-template-columns: auto auto 1fr auto;
+    gap: 6px;
+    width: 100%;
+  }
+  .row:first-child {
+    width: fit-content;
+  }
+  #modes {
+    grid-row: 2;
+    grid-column: 1/-1;
+    justify-content: space-evenly;
+  }
+  #modes button {
+    flex: 1;
+  }
+  .help {
+    position: absolute;
+    right: 0;
+    top: 0;
+  }
+  .row,
+  #spin,
+  #portrait {
+    padding: 0 5px;
+  }
+  #portrait {
+    width: fit-content;
+  }
+  #panel {
+    max-height: calc(100% - 202px);
+  }
+}
+@media (max-width: 380px) {
+  #spin svg,
+  #portrait svg {
+    display: none;
+  }
+}
+#compare[aria-pressed='true'] {
+  background: var(--gold);
+  color: var(--slab);
+}
+#reference {
+  pointer-events: none;
+  position: absolute;
+  left: var(--pad);
+  top: 50%;
+  margin: 0;
+  background: var(--slab);
+  border: 4px solid var(--slab);
+  box-shadow: 4px 6px 0 #05080c66;
+  transform: translateY(-50%) rotate(-2deg);
+}
+#reference canvas {
+  width: auto;
+  height: auto;
+  max-width: 24vw;
+  max-height: 58vh;
+}
+#reference figcaption {
+  text-align: center;
+  padding: 5px;
+  font-size: 15px;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+}
+@media (max-width: 870px) {
+  nav button span {
+    display: none;
+  }
+  nav button,
+  #hide {
+    width: 36px;
+    padding: 0;
+  }
+}
+@media (max-width: 680px) {
+  #reference {
+    top: 82px;
+    transform: rotate(-2deg);
+  }
+  #reference canvas {
+    max-width: 20vw;
+    max-height: 31vh;
+  }
+  #reference figcaption {
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    padding: 3px;
+  }
+  #notice {
+    bottom: 135px;
+    pointer-events: none;
+  }
+}
+@media (max-width: 390px) {
+  nav button,
+  #hide {
+    width: 32px;
+    height: 36px;
+  }
+  .sub {
+    font-size: 9px;
+    letter-spacing: 0.105em;
+  }
+  h1 {
+    font-size: 21px;
+  }
+}
+@media (max-width: 350px) {
+  nav button,
+  #hide {
+    width: 28px;
+  }
+  .sub {
+    letter-spacing: 0;
+  }
+}
+@media (max-width: 430px) {
+  nav {
+    gap: 2px;
+  }
+  nav button {
+    min-width: 28px;
+    padding: 0 5px;
+  }
+}
+@media (min-width: 1251px) and (max-width: 1599px) {
+  nav button {
+    gap: 6px;
+    padding: 0 9px;
+    font-size: 16px;
+  }
+}
+@media (max-width: 1250px) {
+  nav button span {
+    display: none;
+  }
+  nav button {
+    padding: 0 11px;
+  }
+}
+@media (max-width: 450px) {
+  nav button,
+  #hide {
+    min-width: 25px;
+    width: 29px;
+    padding: 0;
+  }
+  nav svg {
+    width: 17px;
+  }
+}

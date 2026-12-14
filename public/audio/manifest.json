@@ -1,0 +1,1331 @@
+{
+  "model_id": "eleven_text_to_sound_v3",
+  "output_format": "mp3_44100_128",
+  "prompt_influence": 0.42,
+  "variations": 3,
+  "sounds": {
+    "hit": {
+      "category": "impacts",
+      "duration_seconds": 0.6,
+      "prompt": "WHAP! One meaty impact through soaking wet cloth, punchy hollow thump and an exaggerated splash of thick liquid spraying outwards. Crisp immediate attack. Gritty pulp horror game Foley, close and isolated. No gunfire, music or voice.",
+      "assets": [
+        {
+          "variation": 1,
+          "file": "impacts/hit-01.mp3",
+          "request": {
+            "text": "WHAP! One meaty impact through soaking wet cloth, punchy hollow thump and an exaggerated splash of thick liquid spraying outwards. Crisp immediate attack. Gritty pulp horror game Foley, close and isolated. No gunfire, music or voice.",
+            "duration_seconds": 0.6,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-13T23:26:42.412Z",
+          "bytes": 10492,
+          "sha256": "302a5d6bc963bc1e71fb82a5ceaf2b6f75cbd8bf52343d62931c7e256b262a80",
+          "credits": 6
+        },
+        {
+          "variation": 2,
+          "file": "impacts/hit-02.mp3",
+          "request": {
+            "text": "WHAP! One meaty impact through soaking wet cloth, punchy hollow thump and an exaggerated splash of thick liquid spraying outwards. Crisp immediate attack. Gritty pulp horror game Foley, close and isolated. No gunfire, music or voice.",
+            "duration_seconds": 0.6,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-13T23:27:03.330Z",
+          "bytes": 10492,
+          "sha256": "d250989f6540f0c8b52e2f82fe96982f3783ba1901a8b9ed051ff951fd5fd13a",
+          "credits": 6
+        },
+        {
+          "variation": 3,
+          "file": "impacts/hit-03.mp3",
+          "request": {
+            "text": "WHAP! One meaty impact through soaking wet cloth, punchy hollow thump and an exaggerated splash of thick liquid spraying outwards. Crisp immediate attack. Gritty pulp horror game Foley, close and isolated. No gunfire, music or voice.",
+            "duration_seconds": 0.6,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-13T23:27:04.012Z",
+          "bytes": 10492,
+          "sha256": "2d53a6f78b13891886df271633ba1203b7d609523c7dd3b0709b122a1eb83b94",
+          "credits": 6
+        }
+      ]
+    },
+    "kill": {
+      "category": "impacts",
+      "duration_seconds": 1,
+      "prompt": "SPLOSH! One extravagant comic horror finishing impact. A deep tight crunch right at the start bursts into a huge wet splatter like a dropped watermelon, then scattered sticky droplets patter on asphalt. Close, punchy, isolated game effect. No gunfire, music or voice.",
+      "assets": [
+        {
+          "variation": 1,
+          "file": "impacts/kill-01.mp3",
+          "request": {
+            "text": "SPLOSH! One extravagant comic horror finishing impact. A deep tight crunch right at the start bursts into a huge wet splatter like a dropped watermelon, then scattered sticky droplets patter on asphalt. Close, punchy, isolated game effect. No gunfire, music or voice.",
+            "duration_seconds": 1,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-13T23:27:05.163Z",
+          "bytes": 17179,
+          "sha256": "6957e98745420c96e1862174d46f52a86d532606aa25e0c5ab9323ebfe01056a",
+          "credits": 10
+        },
+        {
+          "variation": 2,
+          "file": "impacts/kill-02.mp3",
+          "request": {
+            "text": "SPLOSH! One extravagant comic horror finishing impact. A deep tight crunch right at the start bursts into a huge wet splatter like a dropped watermelon, then scattered sticky droplets patter on asphalt. Close, punchy, isolated game effect. No gunfire, music or voice.",
+            "duration_seconds": 1,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-13T23:27:05.856Z",
+          "bytes": 17179,
+          "sha256": "12e04ddf9417aacdb385155a0a29e30a227cd801198aabe794a0455edf373593",
+          "credits": 10
+        },
+        {
+          "variation": 3,
+          "file": "impacts/kill-03.mp3",
+          "request": {
+            "text": "SPLOSH! One extravagant comic horror finishing impact. A deep tight crunch right at the start bursts into a huge wet splatter like a dropped watermelon, then scattered sticky droplets patter on asphalt. Close, punchy, isolated game effect. No gunfire, music or voice.",
+            "duration_seconds": 1,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-13T23:27:06.658Z",
+          "bytes": 17179,
+          "sha256": "39eb58a6a917a4961a5d0c369400059a1b6ad575fd9581ff3032d481f253e4e2",
+          "credits": 10
+        }
+      ]
+    },
+    "grunt": {
+      "category": "infected",
+      "duration_seconds": 1.4,
+      "prompt": "One low monstrous zombie grunt surging into a guttural gravelly growl and dying in a wet throat rattle. Strained, hungry, feral, gritty midnight horror comic. One creature alone, close dry recording, strictly nonverbal. No speech, words, ambience or music.",
+      "assets": [
+        {
+          "variation": 1,
+          "file": "infected/grunt-01.mp3",
+          "request": {
+            "text": "One low monstrous zombie grunt surging into a guttural gravelly growl and dying in a wet throat rattle. Strained, hungry, feral, gritty midnight horror comic. One creature alone, close dry recording, strictly nonverbal. No speech, words, ambience or music.",
+            "duration_seconds": 1.4,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-13T23:27:07.291Z",
+          "bytes": 23030,
+          "sha256": "cdd3d12c9e4d1f06372590ea3f3ed3592d8f8b26eff30173d18865c2e51bb2a8",
+          "credits": 14
+        },
+        {
+          "variation": 2,
+          "file": "infected/grunt-02.mp3",
+          "request": {
+            "text": "One low monstrous zombie grunt surging into a guttural gravelly growl and dying in a wet throat rattle. Strained, hungry, feral, gritty midnight horror comic. One creature alone, close dry recording, strictly nonverbal. No speech, words, ambience or music.",
+            "duration_seconds": 1.4,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-13T23:27:07.965Z",
+          "bytes": 23030,
+          "sha256": "484ab655b46743f967159233a0be4aa1e085041935383ad241167b08cfeb1a71",
+          "credits": 14
+        },
+        {
+          "variation": 3,
+          "file": "infected/grunt-03.mp3",
+          "request": {
+            "text": "One low monstrous zombie grunt surging into a guttural gravelly growl and dying in a wet throat rattle. Strained, hungry, feral, gritty midnight horror comic. One creature alone, close dry recording, strictly nonverbal. No speech, words, ambience or music.",
+            "duration_seconds": 1.4,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-13T23:27:08.722Z",
+          "bytes": 23030,
+          "sha256": "6f1f3e26b219701c01f0457355fd864071970262345579b4e173cd87fbc2c9b8",
+          "credits": 14
+        }
+      ]
+    },
+    "growl": {
+      "category": "infected",
+      "duration_seconds": 1.4,
+      "prompt": "A single feral undead creature snarls, a higher pitched raspy growl with a ragged wheezing hiss at the end. Fast predatory attack, raw gritty pulp horror. Close, dry, isolated creature sound, strictly nonverbal. No speech, words, ambience or music.",
+      "assets": [
+        {
+          "variation": 1,
+          "file": "infected/growl-01.mp3",
+          "request": {
+            "text": "A single feral undead creature snarls, a higher pitched raspy growl with a ragged wheezing hiss at the end. Fast predatory attack, raw gritty pulp horror. Close, dry, isolated creature sound, strictly nonverbal. No speech, words, ambience or music.",
+            "duration_seconds": 1.4,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-13T23:27:10.378Z",
+          "bytes": 23030,
+          "sha256": "504df7fe8ba400d355a9a227f2bf5942697f09ef2490789f62560d867b64ccb2",
+          "credits": 14
+        },
+        {
+          "variation": 2,
+          "file": "infected/growl-02.mp3",
+          "request": {
+            "text": "A single feral undead creature snarls, a higher pitched raspy growl with a ragged wheezing hiss at the end. Fast predatory attack, raw gritty pulp horror. Close, dry, isolated creature sound, strictly nonverbal. No speech, words, ambience or music.",
+            "duration_seconds": 1.4,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-13T23:27:10.972Z",
+          "bytes": 23030,
+          "sha256": "23285209682300097892c4a364f92484731cb78559ec41422dc59a4f8be50e66",
+          "credits": 14
+        },
+        {
+          "variation": 3,
+          "file": "infected/growl-03.mp3",
+          "request": {
+            "text": "A single feral undead creature snarls, a higher pitched raspy growl with a ragged wheezing hiss at the end. Fast predatory attack, raw gritty pulp horror. Close, dry, isolated creature sound, strictly nonverbal. No speech, words, ambience or music.",
+            "duration_seconds": 1.4,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-13T23:27:11.544Z",
+          "bytes": 23030,
+          "sha256": "0b64c665f3aeb54899bed6708e13a6b4df5167ce23feb10f73e2965568d8aa9f",
+          "credits": 14
+        }
+      ]
+    },
+    "shoot": {
+      "category": "player",
+      "duration_seconds": 0.8,
+      "prompt": "One punchy stylized comic book gunshot. Instant sharp crack layered with a heavy low kick and one short gritty slapback from concrete motel walls. Tight arcade horror sound design, dry foreground detail. Single isolated blast. No other action, voices or music.",
+      "assets": [
+        {
+          "variation": 1,
+          "file": "player/shoot-01.mp3",
+          "request": {
+            "text": "One punchy stylized comic book gunshot. Instant sharp crack layered with a heavy low kick and one short gritty slapback from concrete motel walls. Tight arcade horror sound design, dry foreground detail. Single isolated blast. No other action, voices or music.",
+            "duration_seconds": 0.8,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-13T23:27:12.059Z",
+          "bytes": 13835,
+          "sha256": "f709afaceaeb1fe3d35ad204a1548a5a34b41082a7a8ee052660b7c7f375401c",
+          "credits": 8
+        },
+        {
+          "variation": 2,
+          "file": "player/shoot-02.mp3",
+          "request": {
+            "text": "One punchy stylized comic book gunshot. Instant sharp crack layered with a heavy low kick and one short gritty slapback from concrete motel walls. Tight arcade horror sound design, dry foreground detail. Single isolated blast. No other action, voices or music.",
+            "duration_seconds": 0.8,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-13T23:27:12.669Z",
+          "bytes": 13835,
+          "sha256": "a6fa50a04bd4a9e9fec8f5f97c94fbd0dfe72740d6093fb15ba0eb9d9a5fcebc",
+          "credits": 8
+        },
+        {
+          "variation": 3,
+          "file": "player/shoot-03.mp3",
+          "request": {
+            "text": "One punchy stylized comic book gunshot. Instant sharp crack layered with a heavy low kick and one short gritty slapback from concrete motel walls. Tight arcade horror sound design, dry foreground detail. Single isolated blast. No other action, voices or music.",
+            "duration_seconds": 0.8,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-13T23:27:13.640Z",
+          "bytes": 13835,
+          "sha256": "9bc10a9c8f24160527fcc48384969aa56c367b32922bf684e72c769d52a86198",
+          "credits": 8
+        }
+      ]
+    },
+    "shove": {
+      "category": "player",
+      "duration_seconds": 0.5,
+      "prompt": "One forceful air whoosh of a leather jacket sleeve thrust forward, quick heavy fabric snap and a dry cuff creak. Fast, exaggerated pulp action game Foley. Close and isolated, no impact, no voice or music.",
+      "assets": [
+        {
+          "variation": 1,
+          "file": "player/shove-01.mp3",
+          "request": {
+            "text": "One forceful air whoosh of a leather jacket sleeve thrust forward, quick heavy fabric snap and a dry cuff creak. Fast, exaggerated pulp action game Foley. Close and isolated, no impact, no voice or music.",
+            "duration_seconds": 0.5,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-13T23:27:14.410Z",
+          "bytes": 8820,
+          "sha256": "0c83b5096f744c822c29bd80d43e4b66300972cee8929506a425e1ab92167540",
+          "credits": 5
+        },
+        {
+          "variation": 2,
+          "file": "player/shove-02.mp3",
+          "request": {
+            "text": "One forceful air whoosh of a leather jacket sleeve thrust forward, quick heavy fabric snap and a dry cuff creak. Fast, exaggerated pulp action game Foley. Close and isolated, no impact, no voice or music.",
+            "duration_seconds": 0.5,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-13T23:27:15.484Z",
+          "bytes": 8820,
+          "sha256": "49fd3e5af1c12f9aaef0104397df2a5e67c51a15b638f6839df34177dfaafcdd",
+          "credits": 5
+        },
+        {
+          "variation": 3,
+          "file": "player/shove-03.mp3",
+          "request": {
+            "text": "One forceful air whoosh of a leather jacket sleeve thrust forward, quick heavy fabric snap and a dry cuff creak. Fast, exaggerated pulp action game Foley. Close and isolated, no impact, no voice or music.",
+            "duration_seconds": 0.5,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-13T23:27:16.886Z",
+          "bytes": 8820,
+          "sha256": "bb9e6a379186a3ad2e613720a78041711a6186813e587daf55745aacda040e2c",
+          "credits": 5
+        }
+      ]
+    },
+    "ouch": {
+      "category": "player",
+      "duration_seconds": 0.8,
+      "prompt": "A sudden heavy body blow against a thick leather jacket, deep blunt thud with a sharp leather scuff and a brief winded exhale. First person gritty survival horror game hit feedback. Close, dry, isolated. No words or music.",
+      "assets": [
+        {
+          "variation": 1,
+          "file": "player/ouch-01.mp3",
+          "request": {
+            "text": "A sudden heavy body blow against a thick leather jacket, deep blunt thud with a sharp leather scuff and a brief winded exhale. First person gritty survival horror game hit feedback. Close, dry, isolated. No words or music.",
+            "duration_seconds": 0.8,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-13T23:27:17.467Z",
+          "bytes": 13835,
+          "sha256": "8efc3bb1f554da84899d19088fde3312fae6b4bd0034678e004c2278b86c0fde",
+          "credits": 8
+        },
+        {
+          "variation": 2,
+          "file": "player/ouch-02.mp3",
+          "request": {
+            "text": "A sudden heavy body blow against a thick leather jacket, deep blunt thud with a sharp leather scuff and a brief winded exhale. First person gritty survival horror game hit feedback. Close, dry, isolated. No words or music.",
+            "duration_seconds": 0.8,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-13T23:27:18.010Z",
+          "bytes": 13835,
+          "sha256": "7dabb73e54ebe65e1616250407da02924f6acedbfbc47a33f3a948c2fce73117",
+          "credits": 8
+        },
+        {
+          "variation": 3,
+          "file": "player/ouch-03.mp3",
+          "request": {
+            "text": "A sudden heavy body blow against a thick leather jacket, deep blunt thud with a sharp leather scuff and a brief winded exhale. First person gritty survival horror game hit feedback. Close, dry, isolated. No words or music.",
+            "duration_seconds": 0.8,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-13T23:27:18.837Z",
+          "bytes": 13835,
+          "sha256": "6d854713a4180683e412b4158cd71cb413e88e7ed11bd54b3c73de75db8b26d1",
+          "credits": 8
+        }
+      ]
+    },
+    "reload": {
+      "category": "player",
+      "duration_seconds": 1.1,
+      "prompt": "One quick stylized reload effect for an arcade horror game. Bright metallic double click, a short sliding scrape, then a heavy satisfying spring-loaded ka-CHUNK. Gritty close Foley with strong transients, isolated, no gunshot, no voice, no music.",
+      "assets": [
+        {
+          "variation": 1,
+          "file": "player/reload-01.mp3",
+          "request": {
+            "text": "One quick stylized reload effect for an arcade horror game. Bright metallic double click, a short sliding scrape, then a heavy satisfying spring-loaded ka-CHUNK. Gritty close Foley with strong transients, isolated, no gunshot, no voice, no music.",
+            "duration_seconds": 1.1,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-13T23:27:19.549Z",
+          "bytes": 18433,
+          "sha256": "b3c719f1cd0ea91926d80ad2d7f330cfae5e4e0abdbaf63ad586f92b79126572",
+          "credits": 11
+        },
+        {
+          "variation": 2,
+          "file": "player/reload-02.mp3",
+          "request": {
+            "text": "One quick stylized reload effect for an arcade horror game. Bright metallic double click, a short sliding scrape, then a heavy satisfying spring-loaded ka-CHUNK. Gritty close Foley with strong transients, isolated, no gunshot, no voice, no music.",
+            "duration_seconds": 1.1,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-13T23:27:20.981Z",
+          "bytes": 18433,
+          "sha256": "9da21a677b7a9948b167d00403062c4e400202a6cd93a6706641682487fe0a1f",
+          "credits": 11
+        },
+        {
+          "variation": 3,
+          "file": "player/reload-03.mp3",
+          "request": {
+            "text": "One quick stylized reload effect for an arcade horror game. Bright metallic double click, a short sliding scrape, then a heavy satisfying spring-loaded ka-CHUNK. Gritty close Foley with strong transients, isolated, no gunshot, no voice, no music.",
+            "duration_seconds": 1.1,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-13T23:27:21.749Z",
+          "bytes": 18433,
+          "sha256": "db8716adedf5032698b95e14c9c32eefccc8e347147fa0e871f3c28491d901af",
+          "credits": 11
+        }
+      ]
+    },
+    "step": {
+      "category": "foley",
+      "duration_seconds": 0.5,
+      "prompt": "One heavy boot footstep landing immediately on wet cracked asphalt, a short rubber sole thud and tiny splash of gritty water. Single tight isolated footfall for a rainy zombie game. No rain bed, no additional steps, no voice or music.",
+      "assets": [
+        {
+          "variation": 1,
+          "file": "foley/step-01.mp3",
+          "request": {
+            "text": "One heavy boot footstep landing immediately on wet cracked asphalt, a short rubber sole thud and tiny splash of gritty water. Single tight isolated footfall for a rainy zombie game. No rain bed, no additional steps, no voice or music.",
+            "duration_seconds": 0.5,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-13T23:27:22.294Z",
+          "bytes": 8820,
+          "sha256": "440cea8e68cd370084cb17d027bf2cf8dbcbc2acd6b053a85b3ea7639e3b1344",
+          "credits": 5
+        },
+        {
+          "variation": 2,
+          "file": "foley/step-02.mp3",
+          "request": {
+            "text": "One heavy boot footstep landing immediately on wet cracked asphalt, a short rubber sole thud and tiny splash of gritty water. Single tight isolated footfall for a rainy zombie game. No rain bed, no additional steps, no voice or music.",
+            "duration_seconds": 0.5,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-13T23:27:23.068Z",
+          "bytes": 8820,
+          "sha256": "318fdb363d0c4e4fb3d746428b78dfcefd50d038ad3f726f177c6babab03e9be",
+          "credits": 5
+        },
+        {
+          "variation": 3,
+          "file": "foley/step-03.mp3",
+          "request": {
+            "text": "One heavy boot footstep landing immediately on wet cracked asphalt, a short rubber sole thud and tiny splash of gritty water. Single tight isolated footfall for a rainy zombie game. No rain bed, no additional steps, no voice or music.",
+            "duration_seconds": 0.5,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-13T23:27:23.686Z",
+          "bytes": 8820,
+          "sha256": "b077dc11303894c11df49e90499de669fd2898f409e184db111c34bf707a27c4",
+          "credits": 5
+        }
+      ]
+    },
+    "fall": {
+      "category": "foley",
+      "duration_seconds": 1,
+      "prompt": "One heavy limp body flops onto wet pavement, broad bassy THUMP on the first beat, a rattling belt buckle and a loose splash of rainwater. Gritty comic zombie game Foley. Dry and isolated, no groan, no music.",
+      "assets": [
+        {
+          "variation": 1,
+          "file": "foley/fall-01.mp3",
+          "request": {
+            "text": "One heavy limp body flops onto wet pavement, broad bassy THUMP on the first beat, a rattling belt buckle and a loose splash of rainwater. Gritty comic zombie game Foley. Dry and isolated, no groan, no music.",
+            "duration_seconds": 1,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-13T23:27:24.494Z",
+          "bytes": 17179,
+          "sha256": "9e4c635e87eb46dfd3f826640bf20eb6b2ae73c97ce8303b64b3da369c7e4595",
+          "credits": 10
+        },
+        {
+          "variation": 2,
+          "file": "foley/fall-02.mp3",
+          "request": {
+            "text": "One heavy limp body flops onto wet pavement, broad bassy THUMP on the first beat, a rattling belt buckle and a loose splash of rainwater. Gritty comic zombie game Foley. Dry and isolated, no groan, no music.",
+            "duration_seconds": 1,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-13T23:27:25.414Z",
+          "bytes": 17179,
+          "sha256": "b68079548f7f5e5ebf9d321bd84c093361aef0db257ce72a23cbf671419b4b3d",
+          "credits": 10
+        },
+        {
+          "variation": 3,
+          "file": "foley/fall-03.mp3",
+          "request": {
+            "text": "One heavy limp body flops onto wet pavement, broad bassy THUMP on the first beat, a rattling belt buckle and a loose splash of rainwater. Gritty comic zombie game Foley. Dry and isolated, no groan, no music.",
+            "duration_seconds": 1,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-13T23:27:26.013Z",
+          "bytes": 17179,
+          "sha256": "0dedc0e82c43fb5733e895d144cdcde7d7d95c7f4f13335db43f17a80683c4e3",
+          "credits": 10
+        }
+      ]
+    },
+    "thunder": {
+      "category": "weather",
+      "duration_seconds": 2.9,
+      "prompt": "A single fork of thunder breaks over a deserted roadside motel at midnight. Sharp electric tear at the start, a huge rolling low rumble echoes between concrete walls and fades naturally into silence. Cinematic pulp noir storm, just thunder. No rain bed or music.",
+      "assets": [
+        {
+          "variation": 1,
+          "file": "weather/thunder-01.mp3",
+          "request": {
+            "text": "A single fork of thunder breaks over a deserted roadside motel at midnight. Sharp electric tear at the start, a huge rolling low rumble echoes between concrete walls and fades naturally into silence. Cinematic pulp noir storm, just thunder. No rain bed or music.",
+            "duration_seconds": 2.9,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-13T23:27:27.052Z",
+          "bytes": 47272,
+          "sha256": "d1eba9bf62e876ed223a7caeb6ec1ffc4a726636923c23e7ed320240c4ede0ca",
+          "credits": 29
+        },
+        {
+          "variation": 2,
+          "file": "weather/thunder-02.mp3",
+          "request": {
+            "text": "A single fork of thunder breaks over a deserted roadside motel at midnight. Sharp electric tear at the start, a huge rolling low rumble echoes between concrete walls and fades naturally into silence. Cinematic pulp noir storm, just thunder. No rain bed or music.",
+            "duration_seconds": 2.9,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-13T23:27:27.715Z",
+          "bytes": 47272,
+          "sha256": "1046007f097e69cd30e4bf76b027085181cc36833478d440d3a04401db6b51d5",
+          "credits": 29
+        },
+        {
+          "variation": 3,
+          "file": "weather/thunder-03.mp3",
+          "request": {
+            "text": "A single fork of thunder breaks over a deserted roadside motel at midnight. Sharp electric tear at the start, a huge rolling low rumble echoes between concrete walls and fades naturally into silence. Cinematic pulp noir storm, just thunder. No rain bed or music.",
+            "duration_seconds": 2.9,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-13T23:27:28.574Z",
+          "bytes": 47272,
+          "sha256": "f8539121c6a91a63c5e962903d540fb9dc4907c6ee2d3162cb50245a6c1825a3",
+          "credits": 29
+        }
+      ]
+    },
+    "win": {
+      "category": "stingers",
+      "duration_seconds": 1.5,
+      "prompt": "Very short victory sting for a gritty horror comic arcade game. Three rising twangy distorted surf guitar notes over one punchy floor tom hit. Defiant, hard-won relief at a neon motel. Sharp attack, quick spring reverb decay to silence. Instrumental only.",
+      "assets": [
+        {
+          "variation": 1,
+          "file": "stingers/win-01.mp3",
+          "request": {
+            "text": "Very short victory sting for a gritty horror comic arcade game. Three rising twangy distorted surf guitar notes over one punchy floor tom hit. Defiant, hard-won relief at a neon motel. Sharp attack, quick spring reverb decay to silence. Instrumental only.",
+            "duration_seconds": 1.5,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-13T23:27:29.157Z",
+          "bytes": 24702,
+          "sha256": "d218c920de6f6ab3576479c5548095f8c447e5d9364a8410925af932cd7f0b13",
+          "credits": 15
+        },
+        {
+          "variation": 2,
+          "file": "stingers/win-02.mp3",
+          "request": {
+            "text": "Very short victory sting for a gritty horror comic arcade game. Three rising twangy distorted surf guitar notes over one punchy floor tom hit. Defiant, hard-won relief at a neon motel. Sharp attack, quick spring reverb decay to silence. Instrumental only.",
+            "duration_seconds": 1.5,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-13T23:27:29.694Z",
+          "bytes": 24702,
+          "sha256": "0a115d6aa4368d5850dec45c9a9f28de40970b58f1e49611fc818853a5397bfd",
+          "credits": 15
+        },
+        {
+          "variation": 3,
+          "file": "stingers/win-03.mp3",
+          "request": {
+            "text": "Very short victory sting for a gritty horror comic arcade game. Three rising twangy distorted surf guitar notes over one punchy floor tom hit. Defiant, hard-won relief at a neon motel. Sharp attack, quick spring reverb decay to silence. Instrumental only.",
+            "duration_seconds": 1.5,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-13T23:27:30.590Z",
+          "bytes": 24702,
+          "sha256": "94f8a7289903c087277ade0d42c6e954ce48f7d95ccfa0fb9c173f9f84b49c5d",
+          "credits": 15
+        }
+      ]
+    },
+    "lose": {
+      "category": "stingers",
+      "duration_seconds": 1.5,
+      "prompt": "Brief game over sting for a gritty zombie comic. One deep dissonant electric guitar chord bends down, frays like a slowing tape and chokes off into silence. Ominous motel noir, crunchy vintage amp. Instrumental only, no other sounds.",
+      "assets": [
+        {
+          "variation": 1,
+          "file": "stingers/lose-01.mp3",
+          "request": {
+            "text": "Brief game over sting for a gritty zombie comic. One deep dissonant electric guitar chord bends down, frays like a slowing tape and chokes off into silence. Ominous motel noir, crunchy vintage amp. Instrumental only, no other sounds.",
+            "duration_seconds": 1.5,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-13T23:27:31.275Z",
+          "bytes": 24702,
+          "sha256": "0a608730cbdafb92a612b8a281d0683450e05709bf34528ae808d782fb74fa29",
+          "credits": 15
+        },
+        {
+          "variation": 2,
+          "file": "stingers/lose-02.mp3",
+          "request": {
+            "text": "Brief game over sting for a gritty zombie comic. One deep dissonant electric guitar chord bends down, frays like a slowing tape and chokes off into silence. Ominous motel noir, crunchy vintage amp. Instrumental only, no other sounds.",
+            "duration_seconds": 1.5,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-13T23:27:31.958Z",
+          "bytes": 24702,
+          "sha256": "25fadce44c3e74433969c0c6fee927fa701bf739f0580f0e062101b321f1a6c3",
+          "credits": 15
+        },
+        {
+          "variation": 3,
+          "file": "stingers/lose-03.mp3",
+          "request": {
+            "text": "Brief game over sting for a gritty zombie comic. One deep dissonant electric guitar chord bends down, frays like a slowing tape and chokes off into silence. Ominous motel noir, crunchy vintage amp. Instrumental only, no other sounds.",
+            "duration_seconds": 1.5,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-13T23:27:32.475Z",
+          "bytes": 24702,
+          "sha256": "ae548467da754428124c8e2944b34db6c8c837e719297fe3ef7c121ae064f05a",
+          "credits": 15
+        }
+      ]
+    },
+    "sidearm": {
+      "category": "loadout",
+      "duration_seconds": 0.7,
+      "prompt": "BAP! Single punchy pistol shot for an arcade action game. Immediate tight dry snap with a weighty low thwack and tiny bright metallic tick, short reflection off a concrete wall. One distinct hit up front, clean decay. Isolated game sound, no voices, music or background noise.",
+      "assets": [
+        {
+          "variation": 1,
+          "file": "loadout/sidearm-01.mp3",
+          "request": {
+            "text": "BAP! Single punchy pistol shot for an arcade action game. Immediate tight dry snap with a weighty low thwack and tiny bright metallic tick, short reflection off a concrete wall. One distinct hit up front, clean decay. Isolated game sound, no voices, music or background noise.",
+            "duration_seconds": 0.7,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-14T00:02:22.892Z",
+          "bytes": 12163,
+          "sha256": "1b2f16ef7b3312610021547121464ccbab856f508d983a409d15ca1a62fe2182",
+          "credits": 7
+        },
+        {
+          "variation": 2,
+          "file": "loadout/sidearm-02.mp3",
+          "request": {
+            "text": "BAP! Single punchy pistol shot for an arcade action game. Immediate tight dry snap with a weighty low thwack and tiny bright metallic tick, short reflection off a concrete wall. One distinct hit up front, clean decay. Isolated game sound, no voices, music or background noise.",
+            "duration_seconds": 0.7,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-14T00:02:23.445Z",
+          "bytes": 12163,
+          "sha256": "728e292158334c1e5d6e422dad72c4200ee24cc42f1ebc1e39fa4a434cc2ed6a",
+          "credits": 7
+        },
+        {
+          "variation": 3,
+          "file": "loadout/sidearm-03.mp3",
+          "request": {
+            "text": "BAP! Single punchy pistol shot for an arcade action game. Immediate tight dry snap with a weighty low thwack and tiny bright metallic tick, short reflection off a concrete wall. One distinct hit up front, clean decay. Isolated game sound, no voices, music or background noise.",
+            "duration_seconds": 0.7,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-14T00:02:24.120Z",
+          "bytes": 12163,
+          "sha256": "4db1a2f0f06c98814a794cf1aa7dd3c4641ab6e090510ec743a6d08135405585",
+          "credits": 7
+        }
+      ]
+    },
+    "scatter": {
+      "category": "loadout",
+      "duration_seconds": 1,
+      "prompt": "KRA-BOOM! One huge cinematic shotgun blast for a comic horror game. Sudden explosive bark with a thick bassy body, crunchy midrange, short rattling reflection in a motel courtyard. One blast then decay. Isolated game sound, no voices, music or background noise.",
+      "assets": [
+        {
+          "variation": 1,
+          "file": "loadout/scatter-01.mp3",
+          "request": {
+            "text": "KRA-BOOM! One huge cinematic shotgun blast for a comic horror game. Sudden explosive bark with a thick bassy body, crunchy midrange, short rattling reflection in a motel courtyard. One blast then decay. Isolated game sound, no voices, music or background noise.",
+            "duration_seconds": 1,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-14T00:02:24.697Z",
+          "bytes": 17179,
+          "sha256": "88b502d9ac3a83a08031870f6ebf918b953f2b9b407f9e39d705bbc60d4fec9e",
+          "credits": 10
+        },
+        {
+          "variation": 2,
+          "file": "loadout/scatter-02.mp3",
+          "request": {
+            "text": "KRA-BOOM! One huge cinematic shotgun blast for a comic horror game. Sudden explosive bark with a thick bassy body, crunchy midrange, short rattling reflection in a motel courtyard. One blast then decay. Isolated game sound, no voices, music or background noise.",
+            "duration_seconds": 1,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-14T00:02:25.404Z",
+          "bytes": 17179,
+          "sha256": "496b0caac99661ea09d92987d0abe1193554d7952f66b6a5ccc0d672677275ce",
+          "credits": 10
+        },
+        {
+          "variation": 3,
+          "file": "loadout/scatter-03.mp3",
+          "request": {
+            "text": "KRA-BOOM! One huge cinematic shotgun blast for a comic horror game. Sudden explosive bark with a thick bassy body, crunchy midrange, short rattling reflection in a motel courtyard. One blast then decay. Isolated game sound, no voices, music or background noise.",
+            "duration_seconds": 1,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-14T00:02:26.003Z",
+          "bytes": 17179,
+          "sha256": "6e09f4a9ce053671684316f541a57ac2b3721e90799b9a71648ab8e6c2769f58",
+          "credits": 10
+        }
+      ]
+    },
+    "rapid": {
+      "category": "loadout",
+      "duration_seconds": 0.5,
+      "prompt": "TACK! A single compact assault rifle shot for a fast action game. One crisp biting crack layered with a hard low punch, short dry tail, immediate attack. Exactly one isolated transient, no burst or repetition. Isolated game sound, no voices, music or background noise.",
+      "assets": [
+        {
+          "variation": 1,
+          "file": "loadout/rapid-01.mp3",
+          "request": {
+            "text": "TACK! A single compact assault rifle shot for a fast action game. One crisp biting crack layered with a hard low punch, short dry tail, immediate attack. Exactly one isolated transient, no burst or repetition. Isolated game sound, no voices, music or background noise.",
+            "duration_seconds": 0.5,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-14T00:02:26.725Z",
+          "bytes": 8820,
+          "sha256": "6843cc3c96f94808fe2aebcd24b2b10884efb87c27caa186aee0780d11ba1fc7",
+          "credits": 5
+        },
+        {
+          "variation": 2,
+          "file": "loadout/rapid-02.mp3",
+          "request": {
+            "text": "TACK! A single compact assault rifle shot for a fast action game. One crisp biting crack layered with a hard low punch, short dry tail, immediate attack. Exactly one isolated transient, no burst or repetition. Isolated game sound, no voices, music or background noise.",
+            "duration_seconds": 0.5,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-14T00:02:27.366Z",
+          "bytes": 8820,
+          "sha256": "338a488b340c62a086e8daaebfcc5886dfd61a71bb73b82f68e0f2529cc993ff",
+          "credits": 5
+        },
+        {
+          "variation": 3,
+          "file": "loadout/rapid-03.mp3",
+          "request": {
+            "text": "TACK! A single compact assault rifle shot for a fast action game. One crisp biting crack layered with a hard low punch, short dry tail, immediate attack. Exactly one isolated transient, no burst or repetition. Isolated game sound, no voices, music or background noise.",
+            "duration_seconds": 0.5,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-14T00:02:28.103Z",
+          "bytes": 8820,
+          "sha256": "7dc4bea19c439f33c0113e0972b806b9fdd650291d48896cb483938533bd594f",
+          "credits": 5
+        }
+      ]
+    },
+    "slice": {
+      "category": "loadout",
+      "duration_seconds": 0.5,
+      "prompt": "FWISH! A single rapid knife slash through air in a pulp action game. Tight rising whip of air, blade singing with a faint metallic zing and short downward pitch sweep. Sharp and close, clean finish. Isolated game sound, no voices, music or background noise.",
+      "assets": [
+        {
+          "variation": 1,
+          "file": "loadout/slice-01.mp3",
+          "request": {
+            "text": "FWISH! A single rapid knife slash through air in a pulp action game. Tight rising whip of air, blade singing with a faint metallic zing and short downward pitch sweep. Sharp and close, clean finish. Isolated game sound, no voices, music or background noise.",
+            "duration_seconds": 0.5,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-14T00:02:28.778Z",
+          "bytes": 8820,
+          "sha256": "dda27e8d499191938a29ff54ced99c202ec9eb82dae7d21b1002092d2373911a",
+          "credits": 5
+        },
+        {
+          "variation": 2,
+          "file": "loadout/slice-02.mp3",
+          "request": {
+            "text": "FWISH! A single rapid knife slash through air in a pulp action game. Tight rising whip of air, blade singing with a faint metallic zing and short downward pitch sweep. Sharp and close, clean finish. Isolated game sound, no voices, music or background noise.",
+            "duration_seconds": 0.5,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-14T00:02:29.283Z",
+          "bytes": 8820,
+          "sha256": "7b9a2000b1a564e85796426faa00479c9811c217141b5344d3c03db9f49cb1e3",
+          "credits": 5
+        },
+        {
+          "variation": 3,
+          "file": "loadout/slice-03.mp3",
+          "request": {
+            "text": "FWISH! A single rapid knife slash through air in a pulp action game. Tight rising whip of air, blade singing with a faint metallic zing and short downward pitch sweep. Sharp and close, clean finish. Isolated game sound, no voices, music or background noise.",
+            "duration_seconds": 0.5,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-14T00:02:29.887Z",
+          "bytes": 8820,
+          "sha256": "3a2449947cd5635971940d09c3e507edce2424c6f6e80d08f9e4e30194915bd3",
+          "credits": 5
+        }
+      ]
+    },
+    "cast": {
+      "category": "loadout",
+      "duration_seconds": 0.5,
+      "prompt": "FOOSH! Fast overhead throw sound for an action game. Leather jacket sleeve snapping and a compact rush of air whipping past the listener and away. Short close movement, no impact. Isolated game sound, no voices, music or background noise.",
+      "assets": [
+        {
+          "variation": 1,
+          "file": "loadout/cast-01.mp3",
+          "request": {
+            "text": "FOOSH! Fast overhead throw sound for an action game. Leather jacket sleeve snapping and a compact rush of air whipping past the listener and away. Short close movement, no impact. Isolated game sound, no voices, music or background noise.",
+            "duration_seconds": 0.5,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-14T00:02:30.560Z",
+          "bytes": 8820,
+          "sha256": "c021862869ee3db82c844fc074f1bcbc3f61e01bec93770a068b4c51135d3bb1",
+          "credits": 5
+        },
+        {
+          "variation": 2,
+          "file": "loadout/cast-02.mp3",
+          "request": {
+            "text": "FOOSH! Fast overhead throw sound for an action game. Leather jacket sleeve snapping and a compact rush of air whipping past the listener and away. Short close movement, no impact. Isolated game sound, no voices, music or background noise.",
+            "duration_seconds": 0.5,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-14T00:02:31.174Z",
+          "bytes": 8820,
+          "sha256": "6a8508f689a7f27787e295ad1bcf28c5743a8882fe5eab6902273b49774deb05",
+          "credits": 5
+        },
+        {
+          "variation": 3,
+          "file": "loadout/cast-03.mp3",
+          "request": {
+            "text": "FOOSH! Fast overhead throw sound for an action game. Leather jacket sleeve snapping and a compact rush of air whipping past the listener and away. Short close movement, no impact. Isolated game sound, no voices, music or background noise.",
+            "duration_seconds": 0.5,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-14T00:02:31.925Z",
+          "bytes": 8820,
+          "sha256": "9746d94c346b766e3cbff7595396db865e0e78646f4e2f2cca934a83eb60c9cb",
+          "credits": 5
+        }
+      ]
+    },
+    "blast": {
+      "category": "loadout",
+      "duration_seconds": 1.7,
+      "prompt": "One enormous grenade explosion in an outdoor motel courtyard for a cinematic horror game. Sharp fierce concussion on the first frame, deep sub thud, short stereo slap off the buildings, gritty little fragments clattering on wet pavement as the boom dies away. Isolated game sound, no voices, music or background noise.",
+      "assets": [
+        {
+          "variation": 1,
+          "file": "loadout/blast-01.mp3",
+          "request": {
+            "text": "One enormous grenade explosion in an outdoor motel courtyard for a cinematic horror game. Sharp fierce concussion on the first frame, deep sub thud, short stereo slap off the buildings, gritty little fragments clattering on wet pavement as the boom dies away. Isolated game sound, no voices, music or background noise.",
+            "duration_seconds": 1.7,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-14T00:02:32.691Z",
+          "bytes": 28046,
+          "sha256": "6bfa845cb66f6c5a5a30598826362c01131228455909b2d2e79218548259d3fd",
+          "credits": 17
+        },
+        {
+          "variation": 2,
+          "file": "loadout/blast-02.mp3",
+          "request": {
+            "text": "One enormous grenade explosion in an outdoor motel courtyard for a cinematic horror game. Sharp fierce concussion on the first frame, deep sub thud, short stereo slap off the buildings, gritty little fragments clattering on wet pavement as the boom dies away. Isolated game sound, no voices, music or background noise.",
+            "duration_seconds": 1.7,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-14T00:02:33.515Z",
+          "bytes": 28046,
+          "sha256": "2567482328c3d52fffc9d7f0d2c905469c5466d3926af0c1a6e37f9bffaa3819",
+          "credits": 17
+        },
+        {
+          "variation": 3,
+          "file": "loadout/blast-03.mp3",
+          "request": {
+            "text": "One enormous grenade explosion in an outdoor motel courtyard for a cinematic horror game. Sharp fierce concussion on the first frame, deep sub thud, short stereo slap off the buildings, gritty little fragments clattering on wet pavement as the boom dies away. Isolated game sound, no voices, music or background noise.",
+            "duration_seconds": 1.7,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-14T00:02:34.175Z",
+          "bytes": 28046,
+          "sha256": "48a07e7203d2af9d5399fb5df90894285e898cb44cad67cdc508e945ebb98909",
+          "credits": 17
+        }
+      ]
+    },
+    "draw": {
+      "category": "loadout",
+      "duration_seconds": 0.5,
+      "prompt": "Fast equipment swap game Foley. One close dry leather swish into a short satisfying heavy metallic ka-chunk latch snap. Punchy fast tactile movement, very short decay. Isolated game sound, no voices, music or background noise.",
+      "assets": [
+        {
+          "variation": 1,
+          "file": "loadout/draw-01.mp3",
+          "request": {
+            "text": "Fast equipment swap game Foley. One close dry leather swish into a short satisfying heavy metallic ka-chunk latch snap. Punchy fast tactile movement, very short decay. Isolated game sound, no voices, music or background noise.",
+            "duration_seconds": 0.5,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-14T00:02:34.741Z",
+          "bytes": 8820,
+          "sha256": "88ef6327fca2c32f7ad8a92b712793eb84926aee9c747ac23cf8d460e4536d3f",
+          "credits": 5
+        },
+        {
+          "variation": 2,
+          "file": "loadout/draw-02.mp3",
+          "request": {
+            "text": "Fast equipment swap game Foley. One close dry leather swish into a short satisfying heavy metallic ka-chunk latch snap. Punchy fast tactile movement, very short decay. Isolated game sound, no voices, music or background noise.",
+            "duration_seconds": 0.5,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-14T00:02:35.508Z",
+          "bytes": 8820,
+          "sha256": "0d62c7b2bb1c3268f58db2cf08dcab7f8e6e7296663994eca6af0828f897e6c1",
+          "credits": 5
+        },
+        {
+          "variation": 3,
+          "file": "loadout/draw-03.mp3",
+          "request": {
+            "text": "Fast equipment swap game Foley. One close dry leather swish into a short satisfying heavy metallic ka-chunk latch snap. Punchy fast tactile movement, very short decay. Isolated game sound, no voices, music or background noise.",
+            "duration_seconds": 0.5,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-14T00:02:36.209Z",
+          "bytes": 8820,
+          "sha256": "d9d7eede18658851789cfdfd6d8ce56b09f4221f35fa0eb85f3771e7a1645e97",
+          "credits": 5
+        }
+      ]
+    },
+    "rattle": {
+      "category": "loadout",
+      "duration_seconds": 0.5,
+      "prompt": "One tiny bright metal ring jingles against a heavy enamel object with a crisp short click. Brief delicate high metallic chatter in close perspective. Dry isolated game Foley. Isolated game sound, no voices, music or background noise.",
+      "assets": [
+        {
+          "variation": 1,
+          "file": "loadout/rattle-01.mp3",
+          "request": {
+            "text": "One tiny bright metal ring jingles against a heavy enamel object with a crisp short click. Brief delicate high metallic chatter in close perspective. Dry isolated game Foley. Isolated game sound, no voices, music or background noise.",
+            "duration_seconds": 0.5,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-14T00:02:36.776Z",
+          "bytes": 8820,
+          "sha256": "03bbb63f28a6839862ab6c6dc13088f7206cac2fbef8a2d696706e26cafe5eaf",
+          "credits": 5
+        },
+        {
+          "variation": 2,
+          "file": "loadout/rattle-02.mp3",
+          "request": {
+            "text": "One tiny bright metal ring jingles against a heavy enamel object with a crisp short click. Brief delicate high metallic chatter in close perspective. Dry isolated game Foley. Isolated game sound, no voices, music or background noise.",
+            "duration_seconds": 0.5,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-14T00:02:37.627Z",
+          "bytes": 8820,
+          "sha256": "48475d15216721ba4e692d047ed6783c4b39dd4b3eff42c8ad684f1db49cdfb0",
+          "credits": 5
+        },
+        {
+          "variation": 3,
+          "file": "loadout/rattle-03.mp3",
+          "request": {
+            "text": "One tiny bright metal ring jingles against a heavy enamel object with a crisp short click. Brief delicate high metallic chatter in close perspective. Dry isolated game Foley. Isolated game sound, no voices, music or background noise.",
+            "duration_seconds": 0.5,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-14T00:02:38.378Z",
+          "bytes": 8820,
+          "sha256": "c6bc028fd156c79716a725d3eb216e28bb584fce9e01726ef43e65f1ba808e13",
+          "credits": 5
+        }
+      ]
+    },
+    "sidearm-load": {
+      "category": "loadout",
+      "duration_seconds": 0.9,
+      "prompt": "Snappy pistol reload sound effect for a stylized action game. Tight metal click, beat of leather friction, emphatic final double clack. Up close clean mechanical Foley, no firing. Isolated game sound, no voices, music or background noise.",
+      "assets": [
+        {
+          "variation": 1,
+          "file": "loadout/sidearm-load-01.mp3",
+          "request": {
+            "text": "Snappy pistol reload sound effect for a stylized action game. Tight metal click, beat of leather friction, emphatic final double clack. Up close clean mechanical Foley, no firing. Isolated game sound, no voices, music or background noise.",
+            "duration_seconds": 0.9,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-14T00:02:39.135Z",
+          "bytes": 15089,
+          "sha256": "4c9d2374df857b512d7c58ccbe6e964c28c7129d7d16edd627eaab0c6612a885",
+          "credits": 9
+        },
+        {
+          "variation": 2,
+          "file": "loadout/sidearm-load-02.mp3",
+          "request": {
+            "text": "Snappy pistol reload sound effect for a stylized action game. Tight metal click, beat of leather friction, emphatic final double clack. Up close clean mechanical Foley, no firing. Isolated game sound, no voices, music or background noise.",
+            "duration_seconds": 0.9,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-14T00:02:39.746Z",
+          "bytes": 15089,
+          "sha256": "6e251bd65d8158ee9e1b9fc0e250c180eecd4072e6289dc2b3a58cb0244de03c",
+          "credits": 9
+        },
+        {
+          "variation": 3,
+          "file": "loadout/sidearm-load-03.mp3",
+          "request": {
+            "text": "Snappy pistol reload sound effect for a stylized action game. Tight metal click, beat of leather friction, emphatic final double clack. Up close clean mechanical Foley, no firing. Isolated game sound, no voices, music or background noise.",
+            "duration_seconds": 0.9,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-14T00:02:40.469Z",
+          "bytes": 15089,
+          "sha256": "25fef10a861d610219cc533c3cf36f674ad63ad0b8783be689e4be5bb76cadd2",
+          "credits": 9
+        }
+      ]
+    },
+    "scatter-load": {
+      "category": "loadout",
+      "duration_seconds": 1.3,
+      "prompt": "CLACK, clink, CH-CHANK. A few distinct heavy, springy metal ratchet clicks spaced apart, small brass pieces slotting in place, then a firm double latch sound. Short isolated close-mic mechanical game Foley. Dry industrial clicks only, with silence between.",
+      "assets": [
+        {
+          "variation": 1,
+          "file": "loadout/scatter-load-01.mp3",
+          "request": {
+            "text": "CLACK, clink, CH-CHANK. A few distinct heavy, springy metal ratchet clicks spaced apart, small brass pieces slotting in place, then a firm double latch sound. Short isolated close-mic mechanical game Foley. Dry industrial clicks only, with silence between.",
+            "duration_seconds": 1.3,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-14T00:03:23.406Z",
+          "bytes": 21358,
+          "sha256": "875ee7bd0edfdc2527cab28f09459717980cc428bd9bb2a31da6e47ffb28ea2d",
+          "credits": 13
+        },
+        {
+          "variation": 2,
+          "file": "loadout/scatter-load-02.mp3",
+          "request": {
+            "text": "CLACK, clink, CH-CHANK. A few distinct heavy, springy metal ratchet clicks spaced apart, small brass pieces slotting in place, then a firm double latch sound. Short isolated close-mic mechanical game Foley. Dry industrial clicks only, with silence between.",
+            "duration_seconds": 1.3,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-14T00:03:23.966Z",
+          "bytes": 21358,
+          "sha256": "ad42cdf5a42f329d678687f47954a0398239691bb243475a654f1d7195b16f51",
+          "credits": 13
+        },
+        {
+          "variation": 3,
+          "file": "loadout/scatter-load-03.mp3",
+          "request": {
+            "text": "CLACK, clink, CH-CHANK. A few distinct heavy, springy metal ratchet clicks spaced apart, small brass pieces slotting in place, then a firm double latch sound. Short isolated close-mic mechanical game Foley. Dry industrial clicks only, with silence between.",
+            "duration_seconds": 1.3,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-14T00:03:24.775Z",
+          "bytes": 21358,
+          "sha256": "8cb083b93c17b88567783bc1cffcf24b16019cef52776daa4f2c78aea1659fd5",
+          "credits": 13
+        }
+      ]
+    },
+    "rapid-load": {
+      "category": "loadout",
+      "duration_seconds": 1.1,
+      "prompt": "Fast assault rifle reload sound for an arcade shooter. Sharp latch tick, brief hollow polymer knock, final taut metallic ratchet snap. Very tactile close game Foley, no firing. Isolated game sound, no voices, music or background noise.",
+      "assets": [
+        {
+          "variation": 1,
+          "file": "loadout/rapid-load-01.mp3",
+          "request": {
+            "text": "Fast assault rifle reload sound for an arcade shooter. Sharp latch tick, brief hollow polymer knock, final taut metallic ratchet snap. Very tactile close game Foley, no firing. Isolated game sound, no voices, music or background noise.",
+            "duration_seconds": 1.1,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-14T00:02:43.401Z",
+          "bytes": 18433,
+          "sha256": "6d2567ddab3b646300919d9056740c59dabc1a1eb02de46555e9d04a94e21a74",
+          "credits": 11
+        },
+        {
+          "variation": 2,
+          "file": "loadout/rapid-load-02.mp3",
+          "request": {
+            "text": "Fast assault rifle reload sound for an arcade shooter. Sharp latch tick, brief hollow polymer knock, final taut metallic ratchet snap. Very tactile close game Foley, no firing. Isolated game sound, no voices, music or background noise.",
+            "duration_seconds": 1.1,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-14T00:02:43.986Z",
+          "bytes": 18433,
+          "sha256": "dec7386a10438729f371419893a8e8014cb56b1bbece70211b687d8c850e14a1",
+          "credits": 11
+        },
+        {
+          "variation": 3,
+          "file": "loadout/rapid-load-03.mp3",
+          "request": {
+            "text": "Fast assault rifle reload sound for an arcade shooter. Sharp latch tick, brief hollow polymer knock, final taut metallic ratchet snap. Very tactile close game Foley, no firing. Isolated game sound, no voices, music or background noise.",
+            "duration_seconds": 1.1,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-14T00:02:44.776Z",
+          "bytes": 18433,
+          "sha256": "d351ede4f1077af5dd83c16dbac83762e4d779102da63fa3dc9280a9529577e0",
+          "credits": 11
+        }
+      ]
+    },
+    "report": {
+      "category": "loadout",
+      "duration_seconds": 1.3,
+      "prompt": "Heavy shotgun reload Foley for an action game. Chunky spaced metallic clunks, brass clinking, then a deep two-part ka-CHAK with a gritty sliding texture. Close dry detail, no firing. Isolated game sound, no voices, music or background noise.",
+      "assets": [
+        {
+          "variation": 1,
+          "file": "loadout/report-01.mp3",
+          "request": {
+            "text": "Heavy shotgun reload Foley for an action game. Chunky spaced metallic clunks, brass clinking, then a deep two-part ka-CHAK with a gritty sliding texture. Close dry detail, no firing. Isolated game sound, no voices, music or background noise.",
+            "duration_seconds": 1.3,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-14T00:02:41.312Z",
+          "bytes": 21358,
+          "sha256": "77f542840bd7b96aa4281c5fe93ea08dec9bb13dc58e7968edd0ed44034c8166",
+          "credits": 13
+        },
+        {
+          "variation": 2,
+          "file": "loadout/report-02.mp3",
+          "request": {
+            "text": "Heavy shotgun reload Foley for an action game. Chunky spaced metallic clunks, brass clinking, then a deep two-part ka-CHAK with a gritty sliding texture. Close dry detail, no firing. Isolated game sound, no voices, music or background noise.",
+            "duration_seconds": 1.3,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-14T00:02:42.234Z",
+          "bytes": 21358,
+          "sha256": "107c211c6b8421f318c4ee70cb0407bcdf0f83e467f18df0880f5568661b3eaf",
+          "credits": 13
+        },
+        {
+          "variation": 3,
+          "file": "loadout/report-03.mp3",
+          "request": {
+            "text": "Heavy shotgun reload Foley for an action game. Chunky spaced metallic clunks, brass clinking, then a deep two-part ka-CHAK with a gritty sliding texture. Close dry detail, no firing. Isolated game sound, no voices, music or background noise.",
+            "duration_seconds": 1.3,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-14T00:02:42.748Z",
+          "bytes": 21358,
+          "sha256": "d37426591ab9888b4e9d3816ac2a34c501c295f8508c78464500c01946c02b06",
+          "credits": 13
+        }
+      ]
+    },
+    "swipe": {
+      "category": "loadout",
+      "duration_seconds": 0.5,
+      "prompt": "A fast forceful SWISH of air, like a strip of leather whipping past your ear in one smooth motion. Rising hiss and airy low whip, sudden cut to silence. One close, dry martial arts game swing, no impact or voice.",
+      "assets": [
+        {
+          "variation": 1,
+          "file": "loadout/swipe-01.mp3",
+          "request": {
+            "text": "A fast forceful SWISH of air, like a strip of leather whipping past your ear in one smooth motion. Rising hiss and airy low whip, sudden cut to silence. One close, dry martial arts game swing, no impact or voice.",
+            "duration_seconds": 0.5,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-14T00:03:25.364Z",
+          "bytes": 8820,
+          "sha256": "7368b6f0c7d3323f5eca86f6224fe72e789e5ae27e55962f13f590bdbdbf1091",
+          "credits": 5
+        },
+        {
+          "variation": 2,
+          "file": "loadout/swipe-02.mp3",
+          "request": {
+            "text": "A fast forceful SWISH of air, like a strip of leather whipping past your ear in one smooth motion. Rising hiss and airy low whip, sudden cut to silence. One close, dry martial arts game swing, no impact or voice.",
+            "duration_seconds": 0.5,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-14T00:03:25.947Z",
+          "bytes": 8820,
+          "sha256": "86ca95cd6cf0a0d13d9a8a5ee9a131aa5a28fb6fb4f3e881f92a1390177ce20a",
+          "credits": 5
+        },
+        {
+          "variation": 3,
+          "file": "loadout/swipe-03.mp3",
+          "request": {
+            "text": "A fast forceful SWISH of air, like a strip of leather whipping past your ear in one smooth motion. Rising hiss and airy low whip, sudden cut to silence. One close, dry martial arts game swing, no impact or voice.",
+            "duration_seconds": 0.5,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-14T00:03:27.089Z",
+          "bytes": 8820,
+          "sha256": "2c32810516170ccc57e4148a97a35bd01deac53fc8a20de955986078a6d8484a",
+          "credits": 5
+        }
+      ]
+    },
+    "cut": {
+      "category": "loadout",
+      "duration_seconds": 0.5,
+      "prompt": "A single punchy short wet slicing sound effect, rough canvas ripping and a meaty thwack simultaneously. Exaggerated vintage comic horror game Foley, dry and isolated. No voice, no other sounds.",
+      "assets": [
+        {
+          "variation": 1,
+          "file": "loadout/cut-01.mp3",
+          "request": {
+            "text": "A single punchy short wet slicing sound effect, rough canvas ripping and a meaty thwack simultaneously. Exaggerated vintage comic horror game Foley, dry and isolated. No voice, no other sounds.",
+            "duration_seconds": 0.5,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-14T00:03:28.530Z",
+          "bytes": 8820,
+          "sha256": "1055265d7c6fbcc1c7b1a2fcead90c3c49f3f7f719cf9ee970b9d1ffc4684231",
+          "credits": 5
+        },
+        {
+          "variation": 2,
+          "file": "loadout/cut-02.mp3",
+          "request": {
+            "text": "A single punchy short wet slicing sound effect, rough canvas ripping and a meaty thwack simultaneously. Exaggerated vintage comic horror game Foley, dry and isolated. No voice, no other sounds.",
+            "duration_seconds": 0.5,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-14T00:03:29.301Z",
+          "bytes": 8820,
+          "sha256": "480cf34f63eb6ad68209d4f86fb4c76cbc6b2dc62ed37a20035a7024cbb3f239",
+          "credits": 5
+        },
+        {
+          "variation": 3,
+          "file": "loadout/cut-03.mp3",
+          "request": {
+            "text": "A single punchy short wet slicing sound effect, rough canvas ripping and a meaty thwack simultaneously. Exaggerated vintage comic horror game Foley, dry and isolated. No voice, no other sounds.",
+            "duration_seconds": 0.5,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-14T00:03:29.777Z",
+          "bytes": 8820,
+          "sha256": "8d70df2891bd4f12e0b57e4f818dcaef84a88e8a59f9c54b1b3dc70f20524f00",
+          "credits": 5
+        }
+      ]
+    }
+  }
+}

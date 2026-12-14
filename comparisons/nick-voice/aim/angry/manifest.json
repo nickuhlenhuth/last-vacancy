@@ -1,0 +1,26 @@
+{
+  "voice": "Neehawk2",
+  "model_id": "eleven_v4",
+  "output_format": "mp3_44100_128",
+  "source": [
+    "A1",
+    "B1"
+  ],
+  "ending": "../takes/05-triumphant-angry.mp3",
+  "takes": {
+    "A1.mp3": {
+      "text": "[smug angry] Dang, my aim is good.",
+      "sha256": "209e7bfaa9986fa668d05f97b1a8dedf23f355a1893a01916bd76cc5e2e3c2de",
+      "bytes": 40585,
+      "credits": 14,
+      "generatedAt": "2026-12-14T01:44:31.637Z"
+    },
+    "B1.mp3": {
+      "text": "[sheepishly angry] I’d like to revise my earlier statement.",
+      "sha256": "6fe41fc22af541e0781b54c2fd22200cced78fbff1bebe3ac6c79a86d60945f7",
+      "bytes": 46018,
+      "credits": 24,
+      "generatedAt": "2026-12-14T01:44:32.760Z"
+    }
+  }
+}

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Left hand study · Last Vacancy</title>
+<style>
+  @font-face{font-family:Type;src:url('../../node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2')}
+  *{box-sizing:border-box}
+  html{color-scheme:dark;background:#09151c;color:#ffeccb}
+  body{margin:auto;max-width:1760px;padding:clamp(14px,3vw,48px);font-family:system-ui,sans-serif}
+  header,nav,footer,[role=group]{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+  header,nav,footer{justify-content:space-between}
+  h1,button,strong{font:normal clamp(16px,1.4vw,23px) Type,Impact,sans-serif;text-transform:uppercase;letter-spacing:.05em}
+  h1{margin:0;font-size:clamp(30px,3.4vw,54px)}
+  strong{color:#ffc55a}
+  nav{margin:24px 0 16px}
+  button{border:1px solid #477080;color:inherit;background:#102832;padding:8px 18px;cursor:pointer;transform:skew(-5deg)}
+  button:hover{border-color:#e6d4a9}
+  button[aria-pressed=true]{background:#6ce3ce;border-color:#6ce3ce;color:#08161c}
+  #before[aria-pressed=true]{background:#ffc55a;border-color:#ffc55a}
+  button:focus-visible,.panel:focus-visible{outline:3px solid white;outline-offset:3px}
+  main{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .panel{display:block;padding:0;border:0;transform:none;aspect-ratio:848/495;
+    background-image:var(--sheet);background-size:calc(100% * 1704 / 848) calc(100% * 998 / 495);
+    background-position:var(--column,100%) var(--row,0%);background-repeat:no-repeat}
+  .panel+.panel{--row:100%}
+  footer{margin-top:16px;font-size:14px;color:#b9cdd1}
+  a{color:#78e7d3}
+  @media(max-width:840px){main{grid-template-columns:1fr}nav{margin-top:12px}button{padding:7px 12px}}
+</style>
+<header><h1>Left hand study</h1><strong>Last Vacancy</strong></header>
+<nav aria-label="Comparison controls">
+  <div role="group" aria-label="Camera">
+    <button data-view="detail" aria-pressed="true">Close-up</button>
+    <button data-view="player" aria-pressed="false">Player</button>
+    <button data-view="profile" aria-pressed="false">Profile</button>
+    <button data-view="angle" aria-pressed="false">Front</button>
+  </div>
+  <div role="group" aria-label="Pose">
+    <button id="before" aria-pressed="false">Before</button>
+    <button id="after" aria-pressed="true">After</button>
+  </div>
+</nav>
+<main>
+  <button class="panel" aria-label="Switch both poses, rifle view"></button>
+  <button class="panel" aria-label="Switch both poses, shotgun view"></button>
+</main>
+<footer>
+  <span>Tap either image or use the left and right arrow keys to compare.</span>
+  <a href="../../Loadout%20Study.html">Open the 3D study</a>
+</footer>
+<script>
+  const stage = document.querySelector('main')
+  const before = document.querySelector('#before'), after = document.querySelector('#after')
+  const views = [...document.querySelectorAll('[data-view]')]
+  function camera(button) {
+    for (const view of views) view.setAttribute('aria-pressed', view === button)
+    stage.style.setProperty('--sheet', 'url("../../docs/art/support-pose-' + button.dataset.view + '.jpg")')
+  }
+  function pose(updated) {
+    before.setAttribute('aria-pressed', !updated)
+    after.setAttribute('aria-pressed', updated)
+    stage.style.setProperty('--column', updated ? '100%' : '0%')
+  }
+  for (const view of views) view.onclick = () => camera(view)
+  before.onclick = () => pose(false)
+  after.onclick = () => pose(true)
+  for (const panel of stage.children) panel.onclick = () => pose(before.getAttribute('aria-pressed') === 'true')
+  window.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault()
+      pose(event.key === 'ArrowRight')
+    }
+  })
+  camera(views[0])
+</script>
+</html>

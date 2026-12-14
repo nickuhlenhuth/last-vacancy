@@ -1,0 +1,38 @@
+canvas { cursor: grab }
+canvas:active { cursor: grabbing }
+header,footer {
+  position: fixed;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  left: 0;
+  width: 100%;
+  padding: clamp(12px, 2vw, 36px);
+  gap: 12px;
+  font-size: clamp(16px, 1.45vw, 28px);
+  pointer-events: none;
+  text-shadow: 2px 2px 2px #0a0c18;
+}
+header { top: 0; background: linear-gradient(#07101eef, transparent) }
+footer { bottom: 0; background: linear-gradient(transparent, #07101eef) }
+strong {
+  display: inline-block;
+  font: 1.65em Digits;
+  transform: skew(-8deg);
+  color: var(--yellow);
+  margin-right: .35em;
+}
+b { font: 1.28em Brush; text-transform: none }
+nav { display: flex; gap: 4px; pointer-events: auto; transform: skew(-6deg) }
+nav button {
+  padding: .55em .82em;
+  background: #080e17e8;
+  border-bottom: 3px solid #ce242c;
+}
+nav button:is(:hover,[aria-pressed="true"]) { background: var(--yellow); color: #0b1015 }
+body.clean :is(header,footer) { display: none }
+@media (max-width: 790px) {
+  header, footer { flex-direction: column }
+  nav button { padding: .65em .5em }
+  footer span { display: none }
+}

@@ -1,0 +1,44 @@
+{
+  "voice": "Neehawk2",
+  "model_id": "eleven_v4",
+  "output_format": "mp3_44100_128",
+  "source": "B15",
+  "words": "I take back the taking it back.",
+  "takes": {
+    "01-deadpan.mp3": {
+      "text": "[deadpan] I take back the taking it back.",
+      "sha256": "2ebf2690cacfd57fe7d7856c6aea251d97f701361b72f480f12313c76667a143",
+      "bytes": 39331,
+      "credits": 16,
+      "generatedAt": "2026-12-14T01:39:20.534Z"
+    },
+    "02-smug.mp3": {
+      "text": "[smug] I take back the taking it back.",
+      "sha256": "482c0d4a93b6fafafb02502ece7a893b81323186be80ec2c07088529cf196c06",
+      "bytes": 41838,
+      "credits": 15,
+      "generatedAt": "2026-12-14T01:39:21.471Z"
+    },
+    "03-breathless.mp3": {
+      "text": "[breathless] I take back the taking it back.",
+      "sha256": "27538a77456d24a779720a53512b69a11ff38e87d25e368dc9f48301251b31e4",
+      "bytes": 44764,
+      "credits": 18,
+      "generatedAt": "2026-12-14T01:39:22.547Z"
+    },
+    "04-dryly.mp3": {
+      "text": "[dryly] I take back the taking it back.",
+      "sha256": "30559c62c83505a01e8480ea3e017985a7ff0d5c73aa735409caa8e67295baa7",
+      "bytes": 48526,
+      "credits": 16,
+      "generatedAt": "2026-12-14T01:39:23.547Z"
+    },
+    "05-triumphant-angry.mp3": {
+      "text": "[triumphant angry] I take back the taking it back.",
+      "sha256": "261dc8c24ecc82fb5665398e10681f5fa833fa3de6ff0bb8b84a28dcad1d35c2",
+      "bytes": 38077,
+      "credits": 20,
+      "generatedAt": "2026-12-14T01:42:55.776Z"
+    }
+  }
+}

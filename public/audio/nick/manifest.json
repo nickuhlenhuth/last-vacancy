@@ -1,0 +1,1015 @@
+{
+  "voice": "Neehawk2",
+  "model_id": "eleven_v4",
+  "output_format": "mp3_44100_128",
+  "lines": {
+    "K1": {
+      "category": "kills",
+      "text": "[deadpan] You can keep the room key.",
+      "asset": {
+        "file": "nick/kills/K1.mp3",
+        "recipe": "e61da4ca77ad29d219d6c9313c6ec11681e886dd257f604f690f0d7f0611f807",
+        "sha256": "4edc61e4082f33612cbbe8d16726f02b13ca5ef15b6e35be38a04ead54a0c941",
+        "bytes": 29300,
+        "credits": 14,
+        "generatedAt": "2026-12-13T23:42:53.680Z"
+      }
+    },
+    "K2": {
+      "category": "kills",
+      "text": "[exasperated] And stay dead. We’ve been over this.",
+      "asset": {
+        "file": "nick/kills/K2.mp3",
+        "recipe": "ab6f76a770ae33e1d90a67e08b61f3d793a47c155ea020c02c13740864efe3e9",
+        "sha256": "e37b62291224c4384f9027a15acf365074c7f79c3bb0f93e5970fee1defc7a82",
+        "bytes": 53541,
+        "credits": 20,
+        "generatedAt": "2026-12-13T23:42:54.534Z"
+      }
+    },
+    "K3": {
+      "category": "kills",
+      "text": "[proud] I’m puttin’ that one on the fridge.",
+      "asset": {
+        "file": "nick/kills/K3.mp3",
+        "recipe": "121b6ec7243e52321f1112759a839abc4b6d1b1b26ade234414ec37bd0a1827a",
+        "sha256": "4e3535d7d1035ade2f7cd4636c2e6236ba413538f975343d35cde918b2b11b92",
+        "bytes": 38077,
+        "credits": 17,
+        "generatedAt": "2026-12-13T23:42:55.306Z"
+      }
+    },
+    "K4": {
+      "category": "kills",
+      "text": "[mocking] Ooh. You almost had a whole plan there.",
+      "asset": {
+        "file": "nick/kills/K4.mp3",
+        "recipe": "61972c5d612ea6f39b9601d87ff7f2cf09e21ae4eb12b10d3fe6f5055dc031b7",
+        "sha256": "852cbc8296337d35e66997cb77df29077a7def01014359468ee9fe1b1f88ea72",
+        "bytes": 57303,
+        "credits": 20,
+        "generatedAt": "2026-12-13T23:42:56.326Z"
+      }
+    },
+    "K5": {
+      "category": "kills",
+      "text": "[playful] Sorry, bud. Private party.",
+      "asset": {
+        "file": "nick/kills/K5.mp3",
+        "recipe": "c92d601313ba19e234d5a783d4cf45df569ab1d24ccf1332e7fcb195e92c210c",
+        "sha256": "8a5b004093414fe8ce75923de12e918e5a334556ff2ecbe403fc301404905a35",
+        "bytes": 39331,
+        "credits": 14,
+        "generatedAt": "2026-12-13T23:42:57.033Z"
+      }
+    },
+    "K6": {
+      "category": "kills",
+      "text": "[wry] Tell your friends. Actually, don’t.",
+      "asset": {
+        "file": "nick/kills/K6.mp3",
+        "recipe": "b834cbf2b92454b661c963e93b407cef4f3b7d8bbcd723de82955b957eadc65b",
+        "sha256": "008a749fcb78f0cd92634a9e74816e7b2c3ff3b90ed406da5bd41bf47dd50259",
+        "bytes": 56049,
+        "credits": 16,
+        "generatedAt": "2026-12-13T23:42:58.018Z"
+      }
+    },
+    "A1": {
+      "category": "brags",
+      "text": "[smug] Dang, my aim is good.",
+      "asset": {
+        "file": "nick/brags/A1.mp3",
+        "recipe": "c3e25a5d7e21b4a308475d4b6b24c42004fdd9a9ee84f61662433ccdc8bccd61",
+        "sha256": "7e0eb6fe434216b2de2493cfd2f5e8a42c2b42daad7acdd00432f949f39a61ac",
+        "bytes": 38077,
+        "credits": 11,
+        "generatedAt": "2026-12-13T23:42:35.631Z"
+      }
+    },
+    "A2": {
+      "category": "brags",
+      "text": "[amused] Man, I wish I could’ve seen that from over there.",
+      "asset": {
+        "file": "nick/brags/A2.mp3",
+        "recipe": "1710829a43dc95cbf7a0c5238ef540ae1924dd7b24e7eacfad176d77604ff0d7",
+        "sha256": "6485661cf243f89129d5be3dc1c3aa324e7fba9d9b081084e962295b21918c34",
+        "bytes": 52287,
+        "credits": 23,
+        "generatedAt": "2026-12-13T23:42:58.942Z"
+      }
+    },
+    "A3": {
+      "category": "brags",
+      "text": "[confident] I would hate to be up against me.",
+      "asset": {
+        "file": "nick/brags/A3.mp3",
+        "recipe": "0dd561b6c036560a19e8f374d5d9522db9bd97fd698d3968fd586096f6d79daa",
+        "sha256": "aae9c3fc72c7056dbd50960ba6f8dbb65ea98f12ab2873a5e49c16dede012400",
+        "bytes": 38077,
+        "credits": 18,
+        "generatedAt": "2026-12-13T23:42:59.787Z"
+      }
+    },
+    "A4": {
+      "category": "brags",
+      "text": "[playful] Nice shot, Nick. Thanks, Nick.",
+      "asset": {
+        "file": "nick/brags/A4.mp3",
+        "recipe": "1782ae341095419ee34a25f2612676bbc41aff7b3efed280ecd05c643b28b9ae",
+        "sha256": "af40542726ed4388b46acef3ced60b1298bfe227405cb0fe8cb24448589a0385",
+        "bytes": 44764,
+        "credits": 16,
+        "generatedAt": "2026-12-13T23:43:00.521Z"
+      }
+    },
+    "A5": {
+      "category": "brags",
+      "text": "[cocky] Anybody see that? I can do it again.",
+      "asset": {
+        "file": "nick/brags/A5.mp3",
+        "recipe": "309ec60175b37c4b56de66d5fa79056ff0fd1d06e0868356f7a0c1be7f6f5663",
+        "sha256": "63661076a5976390657f5a73ff77e64ac795dd8456a1e796d51084b75b7da4e2",
+        "bytes": 43510,
+        "credits": 18,
+        "generatedAt": "2026-12-13T23:43:01.345Z"
+      }
+    },
+    "A6": {
+      "category": "brags",
+      "text": "[impressed] Oh, that was pretty. That was real pretty.",
+      "asset": {
+        "file": "nick/brags/A6.mp3",
+        "recipe": "b44b951951d608725ec11aae4da8dff64ae988f52d269051a8670f300cb81c98",
+        "sha256": "446f66d9d76d44f1d9139adc7f58d2bd3ac3ce04deaf8a4659c5269966dde0c9",
+        "bytes": 62318,
+        "credits": 22,
+        "generatedAt": "2026-12-13T23:43:02.242Z"
+      }
+    },
+    "H1": {
+      "category": "hurt",
+      "text": "[pained] Ow! Hey! I liked that skin!",
+      "asset": {
+        "file": "nick/hurt/H1.mp3",
+        "recipe": "54315ee8ce23a44edb03a4fd96ded24cf1e89c0229df509cff5232723247d41c",
+        "sha256": "26c5e25342047a4d33f110233a67c44f8257ee8f032e9aeb091535fd35d99d7c",
+        "bytes": 48526,
+        "credits": 14,
+        "generatedAt": "2026-12-13T23:43:03.019Z"
+      }
+    },
+    "H2": {
+      "category": "hurt",
+      "text": "[angry] Get off! I just got this jacket!",
+      "asset": {
+        "file": "nick/hurt/H2.mp3",
+        "recipe": "0c2ff9e952047728559fb164b3abafa5acd6b556dd7a886a53c8e606c258db21",
+        "sha256": "e7be185bc5e3c5e588da0fd57eafe41a9e9ab5fd8093acb322e2b361fa13d87b",
+        "bytes": 47272,
+        "credits": 16,
+        "generatedAt": "2026-12-13T23:43:03.831Z"
+      }
+    },
+    "H3": {
+      "category": "hurt",
+      "text": "[indignant] Buy me dinner first, damn!",
+      "asset": {
+        "file": "nick/hurt/H3.mp3",
+        "recipe": "e3a06de676ea19a616337d9b411d977e997806c9bd7e758a3b9cc899a779cfce",
+        "sha256": "b1ab9ee5986366c757cbad3747ff6369912003dc491ae7864433efb2b25883cf",
+        "bytes": 38077,
+        "credits": 15,
+        "generatedAt": "2026-12-13T23:43:04.553Z"
+      }
+    },
+    "H4": {
+      "category": "hurt",
+      "text": "[annoyed] Personal space, champ!",
+      "asset": {
+        "file": "nick/hurt/H4.mp3",
+        "recipe": "0578f23a95d9a7ac5384244e83ed2f783e6786d66ba69cc760779f8a89f78823",
+        "sha256": "ea8c2df9735e2d4ff16a1d73ab9ecba7148c5051743bd617126079c10ac3dc19",
+        "bytes": 31807,
+        "credits": 13,
+        "generatedAt": "2026-12-13T23:43:05.110Z"
+      }
+    },
+    "H5": {
+      "category": "hurt",
+      "text": "[angry] Hey! Teeth to yourself!",
+      "asset": {
+        "file": "nick/hurt/H5.mp3",
+        "recipe": "7f371ae166fc8251ce764894c439b49ad9fee9fb538d62f70aa6ebd6dc848d12",
+        "sha256": "5113f4941af25a447c33abb8a9d4b5074830dc6e06e40c3cdff2aa800400d8ef",
+        "bytes": 33061,
+        "credits": 12,
+        "generatedAt": "2026-12-13T23:43:05.796Z"
+      }
+    },
+    "H6": {
+      "category": "hurt",
+      "text": "[pained] Ow! That’s my good side. They’re both my good side.",
+      "asset": {
+        "file": "nick/hurt/H6.mp3",
+        "recipe": "79b633f73fc1da4b5533188753867909896945584725da62ec0d60b2b7e4224a",
+        "sha256": "7704a90b387e9fc7ea34544498eb86a44d787b0a271c8871541e8e10a3604b41",
+        "bytes": 75275,
+        "credits": 24,
+        "generatedAt": "2026-12-13T23:43:07.008Z"
+      }
+    },
+    "S1": {
+      "category": "sprint",
+      "text": "[out of breath] I could go another mile. In a car.",
+      "asset": {
+        "file": "nick/sprint/S1.mp3",
+        "recipe": "66260d9068ada56e68b047d24ef61c4784ec5526903ee03f271b830dfa634ea0",
+        "sha256": "e0c1af6e727d9a3b8fd880808c36ffe416c20522ea6f9fd544a10031987ed2ac",
+        "bytes": 51034,
+        "credits": 20,
+        "generatedAt": "2026-12-13T23:43:07.874Z"
+      }
+    },
+    "S2": {
+      "category": "sprint",
+      "text": "[panting] That’s my cardio for the fiscal year.",
+      "asset": {
+        "file": "nick/sprint/S2.mp3",
+        "recipe": "5f785f0ff4ef3195d1ce107ec870db015eec77735ff650a9c65b250715057577",
+        "sha256": "f4ee774236e9c3a7ec37d6df1489ea2c172ea55f6fc1c6c45787e74656f3bb34",
+        "bytes": 58557,
+        "credits": 19,
+        "generatedAt": "2026-12-13T23:43:08.925Z"
+      }
+    },
+    "S3": {
+      "category": "sprint",
+      "text": "[breathless] Oh, cool. I can taste pennies.",
+      "asset": {
+        "file": "nick/sprint/S3.mp3",
+        "recipe": "5b810c1644296127974a9a98973a0d1e3f080f4bc9e1fc9aacfe1686ddf42aeb",
+        "sha256": "68c69212640b671899bf66706a4985c49787b9d4f30dc12e6f58080b74baaed3",
+        "bytes": 48526,
+        "credits": 17,
+        "generatedAt": "2026-12-13T23:43:09.868Z"
+      }
+    },
+    "S4": {
+      "category": "sprint",
+      "text": "[out of breath] Still got it. Gonna sit down while I got it.",
+      "asset": {
+        "file": "nick/sprint/S4.mp3",
+        "recipe": "b222fe15102c0e5343cb5c8363b32d95c5bee6e53e4eb36df24e9cae41409440",
+        "sha256": "2fdb8e6fb5074705105ef83a829e4944f1c9d4bb0225dc2cf85761cedd8fff05",
+        "bytes": 57303,
+        "credits": 24,
+        "generatedAt": "2026-12-13T23:43:11.025Z"
+      }
+    },
+    "S5": {
+      "category": "sprint",
+      "text": "[breathless] I’m fine. My lungs are being dramatic.",
+      "asset": {
+        "file": "nick/sprint/S5.mp3",
+        "recipe": "ea7f7f84ccf4e9e38d7c58c40b17909ad9acf485f1eff710e0591c0e9a164700",
+        "sha256": "e70438ea597a5a3188bc1494a16f4041edd99d8e991c3ee2728a0fe71087c1ad",
+        "bytes": 53541,
+        "credits": 20,
+        "generatedAt": "2026-12-13T23:43:11.946Z"
+      }
+    },
+    "S6": {
+      "category": "sprint",
+      "text": "[panting] Okay. Next time we’re taking the car. I don’t care whose it is.",
+      "asset": {
+        "file": "nick/sprint/S6.mp3",
+        "recipe": "4c44c7d2df9a58a16bd20272114dbce833ca8e65c7f2345355619f3945a4c052",
+        "sha256": "2f79a8c96de05cb107c59f9739353b83aae3bdddd0f7bb081e5c97896ceade6c",
+        "bytes": 84470,
+        "credits": 29,
+        "generatedAt": "2026-12-13T23:43:13.335Z"
+      }
+    },
+    "R1": {
+      "category": "reload",
+      "text": "[deadpan] Empty. Hold that pose.",
+      "asset": {
+        "file": "nick/reload/R1.mp3",
+        "recipe": "303b8faa77e30280dee7f32bb3c5020acdb0fe5ec950addbdd2d38b0d9f68acd",
+        "sha256": "282123155b614d784d997e027c88017d72082574d071f0156b52caeca2397e2f",
+        "bytes": 36823,
+        "credits": 13,
+        "generatedAt": "2026-12-13T23:43:13.952Z"
+      }
+    },
+    "R2": {
+      "category": "reload",
+      "text": "[sarcastic] Reloading. Talk amongst yourselves.",
+      "asset": {
+        "file": "nick/reload/R2.mp3",
+        "recipe": "c44f62a7caa3257f52c1390ff3f332f0ff7d1ff736c4f82fd49e0538f669f0b8",
+        "sha256": "d2d2122d4e097b69ed1198e91a604b44bada69b6e257d13b0f664db5433bd906",
+        "bytes": 41838,
+        "credits": 19,
+        "generatedAt": "2026-12-13T23:43:14.718Z"
+      }
+    },
+    "R3": {
+      "category": "reload",
+      "text": "[playful] Hang on. I’m between bullets.",
+      "asset": {
+        "file": "nick/reload/R3.mp3",
+        "recipe": "2543a1e89e01f1ab2258b32257d6e666fe098eeb32414a05de72328eb40c8c28",
+        "sha256": "06242063f0a3b8f650af9b3a5179d25b0739e56b38145a6fba821c569e9ad0f5",
+        "bytes": 40585,
+        "credits": 16,
+        "generatedAt": "2026-12-13T23:43:15.477Z"
+      }
+    },
+    "R4": {
+      "category": "reload",
+      "text": "[surprised] I’m out. That was a quick eight.",
+      "asset": {
+        "file": "nick/reload/R4.mp3",
+        "recipe": "70337ec5becb5cb1a957a7b1a694aab3437bf1b4c2d2fe931a1e7fe3e33facd9",
+        "sha256": "e8dfb4071c2bce4464f801a55252670002606be37973e6df325b01ef0f9cc52f",
+        "bytes": 44764,
+        "credits": 18,
+        "generatedAt": "2026-12-13T23:43:16.398Z"
+      }
+    },
+    "R5": {
+      "category": "reload",
+      "text": "[exasperated] Oh, now everybody’s in a hurry.",
+      "asset": {
+        "file": "nick/reload/R5.mp3",
+        "recipe": "2333758f2025e4175999f415e277f46962ad3af4fd08e69dbd6e4cc9dbb9ca09",
+        "sha256": "a6e53e813e781a6887ce4adbb6256d459a2392043b0b5228842493a321941a42",
+        "bytes": 46018,
+        "credits": 18,
+        "generatedAt": "2026-12-13T23:43:17.323Z"
+      }
+    },
+    "M1": {
+      "category": "misses",
+      "text": "[defensive] Warning shot. So were the other two.",
+      "asset": {
+        "file": "nick/misses/M1.mp3",
+        "recipe": "5266bc500f77b77872b0c091957509d9a6ff692d0348c72022022ad73a6f8c10",
+        "sha256": "8a3bb1ac99bd85eabccf23e67c7e5c55b5a861453f405bff438bdb91ca1ab106",
+        "bytes": 39331,
+        "credits": 19,
+        "generatedAt": "2026-12-13T23:43:18.088Z"
+      }
+    },
+    "M2": {
+      "category": "misses",
+      "text": "[confident] I’m drawing the outline. Then I fill it in.",
+      "asset": {
+        "file": "nick/misses/M2.mp3",
+        "recipe": "470343ccff6bee82e73d29860e11bb1ebfd10980042fb4381fa3639586219aa4",
+        "sha256": "437d5900e033c1155566b50d9358e8211bc8bdb5676c7446a4288a88ec00c637",
+        "bytes": 52287,
+        "credits": 22,
+        "generatedAt": "2026-12-13T23:43:19.085Z"
+      }
+    },
+    "M3": {
+      "category": "misses",
+      "text": "[deadpan] That sign had it coming.",
+      "asset": {
+        "file": "nick/misses/M3.mp3",
+        "recipe": "95704f6a9375d4df4ee58c449d3f36285babdfa07128bd58966156213e4c7605",
+        "sha256": "3a5ee17366aabce9c26e8fcacac08debf3e06f9468b00ad62d6a14f13932f0e6",
+        "bytes": 31807,
+        "credits": 14,
+        "generatedAt": "2026-12-13T23:43:19.773Z"
+      }
+    },
+    "M4": {
+      "category": "misses",
+      "text": "[incredulous] Okay, who moved the whole motel?",
+      "asset": {
+        "file": "nick/misses/M4.mp3",
+        "recipe": "6698798a30cf32bc510b3a0483a5fec6bf3abac9183629c5abe733af63d5ae74",
+        "sha256": "674c585114284057f04f79f876024b2b75dc2b36f39f473a238c163cfd62444e",
+        "bytes": 44764,
+        "credits": 18,
+        "generatedAt": "2026-12-13T23:43:20.520Z"
+      }
+    },
+    "M5": {
+      "category": "misses",
+      "text": "[smug] You flinched. I’m counting it.",
+      "asset": {
+        "file": "nick/misses/M5.mp3",
+        "recipe": "9b0a7cc9bdae24931d5dde4ee7462338d1decdaf8538f4c0048dc045c976b15c",
+        "sha256": "47aacc154f73e7ddfe64e60dc9bff61b865213e69062f4af195f797ed50e396d",
+        "bytes": 39331,
+        "credits": 15,
+        "generatedAt": "2026-12-13T23:43:21.295Z"
+      }
+    },
+    "M6": {
+      "category": "misses",
+      "text": "[sheepishly] We’re gonna keep that between us.",
+      "asset": {
+        "file": "nick/misses/M6.mp3",
+        "recipe": "68e1614c36bc645c3d88b97b6829858407cba6c06cb6b14ec72c20eacc19f80f",
+        "sha256": "2e015fcb2d4a3d2d2ae6793ec49dffb164aa9adff1b943af8b047ae3303599c6",
+        "bytes": 41838,
+        "credits": 18,
+        "generatedAt": "2026-12-13T23:43:22.082Z"
+      }
+    },
+    "C1": {
+      "category": "crowd",
+      "text": "[sarcastic] All right, who said “free breakfast”?",
+      "asset": {
+        "file": "nick/crowd/C1.mp3",
+        "recipe": "b54b0f5f582b019e073f4cf51cd89fecf5f16deb5a474473627ec9edf7052473",
+        "sha256": "7e54f5547c26d9898b290240b7f420b7834ca1ef189fc65b487a08aa3817cdee",
+        "bytes": 51034,
+        "credits": 20,
+        "generatedAt": "2026-12-13T23:43:22.923Z"
+      }
+    },
+    "C2": {
+      "category": "crowd",
+      "text": "[dryly] Oh, good. The convention’s in town.",
+      "asset": {
+        "file": "nick/crowd/C2.mp3",
+        "recipe": "be06a685555f57cc2db647d50a0d6d0361971ff84d26bc6774438df3bc7f94a7",
+        "sha256": "8921ee7974d5e9e5bca7a400cf8d4ceabf1155397f960839613fc0e140521c1e",
+        "bytes": 47272,
+        "credits": 17,
+        "generatedAt": "2026-12-13T23:43:23.810Z"
+      }
+    },
+    "C3": {
+      "category": "crowd",
+      "text": "[surprised] One, two, three… yeah, I’m gonna round up to a lot.",
+      "asset": {
+        "file": "nick/crowd/C3.mp3",
+        "recipe": "e496bf86dfe535500936aa46bd59685be89f0d696a183aa4ba982ef5d3fcdb7f",
+        "sha256": "b5baf2dde670c4f4f82aa7d5edeeaaed69481bfb7cde0ef11fa10023900305ed",
+        "bytes": 80291,
+        "credits": 25,
+        "generatedAt": "2026-12-13T23:43:25.147Z"
+      }
+    },
+    "C4": {
+      "category": "crowd",
+      "text": "[confident] I can take ’em. Somebody count, though.",
+      "asset": {
+        "file": "nick/crowd/C4.mp3",
+        "recipe": "1f87a5a497167e167a3cf774dfaddaaaf74dfdd385b1070edcc1471137d0b65b",
+        "sha256": "419f29c7dbf19670503252c5f6d1b394a3a7483d0f6ad91c4e704e67145a6655",
+        "bytes": 39331,
+        "credits": 20,
+        "generatedAt": "2026-12-13T23:43:25.942Z"
+      }
+    },
+    "C5": {
+      "category": "crowd",
+      "text": "[amused] Wow. You guys all split one room?",
+      "asset": {
+        "file": "nick/crowd/C5.mp3",
+        "recipe": "331e45e55053c254eaa9bf90ae003ae9f571e0b88c0ebb2915377e2d632d1162",
+        "sha256": "532bb58ad51c8bd1695ae09e5bf5bf96035121b487235cb38a66701316460c4a",
+        "bytes": 56049,
+        "credits": 17,
+        "generatedAt": "2026-12-13T23:43:26.830Z"
+      }
+    },
+    "C6": {
+      "category": "crowd",
+      "text": "[wry] I was kinda hopin’ that sign meant we were full.",
+      "asset": {
+        "file": "nick/crowd/C6.mp3",
+        "recipe": "a4e2edf6c68bf7768b89195336bcfcb47bab0b8982baf9f5976d5269958d35cd",
+        "sha256": "4f006d5dd3bebd3133ef7356313484406b10a5e394388620c91b65ebc9e97c49",
+        "bytes": 52287,
+        "credits": 22,
+        "generatedAt": "2026-12-13T23:43:27.735Z"
+      }
+    },
+    "D1": {
+      "category": "jokes",
+      "text": "[playful] What’s a zombie’s favorite room? The living room.",
+      "asset": {
+        "file": "nick/jokes/D1.mp3",
+        "recipe": "2418369069815c5815143619698e1bfecebadab37956aeb47bd6299e30d389c4",
+        "sha256": "f869ec4529af021300e9372806ffe2900b7ec2d510fd793aa610d4b9610b8893",
+        "bytes": 61065,
+        "credits": 24,
+        "generatedAt": "2026-12-13T23:43:28.822Z"
+      }
+    },
+    "D2": {
+      "category": "jokes",
+      "text": "[deadpan] Asked the front desk for a wake-up call. They woke up everybody.",
+      "asset": {
+        "file": "nick/jokes/D2.mp3",
+        "recipe": "e5d7554d6ae8867b784f9e6554e2e1d898bed8bc34d95763eba878adf3e36721",
+        "sha256": "8bd481917a3a687ffaedb9023dedcd6bc4937c59ce290e41a64f8d58dae5e60c",
+        "bytes": 65244,
+        "credits": 30,
+        "generatedAt": "2026-12-13T23:43:29.871Z"
+      }
+    },
+    "D3": {
+      "category": "jokes",
+      "text": "[mischievously] Why don’t zombies eat comedians? They taste funny.",
+      "asset": {
+        "file": "nick/jokes/D3.mp3",
+        "recipe": "06fb69d9546aaaab35085ba18d2debf8d786c9cf36fb4c8ac448e3e5ac75c0ec",
+        "sha256": "f162f5f04a37458f6a0bf0ffc4528c590bb0d16fc9019fc32e9a6f12b542f09b",
+        "bytes": 61065,
+        "credits": 26,
+        "generatedAt": "2026-12-13T23:43:31.162Z"
+      }
+    },
+    "D4": {
+      "category": "jokes",
+      "text": "[wry] I’ve got a great joke about this parking lot. But it’s beneath me.",
+      "asset": {
+        "file": "nick/jokes/D4.mp3",
+        "recipe": "94c48a9510f0a3c09cfd9f671ddd6493c7358d086548721998a43dc785c27cc2",
+        "sha256": "a16e359753db0a550b45e9b0f41fbd070d43bf46e4f958a56acc71625aaf347d",
+        "bytes": 79037,
+        "credits": 29,
+        "generatedAt": "2026-12-13T23:43:32.519Z"
+      }
+    },
+    "D5": {
+      "category": "jokes",
+      "text": "[amused] A zombie walks into a bar. Then a wall. Then the same bar.",
+      "asset": {
+        "file": "nick/jokes/D5.mp3",
+        "recipe": "fd47112c985799b6589fb75761e1ef73b317a0ecbe1346d3ee50181ad7c5ce94",
+        "sha256": "195dc2993e8736cb87c76c8e98b0efb8c8f0c46acd79bab54f53133ee14007bd",
+        "bytes": 86978,
+        "credits": 27,
+        "generatedAt": "2026-12-13T23:43:33.883Z"
+      }
+    },
+    "D6": {
+      "category": "jokes",
+      "text": "[playful] You know what they charged me for the roof? Nothing. It’s on the house.",
+      "asset": {
+        "file": "nick/jokes/D6.mp3",
+        "recipe": "caeffc0348211b2727f4691119e8c0bf5f9129920f526fbdd9416a6eb65145bc",
+        "sha256": "6b4cfa99563b1b3f8606adc26349437858ba4a3f68ff5cb85d4077337ade0f3c",
+        "bytes": 69006,
+        "credits": 32,
+        "generatedAt": "2026-12-13T23:43:35.110Z"
+      }
+    },
+    "B1": {
+      "category": "callbacks",
+      "text": "[sheepishly] I’d like to revise my earlier statement.",
+      "asset": {
+        "file": "nick/callbacks/B1.mp3",
+        "recipe": "8e7f38c73a2e4cc608f82aa31659be4a4cc8da56700520f0416ce7eb90ac574e",
+        "sha256": "3412d65cb82697682f58f50e8f2895e2ba02a4c7cf5056574fe043416afb66fb",
+        "bytes": 52287,
+        "credits": 21,
+        "generatedAt": "2026-12-13T23:42:36.671Z"
+      }
+    },
+    "B2": {
+      "category": "callbacks",
+      "text": "[smug] See? Colored it in.",
+      "asset": {
+        "file": "nick/callbacks/B2.mp3",
+        "recipe": "9c9fe52774e26cdab7228c34a067f27303273f8607aa08d48db7b0f0344ab3d3",
+        "sha256": "e7cc2157c5303d7b792aca98810e5dcd9319b0bca245618b658d8f21a7961d14",
+        "bytes": 31807,
+        "credits": 10,
+        "generatedAt": "2026-12-13T23:43:35.720Z"
+      }
+    },
+    "B3": {
+      "category": "callbacks",
+      "text": "[alarmed] Okay, I meant one at a time!",
+      "asset": {
+        "file": "nick/callbacks/B3.mp3",
+        "recipe": "f38560d488599cefb22c9ce1e4647c765c0755b30c904d8906551f181e01d430",
+        "sha256": "6199f3e24d797fd8118186ec7db4fa6fbb60967690828ea54d1633f9e61b560d",
+        "bytes": 46018,
+        "credits": 15,
+        "generatedAt": "2026-12-13T23:43:36.531Z"
+      }
+    },
+    "B4": {
+      "category": "callbacks",
+      "text": "[amused] Finally. Somebody who gets me.",
+      "asset": {
+        "file": "nick/callbacks/B4.mp3",
+        "recipe": "3e05a801b9dfc9715ce5a112b554b83eb74c2409d00445af62a623bd3a61837c",
+        "sha256": "ef35df51e4142d8fb918844190097aa03a2d8699f97ac824580da1b03eacebe5",
+        "bytes": 48526,
+        "credits": 16,
+        "generatedAt": "2026-12-13T23:43:37.379Z"
+      }
+    },
+    "B5": {
+      "category": "callbacks",
+      "text": "[deadpan] Tough crowd. Real stiff.",
+      "asset": {
+        "file": "nick/callbacks/B5.mp3",
+        "recipe": "616e24a93ec54cb99b410a4a161b080e5bebe7353683dea7f1daa00fb1fe61ab",
+        "sha256": "3d0f50fe45bc3cbf13c7c5234933d2b245820032f7cf82697bf0d34ad5a18750",
+        "bytes": 39331,
+        "credits": 14,
+        "generatedAt": "2026-12-13T23:43:38.149Z"
+      }
+    },
+    "B6": {
+      "category": "callbacks",
+      "text": "[embarrassed] Anybody unsee that?",
+      "asset": {
+        "file": "nick/callbacks/B6.mp3",
+        "recipe": "a880bc2de7d7adc476a6092c4e066dfd0afd40f226a4eeb14baaf93e89478b44",
+        "sha256": "922b9e6423be1f478039b324eabeaea4051534013d1642a9d617c7450980b54d",
+        "bytes": 38077,
+        "credits": 13,
+        "generatedAt": "2026-12-13T23:43:39.000Z"
+      }
+    },
+    "B7": {
+      "category": "callbacks",
+      "text": "[accusing] You told your friends.",
+      "asset": {
+        "file": "nick/callbacks/B7.mp3",
+        "recipe": "54d07935a6f4b9915e13d1bb2b7da76fa1101b672ed70383ca77454fa68f1ccb",
+        "sha256": "1a01bb8f601bb9c15aeb12cfbd46362f1d52841fc8a788420aa137e45f1a60f7",
+        "bytes": 29300,
+        "credits": 13,
+        "generatedAt": "2026-12-13T23:43:39.619Z"
+      }
+    },
+    "B8": {
+      "category": "callbacks",
+      "text": "[dryly] Great. Now it’s a vest.",
+      "asset": {
+        "file": "nick/callbacks/B8.mp3",
+        "recipe": "71038dcda16410e2c82cb0208cbcad228f410c6ccc575c2aad41055e0760914b",
+        "sha256": "19d176580e704de8222186829b2b16ebf7bc33baf74a02cb32a4df93a096cccc",
+        "bytes": 38077,
+        "credits": 12,
+        "generatedAt": "2026-12-13T23:43:40.375Z"
+      }
+    },
+    "B9": {
+      "category": "callbacks",
+      "text": "[panting] Where’s that car?",
+      "asset": {
+        "file": "nick/callbacks/B9.mp3",
+        "recipe": "ca50e479e28637ec9f6792284cbfca1bb79a566dd8129ff277d2f1860f65ae82",
+        "sha256": "b181d4a495ec978bb4c25dc250805c8bd1e7389b11e243de496d6cce52b3f9de",
+        "bytes": 47272,
+        "credits": 11,
+        "generatedAt": "2026-12-13T23:43:41.146Z"
+      }
+    },
+    "B10": {
+      "category": "callbacks",
+      "text": "[impressed] Wow. You actually held it.",
+      "asset": {
+        "file": "nick/callbacks/B10.mp3",
+        "recipe": "a020945d628f6b22369dd08af7078ea726fe2b52ad2c5209d7e737481afafc4b",
+        "sha256": "c55fc5a3ac96a0f7c2445a80bf75eb0aae69d91ee7d0ce364663d26200ae36dd",
+        "bytes": 41838,
+        "credits": 15,
+        "generatedAt": "2026-12-13T23:43:41.920Z"
+      }
+    },
+    "B11": {
+      "category": "callbacks",
+      "text": "[stern] Final warning.",
+      "asset": {
+        "file": "nick/callbacks/B11.mp3",
+        "recipe": "5a8e5da4490ff9aa13c0050a98be6682f2128bd16424e7b8994e4994512ef42d",
+        "sha256": "5c479b4a918bbff6b9842e47d84b469111eac3090f40e9d96b7b9809940bac40",
+        "bytes": 28046,
+        "credits": 9,
+        "generatedAt": "2026-12-13T23:43:42.538Z"
+      }
+    },
+    "B12": {
+      "category": "callbacks",
+      "text": "[frustrated] Little help here, Nick?!",
+      "asset": {
+        "file": "nick/callbacks/B12.mp3",
+        "recipe": "f34f4a70fdc30360b05aaab0d79e80d99f53c402c8d28884c26a6ca929b750ff",
+        "sha256": "0fdae1b6f9de16898c3cb979983a6e8ed07dc71dc5914cf2055f26b2cb6df084",
+        "bytes": 29300,
+        "credits": 15,
+        "generatedAt": "2026-12-13T23:43:43.148Z"
+      }
+    },
+    "B13": {
+      "category": "callbacks",
+      "text": "[shouts] I’m not the breakfast!",
+      "asset": {
+        "file": "nick/callbacks/B13.mp3",
+        "recipe": "f118c29c201e06a5f39612095007cdff7bf4ae0d5b4dab1fb3384b0e758e012c",
+        "sha256": "b203c5ce42c5a3ebc1e3b40115ed4189b1d09cb90dc7912eef3b995458e4c2bb",
+        "bytes": 34315,
+        "credits": 12,
+        "generatedAt": "2026-12-13T23:43:43.874Z"
+      }
+    },
+    "B14": {
+      "category": "callbacks",
+      "text": "[sarcastic] Oh, great. He made copies.",
+      "asset": {
+        "file": "nick/callbacks/B14.mp3",
+        "recipe": "a8bf7bafcc2e551aaa987970b67905cd6a526cbd194ab466f0894ca958ef2319",
+        "sha256": "f0f8a178fd88aa44a29e7a9d3ddb7810a663e0990fd3985b6515d5e330c4449e",
+        "bytes": 43510,
+        "credits": 15,
+        "generatedAt": "2026-12-13T23:43:44.697Z"
+      }
+    },
+    "B15": {
+      "category": "callbacks",
+      "text": "[triumphant] I take back the taking it back.",
+      "asset": {
+        "file": "nick/callbacks/B15.mp3",
+        "recipe": "15f02cefe1ce37b38cfa073629de5a20a56e70f87489e36ba61e3780c48a7b73",
+        "sha256": "45b0b0cec0b0d7e3573d304fa47fda4edc282351c2c9f946a15e86650a2d4e2d",
+        "bytes": 40585,
+        "credits": 18,
+        "generatedAt": "2026-12-13T23:42:37.426Z"
+      }
+    },
+    "B16": {
+      "category": "callbacks",
+      "text": "[pleased] There. That’s my bubble.",
+      "asset": {
+        "file": "nick/callbacks/B16.mp3",
+        "recipe": "8ac9770672986fa3074c615a390f0c51effe096d3f7e925c3201140bdb37bbef",
+        "sha256": "39255efcb77fe3a37615d57d99500faac169b13744097cf67c45a371f6ca1421",
+        "bytes": 41838,
+        "credits": 14,
+        "generatedAt": "2026-12-13T23:43:45.430Z"
+      }
+    },
+    "B17": {
+      "category": "callbacks",
+      "text": "[deadpan] Six. Turns out a lot was six.",
+      "asset": {
+        "file": "nick/callbacks/B17.mp3",
+        "recipe": "8c5c7c9250d2deeb3bc23bc37bb1238292fba53cb5fbeb629f52bcacd860d63b",
+        "sha256": "0840f80f5be9e32d9ca6df4664f7622d5fe6182c378d5eb71f31d494d0d9fe3a",
+        "bytes": 56049,
+        "credits": 16,
+        "generatedAt": "2026-12-13T23:43:46.339Z"
+      }
+    },
+    "T1": {
+      "category": "team",
+      "text": "[impressed] Damn, Zack! Nice shot!",
+      "asset": {
+        "file": "nick/team/T1.mp3",
+        "recipe": "bd2aea82904f4eb8a042f180a619d3a8c0634f1a730376f0ba986e3a9d787fe4",
+        "sha256": "e9004b436d169c7d7cd59c2285eda5a51dbcdf08aae1c71847d082001d4c4fe7",
+        "bytes": 43510,
+        "credits": 14,
+        "generatedAt": "2026-12-14T03:09:27.619Z"
+      }
+    },
+    "T2": {
+      "category": "team",
+      "text": "[laughing] Zack, save a couple for me!",
+      "asset": {
+        "file": "nick/team/T2.mp3",
+        "recipe": "06fb9a46ca7951781f3940238cacf4841f5bfa7f3963e2132b1d7cb26453546f",
+        "sha256": "8ba529cb3e51f5e6f8a35fc053bf85981a69764a2b6276a6f3604d22b9d2849e",
+        "bytes": 52287,
+        "credits": 15,
+        "generatedAt": "2026-12-14T03:09:28.828Z"
+      }
+    },
+    "T3": {
+      "category": "team",
+      "text": "[smug] You should see me when I'm trying.",
+      "asset": {
+        "file": "nick/team/T3.mp3",
+        "recipe": "ec13f568def6548606553414fe99dde4c85120da1e8a435d770da6a8076f754c",
+        "sha256": "468ba444f5120a945fe8a5d9678a467a238fb8b03f9e8c2127567b312d03ac39",
+        "bytes": 36823,
+        "credits": 16,
+        "generatedAt": "2026-12-14T03:09:29.894Z"
+      }
+    },
+    "T4": {
+      "category": "team",
+      "text": "[playful] Could you say that a little louder?",
+      "asset": {
+        "file": "nick/team/T4.mp3",
+        "recipe": "5614601f40f53cefc5088f49c426db094a2aab6eb9b2028856d2664e98ab28d4",
+        "sha256": "d74b399098dd9b8b2cfa80e134f8dfbc1466af9c0e483e299feb89d38297c5a0",
+        "bytes": 36823,
+        "credits": 18,
+        "generatedAt": "2026-12-14T03:09:30.874Z"
+      }
+    },
+    "T5": {
+      "category": "team",
+      "text": "[shouts] Zack! I'm getting buried over here!",
+      "asset": {
+        "file": "nick/team/T5.mp3",
+        "recipe": "3f57de4804e98259ba511ff4d62a5fdea6303da06f7e678f8e7ba76a2aa8d58d",
+        "sha256": "076b17eb37a2a0d9397315a162979a32821619642d118ed0f01c99fb344fdaae",
+        "bytes": 43510,
+        "credits": 18,
+        "generatedAt": "2026-12-14T03:09:31.895Z"
+      }
+    },
+    "T6": {
+      "category": "team",
+      "text": "[panicked] Zack! They're all over me!",
+      "asset": {
+        "file": "nick/team/T6.mp3",
+        "recipe": "be9b90e675f356cc86fe4551501fafbfa0dc1146a93e69e664a31fc9f033d57d",
+        "sha256": "1ade41b58f196572dc3722bc9e8f3bb99c3bb7b7b4666f63da722b29d6fe3334",
+        "bytes": 38077,
+        "credits": 15,
+        "generatedAt": "2026-12-14T03:09:32.798Z"
+      }
+    },
+    "T7": {
+      "category": "team",
+      "text": "[shouts] I'm coming! Quit yelling!",
+      "asset": {
+        "file": "nick/team/T7.mp3",
+        "recipe": "7d567bd5d6f0bf665d7cd971887c7305ea6a8f06f010a19c81234f1581cc7166",
+        "sha256": "db3c78bfecb94327ae520004bab47c67c62d8a61e485b9942079490ae471652d",
+        "bytes": 39331,
+        "credits": 14,
+        "generatedAt": "2026-12-14T03:09:33.598Z"
+      }
+    },
+    "T8": {
+      "category": "team",
+      "text": "[urgent] I see you, Zack! Hang on!",
+      "asset": {
+        "file": "nick/team/T8.mp3",
+        "recipe": "c8dd43c3b9289d1e575f11fbef33a184c3b7c125419f677bf4ef0ec9575295c3",
+        "sha256": "0d8a49b5464c15d58817461f00bd4dd596f2abbe24b66fa4b73ea668e6a586ef",
+        "bytes": 34315,
+        "credits": 14,
+        "generatedAt": "2026-12-14T03:09:34.551Z"
+      }
+    },
+    "T9": {
+      "category": "team",
+      "text": "[shouts] Zack! Little help here!",
+      "asset": {
+        "file": "nick/team/T9.mp3",
+        "recipe": "413d37985767bf1605dfac69a5dff3220b547e450cdc6d401d74530c312de764",
+        "sha256": "4c4518d140365787b98269126269a6e42e8bc5efb3580db00b12613fe7030b8c",
+        "bytes": 34315,
+        "credits": 13,
+        "generatedAt": "2026-12-14T03:09:35.501Z"
+      }
+    },
+    "T10": {
+      "category": "team",
+      "text": "[strained] I'm down, Zack!",
+      "asset": {
+        "file": "nick/team/T10.mp3",
+        "recipe": "a8678dbad8fd1bc8b12baf6183de3fd6acb1992ea2aab97f1f0ab4b44573c84c",
+        "sha256": "b2097c5284d2dac4a78c8c4aa828dc3453926fb4874814da6303a9e6e74bb8f1",
+        "bytes": 30554,
+        "credits": 10,
+        "generatedAt": "2026-12-14T03:09:36.184Z"
+      }
+    },
+    "T11": {
+      "category": "team",
+      "text": "[urgent] I hear you! Hold on!",
+      "asset": {
+        "file": "nick/team/T11.mp3",
+        "recipe": "4136f6d5bddfb2f4d67e2fff9f877f5e713ca82bbde1394419bd47755bfd5216",
+        "sha256": "4a7af5e9dc2a41ef38a79b0e5b07d672ba1bd097c7e43b3c40d7dbf4fd91963b",
+        "bytes": 30554,
+        "credits": 12,
+        "generatedAt": "2026-12-14T03:09:36.945Z"
+      }
+    },
+    "T12": {
+      "category": "team",
+      "text": "[worried] Zack! Keep talking to me!",
+      "asset": {
+        "file": "nick/team/T12.mp3",
+        "recipe": "c1a55ef70bfc8bc3ff83ddcba00a9a2c17248a2334846a8839af205403d129bb",
+        "sha256": "95444de63479c754fde78d656238dc33027ddf64cd0206588bbcf09f6bf6a3eb",
+        "bytes": 39331,
+        "credits": 14,
+        "generatedAt": "2026-12-14T03:09:37.927Z"
+      }
+    },
+    "T13": {
+      "category": "team",
+      "text": "[breathless] I could kiss you.",
+      "asset": {
+        "file": "nick/team/T13.mp3",
+        "recipe": "c9dc0e24fb2288be5bb6a9fa164975720c2221851c55bd485b4c24d2805b587a",
+        "sha256": "59933b84f195110e49a0165b6c2bbc7947b13946ac47f61a5d0d28eadcea6ebf",
+        "bytes": 28046,
+        "credits": 12,
+        "generatedAt": "2026-12-14T03:09:38.687Z"
+      }
+    },
+    "T14": {
+      "category": "team",
+      "text": "[relieved] Thanks, Zack. I owe you one.",
+      "asset": {
+        "file": "nick/team/T14.mp3",
+        "recipe": "a948550be87d4700c9bd11e45df0dc6a1cc42870c0057a95a1ddfa7e314b216b",
+        "sha256": "46d9bfbff96f9d3c8eb284dbc4f114084e8274221718928dffe2919fdae9c4b6",
+        "bytes": 46018,
+        "credits": 16,
+        "generatedAt": "2026-12-14T03:09:39.819Z"
+      }
+    },
+    "T15": {
+      "category": "team",
+      "text": "[teasing] You're welcome, sunshine.",
+      "asset": {
+        "file": "nick/team/T15.mp3",
+        "recipe": "d552cd22afa5aebf4e9ad233eefcd1550a8b3ef43ce88f118429aa05a9afe65a",
+        "sha256": "f7c4d4fb314ed6b78cf77f048e4e53eda9e4f9b5384ac6460f5f7584676f7f6f",
+        "bytes": 35569,
+        "credits": 14,
+        "generatedAt": "2026-12-14T03:09:40.662Z"
+      }
+    },
+    "T16": {
+      "category": "team",
+      "text": "[deadpan] I was gonna leave a mint on you.",
+      "asset": {
+        "file": "nick/team/T16.mp3",
+        "recipe": "2170161127dcacf9345d2d2b54647240aeff69d0fa9010adbb624d06da5f63dd",
+        "sha256": "14b7d9c1862b9411abdbcb2f66753bcce907783ae80a22e2b089102465c241c3",
+        "bytes": 35569,
+        "credits": 17,
+        "generatedAt": "2026-12-14T03:09:41.625Z"
+      }
+    },
+    "T17": {
+      "category": "team",
+      "text": "[wry] You want the optimistic answer?",
+      "asset": {
+        "file": "nick/team/T17.mp3",
+        "recipe": "df884989b53d96c91c07cf34e9f4c4ff39b54c711d35c64aacfc7a2ac1ac3aea",
+        "sha256": "44630043fad05ca880d1602aef4387beef36941e37695b614af53075d59c60ae",
+        "bytes": 38077,
+        "credits": 15,
+        "generatedAt": "2026-12-14T03:09:42.504Z"
+      }
+    },
+    "T18": {
+      "category": "team",
+      "text": "[playful] Think they do late checkout?",
+      "asset": {
+        "file": "nick/team/T18.mp3",
+        "recipe": "16fb78f32ec8e64cf3f4f3af185b13ae7eb8d5a72ef00d64ba87a854bd50fc73",
+        "sha256": "e74b3f261675a97a30a61010923dead525204740aa5f48e905a9af90dd2b6302",
+        "bytes": 36823,
+        "credits": 15,
+        "generatedAt": "2026-12-14T03:09:43.397Z"
+      }
+    },
+    "T19": {
+      "category": "team",
+      "text": "[deadpan] I got us the honeymoon suite.",
+      "asset": {
+        "file": "nick/team/T19.mp3",
+        "recipe": "49e99528574ca08383a6d9ff49b29deda3d6a52313dd183cab75e5fdd50ee04c",
+        "sha256": "a646d3ac5b31c9133120e42c958889b4551e40e9bb76e8f5ce020501072465b1",
+        "bytes": 31807,
+        "credits": 16,
+        "generatedAt": "2026-12-14T03:09:44.283Z"
+      }
+    },
+    "T20": {
+      "category": "team",
+      "text": "[teasing] You know what this place needs, Zack?",
+      "asset": {
+        "file": "nick/team/T20.mp3",
+        "recipe": "e3d51f6e86baae82bf964abf88a81a39691999d654e5d88e28080b366dad4901",
+        "sha256": "54b8fb7f865459b8fb03398c642baf05c075a1c720656dba4f30c0374e4d09f7",
+        "bytes": 36823,
+        "credits": 19,
+        "generatedAt": "2026-12-14T03:09:45.214Z"
+      }
+    }
+  }
+}

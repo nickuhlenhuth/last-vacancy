@@ -1,0 +1,26 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.npmrc
+*.key
+*.pem
+public/audio/*.lock
+public/audio/**/*.tmp
+.DS_Store
+.test/
+__pycache__/
+*.pyc
+
+# Rebuilt by tools/build.mjs
+/Last Vacancy.html
+/Last Vacancy 3D.html
+/* Study.html
+/Nick Comparison.html
+dist/
+.vercel/
+
+# Keep the editable models and exports, skip local backups.
+pulp/models/*-history/
+*.blend[0-9]*
+*.blend@

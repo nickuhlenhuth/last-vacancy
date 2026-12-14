@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Infected Study · Last Vacancy</title>
+    <!--STYLE-->
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1><span>Last Vacancy</span>Infected study</h1>
+        <div class="pair" id="cast" role="group" aria-label="Character">
+          <button id="clerk">Clerk</button><button id="waitress">Waitress</button>
+          <button id="male">Male</button><button id="female">Female</button>
+          <button id="garage" data-base="male" title="Male in a garage shirt">Garage</button>
+          <button id="varsity" data-base="female" title="Female in a varsity jersey">Varsity</button>
+          <button id="tourist" data-base="male" title="Island shirt and vintage camera">Tourist</button>
+          <button id="rosie" data-base="female" title="Knotted bandana and overalls">Rosie</button>
+          <button id="punk" data-base="male" title="Red mohawk and studded vest">Punk</button>
+          <button id="jogger" data-base="female" title="Curls and retro track jacket">Jogger</button>
+        </div>
+        <div class="pair" id="version" role="group" aria-label="Model">
+          <button id="poses" title="Illustrated rig and pose sheets">Poses</button>
+          <button id="tripo" title="Original Tripo master">Tripo</button>
+          <button id="motion" title="Animated Tripo rig">Motion</button>
+        </div>
+        <div class="pair" id="finish" role="group" aria-label="Rendering">
+          <button>Color</button><button>Grayscale</button><button>Silhouette</button>
+        </div>
+      </header>
+      <div id="stage">
+        <article id="reference">
+          <h2>01 <span>Painted cel</span></h2>
+          <a id="source" title="Download original sheet">Sheet ↓</a>
+          <canvas id="painting" aria-label="Reference painting"></canvas>
+        </article>
+        <article id="model">
+          <h2>02 <span>Live model</span></h2>
+          <button id="expand" title="Toggle clean view (H)">Expand ⛶</button>
+          <canvas
+            id="rig"
+            aria-label="3D model. Drag to rotate, shift-drag to pan and scroll to zoom."
+          ></canvas>
+          <span id="tip"
+            >Drag to orbit &nbsp; / &nbsp; Shift to pan &nbsp; / &nbsp; Scroll to zoom</span
+          >
+          <button id="restore">Return to study</button>
+        </article>
+      </div>
+      <div id="deck">
+        <div id="transport">
+          <div class="pair" id="track" role="group" aria-label="Pose sheet">
+            <button>Run</button><button>Reactions</button>
+          </div>
+          <div class="pair" id="moves" role="group" aria-label="Animation">
+            <button>Rest</button><button>Idle</button><button>Walk</button><button>Lunge</button>
+          </div>
+          <div id="player">
+            <button id="play" title="Play or pause (Space)">▶ Play</button>
+            <button id="next" title="Advance 1/60 s (.)">Step</button>
+            <button id="speed" title="Playback speed">1×</button>
+          </div>
+        </div>
+        <div id="strip" role="group" aria-label="Reference cels"></div>
+        <div id="staticControls">
+          <div id="meshInfo">
+            <strong>Tripo H3.5</strong><span></span>
+          </div>
+          <div class="pair" id="material" role="group" aria-label="Tripo material">
+            <button>Texture</button><button>Clay</button>
+          </div>
+          <button id="reverse">Back view</button>
+          <button id="hand">Hand</button>
+          <input
+            id="scrub"
+            type="range"
+            min="0"
+            max=".999"
+            step=".001"
+            aria-label="Animation position"
+            title="Scrub the selected animation"
+          />
+        </div>
+        <div id="studyTools">
+          <div class="row">
+            <button id="portrait" title="Focus the face (F)">Face</button>
+            <button id="profile">Profile</button>
+            <button id="size">160 px</button>
+            <button id="back">Paper</button>
+            <button id="reset" title="Reset camera and expression (R)">Reset</button>
+          </div>
+          <div class="row" id="expressions">
+            <label
+              >Mouth
+              <input id="mouth" type="range" min="0" max="1" step=".01" aria-label="Mouth opening"
+            /></label>
+            <label id="fingers"
+              >Curl
+              <input id="grip" type="range" min="0" max="1" step=".01" aria-label="Finger curl" />
+            </label>
+            <button id="blink" title="Hold a blink or return to natural blinking">Blink</button>
+            <button id="auto" title="Resume animated expressions">Auto</button>
+          </div>
+        </div>
+      </div>
+      <p id="status" role="status">Developing plates…</p>
+    </main>
+    <!--GAME-->
+    <!--LICENSES-->
+  </body>
+</html>

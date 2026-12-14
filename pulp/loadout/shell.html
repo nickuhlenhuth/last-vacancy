@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Last Vacancy · Loadout Study</title>
+<link rel="icon" href="data:,">
+<!--STYLE-->
+</head>
+<body>
+<canvas aria-label="Drag to orbit, shift-drag to pan, scroll to zoom."></canvas>
+<div id="center-dot" aria-hidden="true" hidden></div>
+<header><strong>Last Vacancy</strong> <span>Loadout study</span></header>
+<button id="foley" hidden aria-pressed="false" title="Toggle rifle sound (M)">Sound off</button>
+<div id="tools">
+  <button id="hands" title="Pose and orbit (G)">Hands</button><button id="pov" title="Player camera (F)">POV</button><button id="aim" title="Toggle aim (Q)" hidden>Aim</button><button id="back">Backdrop</button><button id="reset">Reset</button><button id="hide">Hide</button>
+</div>
+<div id="loading">Loading</div>
+<footer>
+  <div id="rack"></div>
+  <div id="playback"><button id="motion">Action</button><button id="recharge" title="Preview reload (L)" aria-pressed="false">Reload</button><button id="speed">1×</button><button id="step">Step</button>
+  <input id="scrub" type="range" min="0" max="120" value="0" aria-label="Preview frame">
+  <output>0 / 120</output></div>
+  <small>Drag to orbit · Shift-drag to pan · Scroll to zoom · G hands · F player view · Space play / pause · H clean view</small>
+</footer>
+<!--GAME-->
+<!--LICENSES-->
+</body></html>

@@ -1,0 +1,37 @@
+{
+  "voice": "Neehawk2",
+  "model_id": "eleven_v4",
+  "output_format": "mp3_44100_128",
+  "source": "H2",
+  "words": "Get off! I just got this jacket!",
+  "takes": {
+    "01.mp3": {
+      "text": "[through gritted teeth] Get off! [strained] I just got this jacket!",
+      "sha256": "8dc07786e7e447f401a6299ac0c703c53557d365cab6a800382c67afad30e05b",
+      "bytes": 67752,
+      "credits": 27,
+      "generatedAt": "2026-12-14T01:32:33.301Z"
+    },
+    "02.mp3": {
+      "text": "[startled shout] Get off! [out of breath] I just got this jacket!",
+      "sha256": "641b803a19abb3d52869ca6c1c7bdc7550afc05404a64dfd892993ba725590f9",
+      "bytes": 49780,
+      "credits": 26,
+      "generatedAt": "2026-12-14T01:32:34.377Z"
+    },
+    "03.mp3": {
+      "text": "[furious shout] Get off! [shouting] I just got this jacket!",
+      "sha256": "17a0fade61a5b763b5f6d13ecc1de003598951157dbe412c2643f6b16b35bc38",
+      "bytes": 51034,
+      "credits": 24,
+      "generatedAt": "2026-12-14T01:32:35.306Z"
+    },
+    "04.mp3": {
+      "text": "[panicked yell] Get off! [voice breaking] I just got this jacket!",
+      "sha256": "ca85a95ff352d930acc0baf7e09e73b57dd9f849a24a3ffe963609afa09d1e57",
+      "bytes": 51034,
+      "credits": 26,
+      "generatedAt": "2026-12-14T01:32:36.417Z"
+    }
+  }
+}

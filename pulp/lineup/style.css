@@ -1,0 +1,667 @@
+:root {
+  --cyan: #73e5e2;
+  --slate: #233845;
+  --muted: #abbdc2;
+  --base: #09131b;
+}
+html,
+body,
+main {
+  background: var(--base);
+  touch-action: auto;
+}
+main {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: 0 clamp(12px, 2vw, 44px);
+  font-size: clamp(15px, 1.29vw, 23px);
+  letter-spacing: 0.045em;
+  max-width: 2080px;
+  margin: auto;
+}
+header,
+#deck,
+.pair,
+.row,
+#player {
+  display: flex;
+  align-items: center;
+}
+header,
+#deck {
+  justify-content: space-between;
+  gap: 1em;
+  padding: 1em 0;
+}
+header {
+  border-bottom: 2px solid var(--cyan);
+}
+h1 {
+  font: 400 clamp(30px, 2.9vw, 50px)/1.18 Digits;
+  transform: skew(-5deg);
+  margin: 0;
+  letter-spacing: 0.014em;
+}
+h1 span {
+  display: block;
+  color: var(--yellow);
+  font: 400 0.48em/1.45 Brush;
+  letter-spacing: 0.04em;
+}
+.pair,
+.row,
+#player {
+  gap: 3px;
+}
+main button,
+main a {
+  padding: 0.56em 0.92em;
+  white-space: nowrap;
+  background: #182a36;
+  text-decoration: none;
+  line-height: 1.18;
+}
+main button:hover,
+main a:hover {
+  background: #314c58;
+}
+main button[aria-pressed='true'] {
+  background: var(--yellow);
+  color: var(--base);
+}
+#cast button {
+  font: 400 1.23em/1.2 Digits;
+  letter-spacing: 0.02em;
+  padding: 0.45em 0.65em;
+  transform: skew(-6deg);
+}
+#poses:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+#finish button[aria-pressed='true'],
+#track button[aria-pressed='true'] {
+  background: var(--paper);
+}
+#version button {
+  font: 400 1.11em/1.2 Digits;
+  letter-spacing: 0.035em;
+  padding: 0.56em 1em;
+  transform: skew(-6deg);
+}
+#version button[aria-pressed='true'] {
+  background: var(--cyan);
+}
+#stage {
+  display: grid;
+  min-height: 0;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+}
+#stage article {
+  overflow: hidden;
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 48% 42%, #1e4f5b, #091721 85%);
+}
+#reference:before {
+  position: absolute;
+  inset: 0;
+  content: '';
+  background: radial-gradient(#030f1b55 0.85px, transparent 1px);
+  background-size: 4px 4px;
+  z-index: -1;
+}
+#stage article h2,
+#stage button,
+#stage a,
+#tip {
+  position: absolute;
+  z-index: 2;
+  top: 1.1em;
+  font: inherit;
+  margin: 0;
+  color: var(--cyan);
+  padding: 0;
+  background: #08131bdf;
+  padding: 0.25em 0.55em;
+}
+#stage h2 {
+  left: 1.1em;
+  pointer-events: none;
+}
+#stage h2 span {
+  color: var(--paper);
+  margin-left: 0.29em;
+}
+#stage button,
+#stage a {
+  right: 1.1em;
+  color: var(--yellow);
+}
+#stage button:hover,
+#stage a:hover {
+  text-decoration: underline;
+}
+#stage canvas {
+  position: absolute;
+  inset: 0;
+  object-fit: contain;
+  cursor: default;
+  touch-action: none;
+}
+#stage #rig {
+  cursor: grab;
+  object-fit: fill;
+}
+#stage #rig:active {
+  cursor: grabbing;
+}
+#stage #painting {
+  width: 100%;
+  height: 96%;
+  margin: auto;
+}
+#stage #tip {
+  top: auto;
+  bottom: 0.6em;
+  font-size: 0.78em;
+  letter-spacing: 0.07em;
+  pointer-events: none;
+  color: var(--muted);
+}
+#deck {
+  border-top: 1px solid #46616a;
+}
+#transport,
+#studyTools {
+  display: grid;
+  gap: 0.48em;
+}
+#transport button,
+#studyTools button {
+  flex: 1;
+  padding: 0.44em 0.66em;
+}
+#play {
+  color: var(--yellow);
+}
+#strip {
+  display: flex;
+  gap: 0.4em;
+  justify-content: center;
+  height: clamp(76px, 10.5vh, 142px);
+  flex: 1;
+}
+#strip button {
+  position: relative;
+  height: 100%;
+  width: min(16%, 9vh);
+  padding: 0.15em;
+  min-width: 0;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(#23404b, #10212c);
+  border: 2px solid transparent;
+}
+#strip button:hover {
+  border-color: var(--cyan);
+}
+#strip button[aria-pressed='true'] {
+  border-color: var(--yellow);
+  background: #53402d;
+}
+#strip span {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  background: var(--base);
+  color: var(--paper);
+  padding: 0 0.21em;
+  font-size: 0.8em;
+}
+#strip button[aria-pressed='true'] span {
+  background: var(--yellow);
+  color: var(--base);
+}
+#strip canvas {
+  object-fit: contain;
+  cursor: pointer;
+  position: absolute;
+}
+#studyTools label {
+  display: flex;
+  gap: 0.7em;
+  align-items: center;
+  padding-right: 0.7em;
+  color: var(--muted);
+  flex: 1;
+}
+#mouth {
+  width: clamp(76px, 9vw, 192px);
+  accent-color: var(--yellow);
+  cursor: pointer;
+}
+#status {
+  position: absolute;
+  inset: 42% 0 auto;
+  text-align: center;
+  font: 2em Brush;
+  color: var(--yellow);
+  text-shadow: 0 1px 6px black;
+}
+[data-tone='1'] #stage canvas {
+  filter: grayscale(1);
+}
+[data-tone='2'] #painting {
+  filter: brightness(0) invert(0.97);
+}
+body.paper #stage article {
+  background: radial-gradient(ellipse at 48% 42%, #f5e5c3, #baa180);
+}
+body.small #stage canvas {
+  height: min(100%, 160px) !important;
+  margin: auto;
+}
+#restore,
+.clean #reference,
+.clean #model h2,
+.clean #expand,
+.clean #tip,
+.clean header,
+.clean #deck {
+  display: none;
+}
+.clean main {
+  display: block;
+  padding: 0;
+  max-width: none;
+}
+.clean #stage {
+  height: 100%;
+  display: block;
+}
+.clean #model {
+  height: 100%;
+}
+.clean #restore {
+  display: block;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.clean #restore:hover,
+.clean #restore:focus-visible {
+  opacity: 1;
+}
+@media (pointer: coarse) {
+  .clean #restore {
+    opacity: 1;
+  }
+  #tip {
+    display: none;
+  }
+}
+@media (max-width: 980px) {
+  #deck {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    padding: 0.7em 0;
+    gap: 0.5em 1em;
+  }
+  #strip {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  #studyTools {
+    display: flex;
+    grid-column: span 2;
+    justify-content: space-between;
+  }
+  #cast button {
+    font-size: 1.19em;
+    padding: 0.4em 0.8em;
+  }
+  header {
+    gap: 0.4em;
+  }
+  #finish button {
+    padding: 0.5em;
+  }
+}
+@media (max-width: 1260px) {
+  header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.5em;
+    padding: 0.65em 0;
+  }
+  #cast {
+    justify-self: end;
+  }
+  #version button {
+    font-size: 1em;
+    padding: 0.4em 0.8em;
+  }
+}
+#cast {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(2, auto);
+  grid-auto-flow: column;
+}
+@media (min-width: 781px) {
+  header {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-rows: 1fr 1fr;
+    gap: 4px 1.4em;
+    padding: .7em 0;
+  }
+  header h1, #cast {
+    grid-row: span 2;
+  }
+  #cast {
+    width: 100%;
+    max-width: 39em;
+    justify-self: center;
+  }
+  #version button, #finish button {
+    flex: 1;
+    padding: .43em .62em;
+  }
+  #cast button {
+    padding: .37em .25em;
+    font-size: clamp(14px, 1.42vw, 22px);
+  }
+}
+@media (max-width: 690px) {
+  main {
+    font-size: 14px;
+    padding: 0 8px;
+    min-height: 550px;
+  }
+  body,
+  html {
+    overflow: auto;
+    height: 100dvh;
+  }
+  header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    padding: 0.6em 0.3em;
+  }
+  #finish button, #version button {
+    flex: 1;
+    padding: 0.3em;
+  }
+  h1 {
+    font-size: 23px;
+  }
+  #deck {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  #studyTools,
+  #transport {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+  }
+  #studyTools button,
+  #transport button {
+    padding: 0.4em 0.63em;
+  }
+  #studyTools .row {
+    flex: 1;
+  }
+  #mouth {
+    width: 31vw;
+  }
+  #strip {
+    width: 100%;
+    height: 67px;
+    flex: none;
+  }
+  #strip button {
+    width: 16%;
+  }
+  #stage h2,
+  #stage button,
+  #stage a {
+    font-size: 12px;
+    top: 3px;
+  }
+  #stage h2 {
+    left: 2px;
+  }
+  #stage button,
+  #stage a {
+    right: 2px;
+  }
+  #tip {
+    display: none;
+  }
+}
+#staticControls,
+body[data-actor='tripo'] :is(#strip, #transport, #expressions) {
+  display: none;
+}
+body[data-actor='tripo'] #staticControls {
+  display: flex;
+  gap: 1em;
+  align-items: center;
+  grid-column: span 2;
+}
+#staticControls strong {
+  display: block;
+  font: 1.4em Digits;
+  color: var(--yellow);
+  letter-spacing: 0.02em;
+}
+#staticControls span {
+  color: var(--muted);
+}
+#staticControls .pair {
+  margin-left: auto;
+}
+@media (max-width: 1100px) {
+  #cast button {
+    padding: 0.4em 0.7em;
+    font-size: 1.17em;
+  }
+  #staticControls {
+    font-size: 0.94em;
+  }
+}
+@media (max-width: 780px) {
+  #cast button {
+    padding: 0.46em 0.51em;
+    font-size: 1.08em;
+  }
+  #staticControls {
+    flex-wrap: wrap;
+    justify-content: center;
+    font-size: 1em;
+  }
+  #staticControls div:first-child {
+    width: 100%;
+    text-align: center;
+  }
+  #staticControls .pair {
+    margin-left: 0;
+  }
+  #staticControls strong {
+    display: inline;
+    margin-right: 0.6em;
+    font-size: 1em;
+  }
+}
+@media (max-width: 380px) {
+  #cast button {
+    padding: 0.43em 0.37em;
+    font-size: 1em;
+  }
+  h1 {
+    font-size: 19px;
+  }
+}
+
+#moves,
+#hand,
+#studyTools #fingers,
+[data-actor='motion'] :is(#strip, #track, #meshInfo) {
+  display: none;
+}
+[data-actor='motion'] #moves,
+[data-actor='motion'] #studyTools #fingers,
+body:is([data-actor='motion'], [data-actor='tripo']) #hand,
+body[data-actor='motion'] #staticControls {
+  display: flex;
+}
+body[data-actor='motion'] #staticControls {
+  gap: 4px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+}
+body[data-actor='motion'] #material {
+  margin-left: 0;
+}
+body[data-actor='motion'] #staticControls button {
+  padding: 0.45em 0.6em;
+}
+body[data-actor='motion'] #studyTools input {
+  accent-color: var(--yellow);
+  width: clamp(52px, 6.5vw, 120px);
+  cursor: pointer;
+}
+body[data-actor='motion'] #studyTools label {
+  gap: 0.38em;
+  padding-right: 0.3em;
+}
+@media (max-width: 1150px) {
+  #cast button {
+    font-size: 1.1em;
+    padding: 0.45em 0.66em;
+  }
+  body[data-actor='motion'] #deck {
+    font-size: 0.92em;
+  }
+}
+@media (max-width: 980px) {
+  body[data-actor='motion'] #studyTools {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+@media (max-width: 690px) {
+  #cast button {
+    font-size: 1em;
+    padding: 0.45em 0.4em;
+  }
+  body[data-actor='motion'] #deck {
+    font-size: 1em;
+  }
+  body[data-actor='motion'] #studyTools input {
+    width: 16vw;
+  }
+  body[data-actor='motion'] #transport {
+    gap: 6px;
+  }
+  body[data-actor='motion'] #transport button {
+    padding: 0.4em 0.48em;
+  }
+}
+@media (max-width: 490px) {
+  header {
+    grid-template-columns: auto 1fr;
+  }
+  h1 {
+    font-size: 18px;
+  }
+  #cast button {
+    font-size: clamp(11px,3.6vw,16px);
+    padding: 0.5em 0.4em;
+  }
+  #finish button, #version button {
+    font-size: clamp(10px,3.1vw,14px);
+    padding: 0.55em 0.4em;
+  }
+  #stage article h2 {
+    top: 3px;
+    left: 2px;
+    font-size: 11px;
+  }
+  #stage article button, #stage article a {
+    top: 3px;
+    right: 2px;
+    font-size: 11px;
+  }
+  #stage #model h2 span {
+    display: none;
+  }
+  #stage #model h2::after {
+    color: var(--paper);
+    content: ' Model';
+  }
+  #stage #reference h2 span {
+    display: none;
+  }
+  #stage #reference h2::after {
+    color: var(--paper);
+    content: ' Art';
+  }
+}
+#scrub {
+  display: none;
+  accent-color: var(--cyan);
+  cursor: pointer;
+}
+body[data-actor='motion'] #scrub {
+  display: block;
+  width: 100%;
+}
+body[data-actor='motion'] #staticControls {
+  max-width: 19em;
+}
+@media (max-width: 690px) {
+  body[data-actor='motion'] #scrub {
+    height: 12px;
+  }
+  body[data-actor='motion'] #staticControls {
+    max-width: 23em;
+  }
+}
+
+@media (max-width: 780px) {
+  #cast {
+    justify-self: stretch;
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  header {
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+  }
+  header h1 {
+    grid-column: span 2;
+    font-size: clamp(18px, 4vw, 25px);
+  }
+  header h1 span {
+    display: inline;
+    margin-right: .9em;
+    font-size: .62em;
+  }
+  #cast button {
+    padding: .42em .15em;
+    font-size: clamp(12px, 3.35vw, 16px);
+  }
+  #finish button, #version button {
+    padding: .46em .2em;
+    flex: 1;
+  }
+}
