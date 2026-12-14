@@ -11,7 +11,8 @@ node_modules/
 comparisons/tripo/*
 !comparisons/tripo/*-motion.glb
 art/*
-!art/motel.webp
+# src/actors.js imports all six WebP images during the 3D build.
+!art/*.webp
 !art/nick/
 art/nick/*
 !art/nick/nick-front.png
