@@ -134,7 +134,8 @@ export async function checkArrivals(page,snap) {
     assert.equal(angle(await frame(.47)),0)
     if(wave===1) {
       const at=[r.x,r.y+1.05,r.door]
-      assert.deepEqual(await page.evaluate(()=>window.sources),[at,at])
+      const door=await page.evaluate(at=>window.sources.filter(p=>p.every((v,i)=>v===at[i])),at)
+      assert.deepEqual(door,[at,at])
     }
     if(wave===1) await view('closed')
   }

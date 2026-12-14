@@ -404,12 +404,12 @@ async function desktop() {
     let kills = 0
     profileLot.run.pickups.drop = a => drop(a, undefined, ++kills === 2 ? .2 : .8)
   }, drop)
-  // Stagger the two 9 HP arrivals in this fixture. The AI can finish the
-  // first and a regular infected in quick succession without player fire.
+  // Let the two regular arrivals lead so the entire exchange, including
+  // the partner's reply, fits inside the twelve-second listening window.
   const beforeShots = (await state()).ally.shots
   await closeGroup()
   await page.evaluate(() => {
-    profileLot.actors[1].delay = 6
+    for(const [i,delay] of [4.5,6,.2,.4].entries()) profileLot.actors[i].delay=delay
     window.started.length = 0
   })
   const covered = await frame(12)

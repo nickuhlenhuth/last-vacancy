@@ -214,12 +214,26 @@ export function ambience(button) {
 // the level at the far ear without summing the two delayed HRTF channels.
 const active = new Set()
 let view
-function balance({at,left,right}) {
+function position(cue) {
+  const {at,left,right,pan,owner,tone}=cue
+  // Footprints and impacts stay at the point of contact. A voice travels
+  // with its owner, but cannot jump to a new spawn on the same rig.
+  if (owner?.hp && owner.life===cue.life) {
+    at.x=owner.body.x
+    at.y=owner.body.y+cue.height
+    at.z=owner.body.z
+    pan.setPosition(at.x,at.y,at.z)
+  }
   if (!view) return
   const x=at.x-view[12], y=at.y-view[13], z=at.z-view[14]
-  const side=(x*view[0]+y*view[1]+z*view[2])/Math.max(.8,Math.hypot(x,y,z))
+  const distance=Math.max(.8,Math.hypot(x,y,z))
+  const side=(x*view[0]+y*view[1]+z*view[2])/distance
   left.gain.value=1-.46*Math.max(0,side)
   right.gain.value=1+.46*Math.min(0,side)
+  if (tone) {
+    const behind=Math.max(0,(x*view[8]+y*view[9]+z*view[10])/distance)
+    tone.gain.value=-5.5*behind-Math.min(8,.36*distance)
+  }
 }
 
 // Use the actual view, including spectator mode. A world-space source
@@ -233,27 +247,49 @@ export function listen(cam) {
   ctx.listener.setOrientation(-m[8],-m[9],-m[10],m[4],m[5],m[6])
   for (const cue of active) {
     if (ctx.currentTime>=cue.end) active.delete(cue)
-    else balance(cue)
+    else position(cue)
   }
 }
 
-export function playArrival(kind, at) {
-  if (!ctx || muted || suspended || !['door-open','door-close','gate','roof'].includes(kind)) return
-  const pan = ctx.createPanner()
-  pan.panningModel = 'HRTF'
-  pan.distanceModel = 'inverse'
-  pan.refDistance = 3
-  pan.rolloffFactor = .46
-  pan.setPosition(at.x, at.y, at.z)
+// Every layer of a single sound shares its position and distance falloff.
+function spatial(source, {height=0, volume=1, owner, duration=1.3, ref=3, rolloff=.46, color=false}={}) {
+  const at={x:source.x, y:source.y+height, z:source.z}
+  const pan=ctx.createPanner()
+  if (!owner) pan.setPosition(at.x,at.y,at.z)
+  pan.panningModel='HRTF'
+  pan.distanceModel='inverse'
+  pan.refDistance=ref
+  pan.rolloffFactor=rolloff
   const split=ctx.createChannelSplitter(2), merge=ctx.createChannelMerger(2)
   const left=ctx.createGain(), right=ctx.createGain()
   pan.connect(split)
   split.connect(left,0).connect(merge,0,0)
   split.connect(right,1).connect(merge,0,1)
   merge.connect(effects)
-  const cue={at,left,right,end:ctx.currentTime+1.3}
+  // Add a subtle rear high-frequency rolloff for stereo speakers.
+  let tone, input=pan
+  if (color) {
+    tone=ctx.createBiquadFilter()
+    tone.type='highshelf'
+    tone.frequency.value=3200
+    tone.connect(pan)
+    input=tone
+  }
+  if (volume!==1) {
+    const level=ctx.createGain()
+    level.gain.value=volume
+    level.connect(input)
+    input=level
+  }
+  const cue={at,pan,left,right,tone,owner,life:owner?.life,height,end:ctx.currentTime+duration}
   active.add(cue)
-  balance(cue)
+  position(cue)
+  return input
+}
+
+export function playArrival(kind, at) {
+  if (!ctx || muted || suspended || !['door-open','door-close','gate','roof'].includes(kind)) return
+  const pan=spatial(at)
   const rate = .95 + Math.random() * .09
   if (kind === 'gate') {
     // The loose bars rebound a few times as the climber transfers weight.
@@ -291,24 +327,43 @@ export function play(type, pan = 0, id = 0, rate = 1) {
   return startEffect(type, stereo, id, rate)
 }
 
+function footstep(body, volume, rate) {
+  if (!ctx || muted || suspended) return
+  const output=spatial(body,{height:.05,volume,duration:.7,ref:2,rolloff:.53,color:true})
+  // A footfall on the deck above carries a little more of the hollow
+  // low-mid impact. Keep the dry step when listening from that floor.
+  if (view && body.y>view[13]+.6) {
+    const deck=ctx.createBiquadFilter()
+    deck.type='peaking'
+    deck.frequency.value=260
+    deck.Q.value=1.1
+    deck.gain.value=6
+    deck.connect(output)
+    startEffect('step',deck,0,rate)
+  } else startEffect('step',output,0,rate)
+}
+
+export function playZombie(type, actor, contact=actor.body) {
+  if (!ctx || muted || suspended) return
+  if (type==='step') {
+    footstep(contact,actor.gait==='rush' ? 1.34 : 1.15,.79+Math.random()*.12)
+  } else if (type==='cry') {
+    const height=1.45*actor.root.scale.x
+    const output=spatial(actor.body,{height,owner:actor,duration:1.65,ref:2.5,rolloff:.49,color:true})
+    startEffect('cry',output,actor.voice ?? actor.id,.94+Math.random()*.12)
+  }
+}
+
+export function playTeammateStep(body, sprint=0, duck=0) {
+  footstep(body,(.77+.34*sprint)*(1-.58*duck),1.02+Math.random()*.1)
+}
+
 const shots = ['sidearm', 'scatter', 'rapid']
-export function playShot(slot, source, listener, yaw) {
+export function playShot(slot, source, height=1.35) {
   if (!source) return play(shots[slot])
   if (!ctx || muted || suspended) return
-  // Keep the same attack and variations as the local shot. Place the whole
-  // sound, including the shotgun's second layer, relative to the listener.
-  const distance = listener.distanceTo(source)
-  const side = (source.x - listener.x) * Math.cos(yaw) - (source.z - listener.z) * Math.sin(yaw)
-  const stereo = ctx.createStereoPanner()
-  stereo.pan.value = .75 * side / Math.max(2.5, distance)
-  const level = ctx.createGain()
-  level.gain.value = .36 / (1 + .16 * distance)
-  const treble = ctx.createBiquadFilter()
-  treble.type = 'highshelf'
-  treble.frequency.value = 4300
-  treble.gain.value = -Math.min(9, 2 + .45 * distance)
-  stereo.connect(treble).connect(level).connect(effects)
-  return startEffect(shots[slot], stereo, 0, 1)
+  const output=spatial(source,{height,volume:.31,ref:1,rolloff:.14,color:true,duration:1.4})
+  return startEffect(shots[slot],output,0,1)
 }
 
 function startEffect(type, stereo, id, rate) {

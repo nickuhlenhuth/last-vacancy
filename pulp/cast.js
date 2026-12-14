@@ -65,6 +65,8 @@ export async function cast(scene, id) {
       time: id * 1.1,
       flash: 0,
       roared: false,
+      footfalls: 0,
+      calls: 0,
       gazeX: 0,
       gazeY: 0,
       tufts: Array.from({ length: 4 }, () => ({ x: 0, v: 0 })),

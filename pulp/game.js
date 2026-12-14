@@ -1,5 +1,5 @@
 import * as T from 'three'
-import { ambience, play, wake, volume, listen } from '../src/audio.js'
+import { ambience, play, playZombie, wake, volume, listen } from '../src/audio.js'
 import { playerVoice } from '../src/player-voice.js'
 import { rain, effects, glow, star, reticle } from '../src/paint.js'
 import { textures, renderer, u } from './render.js'
@@ -173,6 +173,7 @@ function reset(next = 'ready') {
     criticals: 0,
     clock: 0,
     step: 0,
+    footfalls: 0,
     bob: 0,
     kick: 0,
     sway: 0,
@@ -346,6 +347,10 @@ function look(dx, dy) {
   g.yaw -= dx * sensitivity
   g.pitch = clamp(g.pitch - dy * sensitivity, -1.48, 1.48)
 }
+function localMovement(type) {
+  if (type === 'step') g.footfalls++
+  play(type)
+}
 function walk(dt) {
   const held = (k) => +keys.has(k)
   look(
@@ -353,7 +358,7 @@ function walk(dt) {
     (held('ArrowDown') - held('ArrowUp')) * dt * 510,
   )
   if (g.mode === 'playing') {
-    if (g.hp) movePlayer(g, dt, player, keys, stick, nav, play)
+    if (g.hp) movePlayer(g, dt, player, keys, stick, nav, localMovement)
     stance()
     return
   }
@@ -427,7 +432,7 @@ function tick(dt) {
   g.thunder = max(0, (g.thunder || 0) - dt)
   if (g.mode === 'playing') walk(dt)
   if (!run) {
-    for (const a of actors) a.tick(dt, player, g.mode === 'playing', nav, play, hurt)
+    for (const a of actors) a.tick(dt, player, g.mode === 'playing', nav, playZombie, hurt)
   } else if (g.mode === 'playing' || liveRoom()) run.tick(dt)
   physics.tick(dt, play)
   for (const k of ['fire', 'mark', 'cool', 'damage'])
@@ -475,7 +480,7 @@ function camera() {
     cam.rotation.set(watching.hero.pitch, watching.hero.yaw, 0, 'YXZ')
   }
   if (!free) traversalView(cam,watching?.hero ?? g)
-  if (run) listen(cam)
+  listen(cam)
 }
 function draw() {
   camera()

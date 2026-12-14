@@ -1,5 +1,5 @@
 import * as T from 'three'
-import { play } from '../../src/audio.js'
+import { play, playZombie } from '../../src/audio.js'
 import { u } from '../render.js'
 import { deck, flights, stairAt, wings } from '../motel/layout.js'
 
@@ -37,14 +37,6 @@ function flank(a, target, actors) {
 
 export function waves({ run, g, player, actors, nav, ally, hurt }) {
   let remaining, next, cursor
-  let lastStep
-  function crowdSound(type, pan, voice) {
-    if (type === 'step') {
-      if (g.clock - lastStep < 0.1) return
-      lastStep = g.clock
-    }
-    play(type, pan, voice)
-  }
   function park(a) {
     a.entry = a.traversal = null
     a.hp = 0
@@ -56,7 +48,6 @@ export function waves({ run, g, player, actors, nav, ally, hurt }) {
     for (const a of actors) park(a)
     cursor = 0
     run.arrivals.reset()
-    lastStep = -1
   }
   function spawn() {
     // Only reuse a rig once its fall has retired from Rapier.
@@ -123,7 +114,7 @@ export function waves({ run, g, player, actors, nav, ally, hurt }) {
       }
       const victim = a.victim
       a.via = flank(a, victim, actors)
-      a.tick(dt, victim, true, nav, crowdSound, damage => {
+      a.tick(dt, victim, true, nav, playZombie, damage => {
         if (!nav.clear(a.body, victim)) return
         if (run.team) run.team.harm(victim, damage)
         else if (victim === player) hurt(damage)

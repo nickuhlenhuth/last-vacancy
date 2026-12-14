@@ -8,7 +8,7 @@ import { animateNick } from '../nick/model.js'
 import { sidearm } from '../nick/carry.js'
 import { teammateCarry } from '../nick/teammate.js'
 import { u } from '../render.js'
-import { play, playShot } from '../../src/audio.js'
+import { playTeammateStep, playShot } from '../../src/audio.js'
 import { decal } from '../geometry.js'
 import { star } from '../../src/paint.js'
 
@@ -210,7 +210,7 @@ export async function partner(scene, print, player, actors, nav, actions, rigs) 
       }
     }
     if (state.traversal) {
-      advance(state,body,dt,play)
+      advance(state,body,dt,()=>playTeammateStep(body))
     } else if (rescuing) {
       if (!aid.near) nav.chase(state, dt*4.45, player)
     } else if (scavenging) {
@@ -283,7 +283,10 @@ export async function partner(scene, print, player, actors, nav, actions, rigs) 
     model.equipped = !lowered && !rescuing
     model.play(lowered || !moving ? 'Idle' : speed > 2.5 ? 'Run' : 'Walk')
     const pace = speed > 2.5 ? 2.09 : 1.097
+    const foot = Math.floor(2 * model.phase)
     model.update(lowered ? dt * .72 : moving ? (dt * speed * model.duration) / pace : dt)
+    if (moving && !lowered && Math.floor(2 * model.phase) !== foot)
+      playTeammateStep(body, speed > 2.5 ? 1 : 0)
     for (const { bone, q } of saved) q.copy(bone.quaternion)
     if (!lowered) steps.apply()
     pose.apply(lowered,rescuing)
@@ -335,7 +338,7 @@ export async function partner(scene, print, player, actors, nav, actions, rigs) 
           hold = 0.13
           cooldown = ++burst % 4 ? 0.43 : state.quick ? 0.65 : 0.98
           actions.assist(target, aim, ray.direction)
-          playShot(0, body, player, yaw)
+          playShot(0, ray.origin, 0)
         }
       }
     }

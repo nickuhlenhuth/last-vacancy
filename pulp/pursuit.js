@@ -3,16 +3,19 @@ import { advance } from './traversal.js'
 import { enter } from './survival/arrivals.js'
 const { abs, atan2, cos, max, min, sin, PI } = Math
 const ease = (x) => T.MathUtils.smoothstep(x, 0, 1)
+function step(a, play) {
+  a.footfalls++
+  play('step',a)
+}
 function stride(a, distance, play) {
   const delta = (distance * 2 * PI) / (a.root.scale.x * (a.stride ?? 1) * (a.strideScale ?? 1))
   a.step += delta
-  if (Math.floor(a.step / PI) !== Math.floor((a.step - delta) / PI)) play('step')
+  if (Math.floor(a.step / PI) !== Math.floor((a.step - delta) / PI)) step(a,play)
 }
 export function pursue(a, dt, player, sim, nav, play, harm) {
   const { id, root, body } = a
   let run = false
   if (sim) {
-    const dx = player.x - body.x
     const r = body.distanceTo(player)
     a.delay -= dt
     a.flash = max(0, a.flash - dt * 9)
@@ -20,14 +23,17 @@ export function pursue(a, dt, player, sim, nav, play, harm) {
     if (a.traversal) {
       const error = a.traversal.yaw-root.rotation.y
       root.rotation.y += T.MathUtils.clamp(atan2(sin(error),cos(error)), -dt*10, dt*10)
-      advance(a,body,dt,a.entry?.kind==='roof' ? null : play)
+      advance(a,body,dt,a.entry?.kind==='roof' ? null : ()=>step(a,play))
       if (!a.traversal) a.entry=null
       a.walk = max(0,a.walk-dt*5)
       return
     }
-    if (a.delay <= 0 && !a.roared) {
+    // Stagger the follow-up growls so long pursuits stay audible.
+    if (a.delay <= 0 && (!a.roared || a.delay <= a.nextGrowl)) {
       a.roared = true
-      play('cry', dx < 0 ? 0.26 : -0.23, a.voice ?? id)
+      a.nextGrowl = a.delay - 7 - (id*1.7 + a.calls*2.3)%5
+      a.calls++
+      play('cry',a)
     }
     if (a.entry) {
       const distance = a.delay > 0 ? 0 : enter(a, dt)

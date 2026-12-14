@@ -16,6 +16,14 @@ The door sounds once at the beginning of the swing and once when the latch retur
 
 The three variations each of the opening, closing and gate sounds are [ElevenLabs recordings](../public/audio/entrances/). Receipts in the [manifest](../public/audio/manifest.json) total 63 credits. The landing combines the existing boot recordings with two low impacts. All sounds play locally.
 
+### Pursuit and teammates
+
+[Listen with headphones](art/pursuit.mp3). The sequence starts with footsteps behind the left shoulder. A zombie growls as it crosses behind the listener. A teammate moves on the upper walkway to the right, followed by three reports across the courtyard.
+
+Each footstep stays at the contact point. A growl follows the moving zombie at head height. The infected call again at staggered intervals of roughly 7–12 seconds. Sounds behind the camera lose some treble, and footsteps on the floor overhead carry a stronger low-mid thump. Sprinting and crouching change the volume of teammate steps. The AI partner's footfalls follow the walk and run animations. Your own sounds keep their existing mix.
+
+Co-op shares footfall and growl counts with the movement snapshots. Receiving the same frame twice stays quiet. After a gap, only the latest contact plays. Teammate gunfire uses the location sent with each event. The renderer uses the camera you are watching, including in spectator mode. These cues reuse the existing recordings.
+
 ## Model and study
 
 The door uses the proportions and red paint of the old painted facade. The unseen back repeats the raised panels, hardware and kick plate. The origin is on the left hinge. The packed [Blender file](../pulp/models/motel-door.blend) includes the swing. The [runtime mesh](../pulp/models/motel-door.glb) uses the same pivot with the motion driven by the game. Rebuilding archives the prior files under the ignored motel-door-history directory. Preserve hand edits there before replacing the working model.
@@ -37,6 +45,6 @@ npm run test:coop
 node tools/check-entrance-audio.mjs
 ```
 
-Add `--preview` to the audio check to regenerate the MP3 with FFmpeg. The test measures both channels before and after turning mid-rattle, distance falloff and silence when muted or paused.
+Add `--preview` to the audio check to regenerate both MP3s with FFmpeg. The test measures both channels before and after turning mid-rattle, distance falloff, silence when muted or paused, moving growls, upper-floor steps and teammate gunfire.
 
 The Skyway test checks the mix, occupied entrances, early cancellation, both floors, a shared opening and closing, the player boundary, both vault routes and a reachable reward. It also walks through all eight public rooms and checks pursuit on both flights of each wing. After a 3D build, run `node tools/check-skyway.mjs --movie` with FFmpeg installed to regenerate the preview from the game camera.

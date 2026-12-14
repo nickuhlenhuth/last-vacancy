@@ -67,6 +67,14 @@ async function open(name, phone=false, hash='#survival-qa') {
     hasTouch:phone, isMobile:phone, viewport:phone ? {width:390,height:844} : {width:1024,height:640},
   })
   await page.addInitScript(traceClips)
+  await page.addInitScript(()=>{
+    const place=PannerNode.prototype.setPosition
+    window.placed=[]
+    PannerNode.prototype.setPosition=function(...xyz) {
+      window.placed.push(xyz)
+      return place.apply(this,xyz)
+    }
+  })
   await page.addInitScript(fakeMic, { host:440, second:880, third:1320 }[name])
   page.on('pageerror',e=>{errors.push(e.message); console.log(name,e)})
   page.on('console',m=>{
@@ -236,11 +244,17 @@ try {
   assert(!(await host.textContent('#partner')).includes('AI'))
   await snap(c,'mobile-play')
   await b.keyboard.down('d')
-  await step(b,.16)
+  await step(b,.32)
   await b.keyboard.up('d')
   await wait(host,()=>profileLot.run.team.others[0].body.x>-2.4)
+  await wait(host,()=>profileLot.run.team.others[0].hero.footfalls===1)
   await step(host)
   await wait(c,()=>profileLot.run.team.others[1].body.x>-2.4)
+  await wait(c,()=>profileLot.run.team.others[1].hero.footfalls===1)
+  for(const page of [host,c]) {
+    const footsteps=await page.evaluate(()=>window.placed.filter(([,y,z])=>y===.05 && Math.abs(z-3.55)<.5))
+    assert.equal(footsteps.length,1,'One foot contact from the moving guest')
+  }
   console.log('Movement propagated across both hops')
   await step(host,.7)
   const openedDoors=await host.evaluate(()=>profileLot.run.arrivals.frame())
@@ -253,6 +267,12 @@ try {
   const doorSounds = async page => (await page.evaluate(()=>window.started))
     .map(i=>labels[i]).filter(id=>id==='door-open'||id==='door-close')
   for (const page of all) assert.deepEqual(await doorSounds(page),['door-open'])
+  for (const page of all) {
+    await wait(page,()=>profileLot.actors[1].calls===1)
+    const calls=(await page.evaluate(()=>window.started)).map(i=>labels[i])
+      .filter(id=>id==='grunt'||id==='growl')
+    assert(calls.length>=2 && calls.length<=4,'One voice per active zombie')
+  }
   // Use a fixed clear sightline for the guest input and reward checks.
   await host.evaluate(()=>{
     const a=profileLot.actors[1]
@@ -302,6 +322,12 @@ try {
   await wait(b,()=>inspectRun().left===5)
   for (const [i,page] of all.entries())
     assert.equal(await shotCount(page) - beforeShots[i], 3, 'Each seat hears all three ' + shotCue + ' shots once')
+  const originC = await c.evaluate(()=>profileLot.player.toArray())
+  for (const page of all) {
+    const spatial=await page.evaluate(([x,y,z])=>window.placed.filter(p=>
+      Math.hypot(x-p[0],y+1.35-p[1],z-p[2])<.01).length,originC)
+    assert.equal(spatial,page===c?0:3,'Only remote reports come from the teammate position')
+  }
   assert.equal(await c.evaluate(()=>inspectLot().line),'A1')
   // A guest playing Zack should react to damage reported by the host.
   await host.evaluate(()=>{

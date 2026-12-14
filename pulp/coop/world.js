@@ -1,6 +1,6 @@
 import * as T from 'three'
 import { u } from '../render.js'
-import { play } from '../../src/audio.js'
+import { play, playZombie, playTeammateStep } from '../../src/audio.js'
 import { crossing } from '../traversal.js'
 
 const round = x => Math.round(x * 1000) / 1000
@@ -25,7 +25,7 @@ export function pose({ body, hero }) {
   if (hero.traversal) frame.push(encode(hero.traversal))
   return frame
 }
-export function move(p, frame) {
+export function move(p, frame, footfalls) {
   if (!Array.isArray(frame) || (frame.length !== 8 && frame.length !== 9) || !vector(frame[0]) ||
       !frame.slice(1,8).every(Number.isFinite)) return
   const [position, yaw, pitch, slot, duck, sprint, height, lift] = frame
@@ -33,6 +33,10 @@ export function move(p, frame) {
   p.body.fromArray(position)
   Object.assign(p.hero, { yaw, pitch, traversal:decode(frame[8]), slot: [0,1,2,3,4].includes(slot) ? slot : 3,
     duck:clamp(duck,0,1), sprint:clamp(sprint,0,1), height:clamp(height,0,1), lift:clamp(lift,-4,4) })
+  if (Number.isSafeInteger(footfalls) && footfalls > (p.hero.footfalls ?? 0)) {
+    p.hero.footfalls = footfalls
+    if (p.hero.hp) playTeammateStep(p.body,p.hero.sprint,p.hero.duck)
+  }
 }
 
 // Ordered world frames can be skipped under backpressure. A spawn number
@@ -47,7 +51,7 @@ export function world({ run, actors, physics }) {
       cast:actors.map(a => !a.root.visible ? null : [
         a.life, a.hp, xyz(a.body), round(a.root.rotation.y), round(a.step), round(a.walk),
         round(a.swing), round(a.time), round(a.stun), round(a.flash), a.gait,
-        a.strideScale, round(a.delay), round(a.hitSide), encode(a.traversal),
+        a.strideScale, round(a.delay), round(a.hitSide), encode(a.traversal), a.footfalls, a.calls,
       ]),
       bills:drops.map(position), ammo:ammoDrops.map(position),
       stock:finds.map(f => f.group.visible ? 1 : f.fallback?.visible ? 2 : 0),
@@ -81,7 +85,8 @@ export function world({ run, actors, physics }) {
         }
         return
       }
-      const [life,hp,pos,yaw,step,walk,swing,time,stun,flash,gait,strideScale,delay,hitSide] = row
+      const [life,hp,pos,yaw,step,walk,swing,time,stun,flash,gait,strideScale,delay,hitSide,
+        traversal,footfalls,calls] = row
       if (!hp) return
       const fresh = !a.root.visible || a.life !== life
       if (fresh) {
@@ -94,13 +99,17 @@ export function world({ run, actors, physics }) {
         a.life = life
         goals[i] = { at:new T.Vector3() }
       }
-      if (a.delay > 0 && delay <= 0) play('cry',0,a.voice)
       const goal = goals[i]
       goal.at.fromArray(pos)
       goal.yaw = yaw
       goal.step = step
-      Object.assign(a, { hp, walk, swing, time, stun, flash, gait, strideScale, delay, hitSide,
-        traversal:decode(row[14]) })
+      // Monotonic counts survive repeated or skipped snapshots. Never
+      // replay a whole backlog of steps after a slow network frame.
+      a.gait = gait
+      if (footfalls > a.footfalls) playZombie('step',a,goal.at)
+      if (calls > a.calls || (calls==null && a.delay>0 && delay<=0)) playZombie('cry',a)
+      Object.assign(a, { hp, walk, swing, time, stun, flash, strideScale, delay, hitSide,
+        footfalls, calls, traversal:decode(traversal) })
       if (fresh) a.animate()
     })
   }

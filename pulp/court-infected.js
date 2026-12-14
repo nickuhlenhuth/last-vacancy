@@ -381,6 +381,8 @@ async function actor(scene, profile, id) {
       time,
       flash: 0,
       roared: false,
+      footfalls: 0,
+      calls: 0,
     })
     animate()
   }

@@ -119,7 +119,7 @@ export function squad(options) {
   function status(p) {
     const { hero, bag } = p
     return {
-      id:p.id, pose:pose(p), hp:hero.hp, kills:hero.kills, criticals:hero.criticals,
+      id:p.id, pose:pose(p), footfalls:hero.footfalls, hp:hero.hp, kills:hero.kills, criticals:hero.criticals,
       cash:bag.cash, owned:bag.owned, quick:bag.quick, armor:bag.armor, magnet:bag.magnet,
       maxHp:bag.maxHp, power:bag.power, barrier:bag.barrier, down:p.down, dead:p.dead,
       help:p.help, helper:p.helper, progress:p.progress,
@@ -136,7 +136,7 @@ export function squad(options) {
     for (const key of ['hp','kills','criticals']) hero[key] = s[key]
     if (p !== me) {
       p.help = s.help
-      move(p,s.pose)
+      move(p,s.pose,s.footfalls)
       return
     }
     if (was > s.hp) {
@@ -168,7 +168,7 @@ export function squad(options) {
     elapsed += dt
     if (elapsed < 1/24) return
     elapsed %= 1/24
-    send(host ? snapshot() : { type:'move', pose:pose(me) }, undefined, true)
+    send(host ? snapshot() : { type:'move', pose:pose(me), footfalls:g.footfalls }, undefined, true)
   }
   function tick(dt) {
     if (host) {
@@ -204,7 +204,11 @@ export function squad(options) {
     }
   }
   function attack(slot) {
-    send({ type:'attack', id:me.id, slot })
+    // Carry the sound origin on the event. The last movement snapshot
+    // might still be on the other side of a balcony or below a jump.
+    const at = xyz(me.body)
+    at[1] += 1.35+g.height-.51*g.duck
+    send({ type:'attack', id:me.id, slot, at })
   }
   function blast(point) {
     send({ type:'blast', id:me.id, at:xyz(point) })
@@ -249,7 +253,10 @@ export function squad(options) {
         if (![0,1,2,3,4].includes(data.slot) || (host && !p.bag.owned[data.slot])) return
         p.hero.slot = data.slot
         p.flash = .11
-        if (data.slot < 3) playShot(data.slot, p.body, player, g.yaw)
+        if (data.slot < 3) {
+          if (vector(data.at)) playShot(data.slot, new T.Vector3().fromArray(data.at), 0)
+          else playShot(data.slot, p.body, 1.35+p.hero.height-.51*p.hero.duck)
+        }
         else play(data.slot === 3 ? 'slice' : 'cast', T.MathUtils.clamp((p.body.x-player.x)*.2,-.7,.7))
       } else if (vector(data.at)) actions.remoteBlast(data.at)
       else return
@@ -258,7 +265,7 @@ export function squad(options) {
     }
     if (host) {
       if (!p || p === me) return
-      if (data.pose && p.hero.hp) move(p,data.pose)
+      if (data.pose && p.hero.hp) move(p,data.pose,data.footfalls)
       if (type === 'buy') purchase(p,data.index)
       if (type === 'hit' && (p.hero.hp || data.slot === 4)) resolve(p,data)
       if (type === 'push' && p.hero.hp) shove(p.hero,p.body,actors,nav,play)
