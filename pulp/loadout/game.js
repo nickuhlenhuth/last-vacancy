@@ -262,7 +262,7 @@ async function init() {
   el('foley').onclick = () => {
     if (index !== 2) return
     audible = !audible
-    if (audible) wake(false)
+    if (audible) wake()
     volume(!audible || !running)
     el('foley').textContent = audible ? 'Sound on' : 'Sound off'
     el('foley').setAttribute('aria-pressed',audible)

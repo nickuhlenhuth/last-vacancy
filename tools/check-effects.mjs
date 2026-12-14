@@ -215,7 +215,27 @@ try {
   await page.goto('about:blank')
   await page.goto(pathToFileURL('Last Vacancy 3D.html').href + '#survival-qa')
   await page.waitForFunction(n => document.body.dataset.mode === 'book' && window.decoded === n, clipCount)
+  // Tap the final mix. The page turn should be audible, then the menu should
+  // go quiet with sound still enabled.
+  await page.evaluate(() => {
+    const connect = AudioNode.prototype.connect
+    AudioNode.prototype.connect = function (target, ...args) {
+      if (target === this.context.destination) {
+        const meter = this.context.createAnalyser()
+        connect.call(this, meter)
+        const samples = new Float32Array(meter.fftSize)
+        window.peak = () => {
+          meter.getFloatTimeDomainData(samples)
+          return Math.max(...samples) - Math.min(...samples)
+        }
+      }
+      return connect.call(this, target, ...args)
+    }
+  })
   await key('Enter')
+  await page.waitForFunction(() => window.peak?.() > .001, null, { polling:20, timeout:3000 })
+  await page.waitForTimeout(900)
+  assert(await page.evaluate(() => peak()) < .00001, 'Continuous background noise after page turn')
   await key('Enter')
   const choose = async role => {
     await key(role)

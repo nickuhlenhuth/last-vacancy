@@ -121,11 +121,10 @@ function sample(name, stereo, now, rate = 1) {
   }
 }
 
-// Keep synthesized rain and wind, and use the original effects as per-cue fallbacks.
-let ctx, master, noise, room, casingImpacts, party
+let ctx, master, noise, casingImpacts, party
 let muted = false,
   suspended = false
-export function wake(ambience = true) {
+export function wake() {
   if (!window.AudioContext) return
   if (ctx) {
     if (ctx.state === 'suspended') ctx.resume().catch(() => {})
@@ -146,34 +145,10 @@ export function wake(ambience = true) {
   party = ctx.createGain()
   party.gain.value = muted ? 0 : 1
   party.connect(comp)
+  // Short effects such as the page turn use this buffer only for their duration.
   noise = ctx.createBuffer(1, ctx.sampleRate * 3, ctx.sampleRate)
   const d = noise.getChannelData(0)
   for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1
-  if (!ambience) {
-    ctx.resume().catch(() => {})
-    return
-  }
-  room = ctx.createGain()
-  room.gain.value = 0.12
-  room.connect(effects)
-  const rain = ctx.createBufferSource(),
-    shelf = ctx.createBiquadFilter()
-  rain.buffer = noise
-  rain.loop = true
-  shelf.type = 'lowpass'
-  shelf.frequency.value = 1500
-  rain.connect(shelf).connect(room)
-  rain.start()
-  const wind = ctx.createBufferSource(),
-    low = ctx.createBiquadFilter()
-  wind.buffer = noise
-  wind.loop = true
-  wind.playbackRate.value = 0.67
-  low.type = 'lowpass'
-  low.frequency.value = 220
-  low.Q.value = 4
-  wind.connect(low).connect(room)
-  wind.start()
   ctx.resume().catch(() => {})
 }
 export function volume(mute, pause = false) {
