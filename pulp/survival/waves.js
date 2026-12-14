@@ -1,39 +1,10 @@
 import * as T from 'three'
 import { play } from '../../src/audio.js'
 import { u } from '../render.js'
-import { deck, flights, openRooms, stairAt, wings } from '../motel/layout.js'
+import { deck, flights, stairAt, wings } from '../motel/layout.js'
 
 export const waveSize = wave => 6 + (wave - 1) * 3
 
-// Keep the opening pair and first runner in view from check-in.
-const arrivals = [
-  [-2.3, -1.7],
-  [1.1, -2.8],
-  [4.8, -4.1],
-  [-3.9, -5.2],
-  [2.3, -7.8],
-  [-1.4, -7.1],
-  [6.3, -7.4],
-  [-8.7, -4.7],
-  [-8.6, 7.5],
-  [6.8, 4.4],
-  [-3.5, 10.4],
-  [0.3, 10.6],
-  [1.3, -12],
-  [5, -11.4],
-  [-8.5, -11.5],
-  [-11.95, 3.2],
-  [7.5, -1.3],
-].map(([x, z]) => new T.Vector3(x, 0, z))
-// The clear aisle behind each room pickup leads straight to the balcony.
-// In door order the four open upstairs rooms alternate between wings.
-const upstairs = openRooms.filter(r => r.floor === 1)
-  .sort((a,b) => a.door - b.door)
-  .map(({x, side, y, door, yaw}) => ({
-    spot: new T.Vector3(x + side * 3.2, y, door),
-    exit: new T.Vector3(x, y, door),
-    yaw,
-  }))
 const types = {
   limp: [0.74, 0.82, 0.86],
   stalk: [1.09, 1, 1],
@@ -65,7 +36,7 @@ function flank(a, target, actors) {
 }
 
 export function waves({ run, g, player, actors, nav, ally, hurt }) {
-  let remaining, next, cursor, pack, roomCursor
+  let remaining, next, cursor
   let lastStep
   function crowdSound(type, pan, voice) {
     if (type === 'step') {
@@ -75,6 +46,7 @@ export function waves({ run, g, player, actors, nav, ally, hurt }) {
     play(type, pan, voice)
   }
   function park(a) {
+    a.entry = a.traversal = null
     a.hp = 0
     a.root.visible = false
     u.shadowPositions.value[a.id].set(100, 0, 100)
@@ -83,19 +55,8 @@ export function waves({ run, g, player, actors, nav, ally, hurt }) {
   function reset() {
     for (const a of actors) park(a)
     cursor = 0
-    roomCursor = null
+    run.arrivals.reset()
     lastStep = -1
-  }
-  function clear(p) {
-    if (run.team ? run.team.members.some(m => m.hero.hp && p.distanceTo(m.body) < 4.2)
-      : p.distanceTo(player) < 5.5 || p.distanceTo(ally.state.body) < 3.4) return false
-    return !actors.some(other => other.hp && p.distanceTo(other.body) < 1.5)
-  }
-  function nextRoom() {
-    for (let k = 0; k < upstairs.length; k++) {
-      const room = upstairs[roomCursor++ % upstairs.length]
-      if (clear(room.spot) && clear(room.exit)) return room
-    }
   }
   function spawn() {
     // Only reuse a rig once its fall has retired from Rapier.
@@ -111,31 +72,22 @@ export function waves({ run, g, player, actors, nav, ally, hurt }) {
     const { wave, total } = run
     const i = total - remaining
     const first = wave === 1
-    const start = first ? i : 6 + ((pack + i * 7) % 11)
-    // Use an existing wave slot. If all rooms are occupied, keep the
-    // normal arrival cadence by falling back to the courtyard.
-    const upstairsSlot = first ? i === 2 : i % 4 === 3
-    const room = upstairsSlot ? nextRoom() : null
-    let spot = room?.spot
-    for (let k = 0; !spot && k < arrivals.length; k++) {
-      const p = arrivals[(start + k) % arrivals.length]
-      if (clear(p)) spot = p
-    }
-    if (!spot) return false
+    const route = run.arrivals.choose(i)
+    if (!route) return false
     a.reset(wave)
     a.life = (a.life || 0) + 1
     a.via = null
     a.root.visible = true
-    a.body.copy(spot)
-    nav.constrain(a.body, a)
-    a.root.rotation.y = room?.yaw ?? Math.atan2(player.x - spot.x, player.z - spot.z)
+    a.body.copy(route.from)
+    a.entry = route.kind === 'room' ? null : route
+    a.root.rotation.y = route.yaw
     const roll = first ? [0.96, 0.54, 0.84, 0.12, 0.5, 0.9][i] : Math.random()
     a.gait = roll < Math.min(0.57, 0.11 + wave * 0.06) ? 'rush' : roll > 0.78 ? 'limp' : 'stalk'
     const [speed, temper, strideScale] = types[a.gait]
     a.strideScale = strideScale
     a.speed = speed * (1 + Math.min(0.83, (wave - 1) * 0.068)) * (0.95 + 0.025 * (a.id % 5))
     a.temper = temper + Math.min(0.48, (wave - 1) * 0.037)
-    a.delay = first ? 0.75 + i * 0.42 : 0.34 + Math.random() * 0.46
+    a.delay = route.kind === 'door' ? (i % 12 === 1 ? .51 : .35) : .34 + Math.random() * .46
     a.step = (a.id * 2.31 + wave) % (Math.PI * 2)
     a.preferAlly = (a.id + i + wave) % 3 === 0 || a.id % 4 === 1
     a.victim = player
@@ -149,9 +101,7 @@ export function waves({ run, g, player, actors, nav, ally, hurt }) {
     run.phase = 'horde'
     run.unhurt = true
     run.total = run.left = remaining = waveSize(run.wave)
-    const roll = Math.random()
-    pack = Math.floor(roll * 11)
-    roomCursor ??= Math.floor(roll * upstairs.length)
+    run.arrivals.begin()
     const count = run.wave === 1 ? 4 : Math.min(3 + run.wave, 8)
     for (let i = 0; i < count; i++) spawn()
     next = run.wave === 1 ? 3.4 : 1.4

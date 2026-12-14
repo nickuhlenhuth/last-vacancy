@@ -913,7 +913,7 @@ async function init() {
   if (issue) {
     run = await survival({
       g, scene, cam, player, survivor, nav, actors, actions, hud, mode, hurt, voice,
-      shield:kit.shield, signs:kit.signs, counter:await counter(survivor.print,true), resume:start,
+      shield:kit.shield, signs:kit.signs, doors:kit.doors, counter:await counter(survivor.print,true), resume:start,
     })
   }
   if (run) cam.layers.enable(1)

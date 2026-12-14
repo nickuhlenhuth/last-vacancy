@@ -349,6 +349,7 @@ async function actor(scene, profile, id) {
   function reset(wave = 1) {
     crossing.restore()
     a.traversal = null
+    a.entry = null
     stride.restore()
     marks.reset()
     for (const clip of clips) clip.stop()

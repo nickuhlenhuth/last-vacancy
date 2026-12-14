@@ -184,6 +184,21 @@ async function desktop() {
   assert.deepEqual((await frame(3)).live, start.live)
   await key('p')
   await mode('playing')
+  // A compact group keeps the timed streak, register walk and partner
+  // checks reproducible regardless of which wing the real wave picked.
+  const closeGroup = (wait=0) => page.evaluate(wait => {
+    const { actors } = profileLot
+    const positions = wait ? [[1.1,.2],[3.6,.65],[-.16,.32],[2.3,-1.25]]
+      : [[-2.3,-1.7],[1.1,-2.8],[4.8,-4.1],[-3.9,-5.2]]
+    for (const [i,[x,z]] of positions.entries()) {
+      const a = actors[i]
+      a.entry = null
+      a.body.set(x,0,z)
+      a.root.rotation.y = 0
+      a.delay = wait+.75+i*.42
+    }
+  },wait)
+  await closeGroup(4)
   await frame(2.5)
   await snap('horde')
   assert(await page.locator('#banner').isHidden())
@@ -212,7 +227,12 @@ async function desktop() {
       const info = await lot(),
         run = await state()
       if (run.phase === 'break' || run.display !== 'playing') return run
-      const live = info.cast.filter((a) => a.hp)
+      // Allow distant arrivals time to clear the door, gate and overhang.
+      const clear = await page.evaluate(() => {
+        const {actors, player, nav} = profileLot
+        return actors.map(a => a.hp && !a.entry && player.distanceTo(a.body)<9 && nav.clear(player,a.body))
+      })
+      const live = info.cast.filter((a,i) => a.hp && clear[i])
       if (live.length && !info.controls.reload) {
         const target = live[index++ % live.length]
         const [x, y, z] = info.position
@@ -223,7 +243,7 @@ async function desktop() {
         ])
         await key('Enter')
       }
-      const next = await frame(live.length ? 0.235 : 0.7)
+      const next = await frame(live.length || run.wave === 1 ? 0.235 : 0.42)
       if (!triple && (await page.locator('#pow').isVisible())) {
         triple = (await page.innerText('#pow')).includes('TRIPLE KILL')
         await snap('triple')
@@ -237,7 +257,7 @@ async function desktop() {
   await page.evaluate(drop => {
     profileLot.run.pickups.drop = a => drop(a, undefined, 0)
   }, drop)
-  const cleared = await clearWave(32)
+  const cleared = await clearWave(150)
   console.log('First wave', cleared.phase, cleared.wait)
   assert.equal(cleared.phase, 'break')
   assert.equal(cleared.kills + cleared.ally.kills, 6)
@@ -319,7 +339,7 @@ async function desktop() {
   // without losing kills, leaving phantom shadows or moving old pickups.
   await walk(0, 1)
   for (let w = 2; w <= 5; w++) {
-    const finished = await clearWave(95)
+    const finished = await clearWave(150)
     console.log(
       'Wave',
       w,
@@ -387,6 +407,7 @@ async function desktop() {
   // Stagger the two 9 HP arrivals in this fixture. The AI can finish the
   // first and a regular infected in quick succession without player fire.
   const beforeShots = (await state()).ally.shots
+  await closeGroup()
   await page.evaluate(() => {
     profileLot.actors[1].delay = 6
     window.started.length = 0
@@ -444,6 +465,7 @@ async function desktop() {
     player.set(0, 0, 4.8)
     for (const [i, x] of [-.67, .67, -1.92, 1.92].entries()) {
       const a = actors[i]
+      a.entry = null
       a.body.set(x, 0, -.83)
       a.root.rotation.y = 0
       a.animate()

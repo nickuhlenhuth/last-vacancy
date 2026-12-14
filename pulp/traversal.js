@@ -24,7 +24,8 @@ export function headroom(p) {
 // copies use this same clock, including a short recovery after foot contact.
 export function crossing(kind, from, edge, to) {
   const climb = kind === 'climb', drop = kind === 'drop'
-  const rise = drop ? 0 : climb ? .56 + .19*(to.y-from.y) : .48
+  const vaultRise = .48 + .62*max(0, edge.y-from.y-1.6)
+  const rise = drop ? 0 : climb ? .56 + .19*(to.y-from.y) : vaultRise
   const peak = drop ? from.y : max(edge.y, to.y) + (climb ? .035 : .095)
   const fall = climb ? .16 : sqrt(2 * max(.04, peak-to.y) / 15)
   const duration = rise + fall + .155

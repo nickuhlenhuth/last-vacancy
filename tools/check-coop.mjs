@@ -242,6 +242,27 @@ try {
   await step(host)
   await wait(c,()=>profileLot.run.team.others[1].body.x>-2.4)
   console.log('Movement propagated across both hops')
+  await step(host,.7)
+  const openedDoors=await host.evaluate(()=>profileLot.run.arrivals.frame())
+  assert.equal(openedDoors[0][1],1)
+  for (const guest of [b,c]) {
+    await wait(guest,()=>profileLot.actors[1].delay<0)
+    await step(guest,.6)
+    assert.deepEqual(await guest.evaluate(()=>profileLot.run.arrivals.frame()),openedDoors)
+  }
+  // Use a fixed clear sightline for the guest input and reward checks.
+  await host.evaluate(()=>{
+    const a=profileLot.actors[1]
+    a.entry=null
+    a.body.set(1.1,0,-2.8)
+    a.root.rotation.y=0
+    a.delay=1
+  })
+  await step(host)
+  for (const guest of [b,c]) {
+    await wait(guest,()=>profileLot.actors[1].delay>.8)
+    await step(guest,.32)
+  }
   const shotCue = ['sidearm', 'scatter', 'rapid'][(await state(c)).slot]
   const shotCount = async page => (await page.evaluate(() => window.started)).filter(i => labels[i] === shotCue).length
   const beforeShots = await Promise.all(all.map(shotCount))

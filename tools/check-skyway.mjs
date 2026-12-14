@@ -3,6 +3,7 @@ import { existsSync, mkdirSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { chromium } from 'playwright'
 import { Vector3 } from 'three'
+import { checkArrivals } from './check-arrivals.mjs'
 import { navigation } from '../pulp/navigation.js'
 import { deck, east, west, wings, flights, stairAt, openRooms, floorPlan } from '../pulp/motel/layout.js'
 
@@ -218,72 +219,27 @@ try {
   const combat=await frame(1.1)
   near(combat.barrier,11,.07)
   near(combat.power,14,.07)
-  // No partner to distract the first pack. The wave director handles
-  // all spawns and the infected follow their normal pursuit logic.
+  await key('h')
+  await checkArrivals(page,snap)
+  // Set up a group on the lot to isolate both routes to each landing.
   async function soloWave() {
     await key('t')
     await key('Enter')
-    await frame(4.99)
-    // Use the same first room for the scripted walks. A random occupant
-    // of 202 or 212 can physically block the route under test.
     await page.evaluate(()=>{
-      const random=Math.random
-      try {
-        Math.random=()=>.375
-        stepRun(.01)
-      } finally { Math.random=random }
-      const {run}=profileLot
+      const {run,actors}=profileLot
       run.ally.dead=true
       run.ally.hp=0
+      stepRun(10)
+      for(const [i,[x,z]] of [[-2.3,-1.7],[1.1,-2.8],[4.8,-4.1],[-3.9,-5.2],[2.3,-7.8],[-1.4,-7.1]].entries()){
+        const a=actors[i]
+        a.entry=a.traversal=null
+        a.body.set(x,0,z)
+        a.delay=.75+i*.42
+        a.root.rotation.y=0
+      }
     })
     assert.equal((await frame()).barrier,0)
   }
-  // Advance only the opening pack of each wave. The first four packs
-  // have one upstairs slot each, and the fifth has two.
-  await soloWave()
-  const upper = openRooms.filter(r=>r.floor===1)
-  const visited = new Set()
-  let firstRoom
-  for (let wave=1;wave<=5;wave++) {
-    if (wave>1) await page.evaluate(room=>{
-      const {run,player}=profileLot
-      if (room) player.set(room.x,room.y,room.door)
-      run.phase='break'
-      run.wait=.01
-      stepRun(.01)
-    },wave===5 ? firstRoom : null)
-    const state=await frame()
-    assert.equal(state.left,6+3*(wave-1))
-    assert.equal(state.live.length,wave+3)
-    const upstairs=state.live.filter(a=>a[3][1]===deck)
-    assert.equal(upstairs.length,wave===5 ? 2 : 1)
-    const rooms=upstairs.map(([,,,[x,,z]])=>{
-      const room=upper.find(r=>(x-r.x)*r.side>0 && (x-r.x)*r.side<4 && Math.abs(z-r.door)<.5)
-      assert(room,'Upstairs arrival outside a usable room')
-      return room
-    })
-    if (wave===5) {
-      assert.equal(new Set(rooms).size,2)
-      assert(!rooms.includes(firstRoom),'Spawned at a guarded doorway')
-      break
-    }
-    // Follow the actual rig through its door without advancing the next
-    // batch of reinforcements or allowing the partner to interfere.
-    const [room]=rooms
-    firstRoom ??= room
-    visited.add(room.number)
-    const exit=await page.evaluate(room=>{
-      const {actors,player,nav}=profileLot
-      const a=actors.find(a=>a.hp && a.body.y===room.y)
-      for(let i=0;i<600 && (a.body.x-room.x)*room.side>0;i++)
-        a.tick(1/60,player,true,nav,()=>{},()=>{})
-      return a.body.toArray()
-    },room)
-    assert((exit[0]-room.x)*room.side<=0 && exit[1]===deck && Math.abs(exit[2]-room.door)<.84,
-      'Blocked exit from '+room.number)
-  }
-  assert.deepEqual(visited,new Set(upper.map(r=>r.number)))
-  console.log('Upstairs spawns, clear doorways and room exits passed', [...visited])
   await soloWave()
   await climb(east,gate)
   await walk(10.27,-8.155)
@@ -307,7 +263,7 @@ try {
     await climb(wing,office)
     await walk(wing.x-wing.side*1.18,2.2)
     // Keep the stationary target alive for the slowest climber.
-    await page.evaluate(()=>{profileLot.run.barrier=12})
+    await page.evaluate(()=>{profileLot.run.barrier=36})
     const ends = new Set()
     for (let i=0; i<35 && ends.size<2; i++) {
       const state = await frame(1)

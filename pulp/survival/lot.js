@@ -114,7 +114,11 @@ export async function lot({ scene, g, run, player, actors, survivor, counter, ca
     if (kind === 'ammo') sprite.scale.setScalar(.72)
     sprite.visible = false
     scene.add(sprite)
-    list.push({ a, sprite, base: a?.body?.y ?? 0, born: g.clock })
+    // A fall behind a locked door, outside the gate or on a roof must
+    // leave the reward on the playable side of the crossing.
+    const landing = a?.entry?.to
+    if (landing) sprite.position.copy(landing)
+    list.push({ a: landing ? null : a, sprite, base: landing?.y ?? a?.body?.y ?? 0, born: g.clock })
   }
   function drop(a, ammoRoll = Math.random(), cashRoll = Math.random()) {
     if (cashRoll < 1 / 3) {

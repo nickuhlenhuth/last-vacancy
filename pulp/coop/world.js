@@ -43,7 +43,7 @@ export function world({ run, actors, physics }) {
   function frame() {
     return {
       type:'world', wave:run.wave, phase:run.phase, left:run.left, total:run.total,
-      wait:round(run.wait), collected:run.collected,
+      wait:round(run.wait), collected:run.collected, doors:run.arrivals.frame(),
       cast:actors.map(a => !a.root.visible ? null : [
         a.life, a.hp, xyz(a.body), round(a.root.rotation.y), round(a.step), round(a.walk),
         round(a.swing), round(a.time), round(a.stun), round(a.flash), a.gait,
@@ -68,6 +68,7 @@ export function world({ run, actors, physics }) {
     }
     if (clear) run.clear()
     run.wait = data.wait
+    run.arrivals.read(data.doors)
     run.pickups.sync(data.bills,data.stock,data.ammo)
     actors.forEach((a,i) => {
       const row = data.cast[i]

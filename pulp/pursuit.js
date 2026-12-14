@@ -1,7 +1,13 @@
 import * as T from 'three'
 import { advance } from './traversal.js'
+import { enter } from './survival/arrivals.js'
 const { abs, atan2, cos, max, min, sin, PI } = Math
 const ease = (x) => T.MathUtils.smoothstep(x, 0, 1)
+function stride(a, distance, play) {
+  const delta = (distance * 2 * PI) / (a.root.scale.x * (a.stride ?? 1) * (a.strideScale ?? 1))
+  a.step += delta
+  if (Math.floor(a.step / PI) !== Math.floor((a.step - delta) / PI)) play('step')
+}
 export function pursue(a, dt, player, sim, nav, play, harm) {
   const { id, root, body } = a
   let run = false
@@ -15,7 +21,18 @@ export function pursue(a, dt, player, sim, nav, play, harm) {
       const error = a.traversal.yaw-root.rotation.y
       root.rotation.y += T.MathUtils.clamp(atan2(sin(error),cos(error)), -dt*10, dt*10)
       advance(a,body,dt,play)
+      if (!a.traversal) a.entry=null
       a.walk = max(0,a.walk-dt*5)
+      return
+    }
+    if (a.delay <= 0 && !a.roared) {
+      a.roared = true
+      play('cry', dx < 0 ? 0.26 : -0.23, a.voice ?? id)
+    }
+    if (a.entry) {
+      const distance = a.delay > 0 ? 0 : enter(a, dt)
+      stride(a, distance, play)
+      a.walk = T.MathUtils.lerp(a.walk, distance > 0 ? 1 : 0, min(1, dt * 7))
       return
     }
     const close = r <= 1.24 && abs(body.y-player.y)<.72 && nav.clear(body, player)
@@ -23,10 +40,6 @@ export function pursue(a, dt, player, sim, nav, play, harm) {
     const yaw = atan2(goal.x-body.x, goal.z-body.z)
     const diff = yaw - root.rotation.y
     const error = atan2(sin(diff), cos(diff))
-    if (a.delay <= 0 && !a.roared) {
-      a.roared = true
-      play('cry', dx < 0 ? 0.26 : -0.23, a.voice ?? id)
-    }
     if (a.swing > 0) {
       const beat = dt * (a.temper ?? 1)
       a.swing -= beat
@@ -39,9 +52,7 @@ export function pursue(a, dt, player, sim, nav, play, harm) {
         const speed = (a.speed ?? (id ? 1.21 : 1.04)) * surge
         const target = nav.chase(a, dt * speed * (1 - 0.74 * ease(a.stun / 0.31)), player, goal)
         run = target > 0.0001
-        const advance = (target * 2 * PI) / (root.scale.x * (a.stride ?? 1) * (a.strideScale ?? 1))
-        a.step += advance
-        if (Math.floor(a.step / PI) !== Math.floor((a.step - advance) / PI)) play('step')
+        stride(a, target, play)
       } else if (!a.stun && close && abs(error) < 0.49) a.swing = 1.25
     }
   }

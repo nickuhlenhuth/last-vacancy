@@ -3,11 +3,16 @@ import * as T from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import source from '../models/motel.glb'
+import doorSource from '../models/motel-door.glb'
+
+export const swingAngle = t => Math.PI/2 * T.MathUtils.smoothstep(t,0,1)
 
 // One draw per furnished room. Keep the original linear color masks for
 // contact and edge wear, plus the Blender swatch and its luminous fraction.
 export async function motelKit(print, courtyard = false) {
-  const { scene } = await new GLTFLoader().parseAsync(await modelBuffer(source), '')
+  const [{scene}, leaf] = await Promise.all([source,doorSource].map(async file =>
+    new GLTFLoader().parseAsync(await modelBuffer(file), '')))
+  scene.add(leaf.scene)
   function part(names, type, suite = false) {
     const pieces = []
     for (const name of names) {
@@ -47,5 +52,6 @@ export async function motelKit(print, courtyard = false) {
     suite: part(['Suite', 'Bed', 'Lamp'], 'concrete', true),
     stairs: part(['Stairs'], 'metal'),
     shield: part(['Shield'], 'metal'),
+    door: part(['Door'], 'wood'),
   }
 }

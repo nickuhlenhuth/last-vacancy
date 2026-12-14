@@ -26,6 +26,9 @@ export const cars = [
 ]
 export const bay = 4.65
 export const rooms = []
+export const lockedOffset = -1.456
+export const roofLip = deck + 3.42
+export const gate = { z:-13.16, top:2.205 }
 const gifts = {
   103: 'power', 105: 'shield', 112: 'power', 115: 'shield',
   202: 2, 205: 'shield', 212: 1, 214: 'power',
@@ -36,7 +39,7 @@ for (const wing of wings)
       const number = (floor + 1) * 100 + (wing.side < 0 ? 11 : 1) + i
       const z = wing.side * (i - 2.5) * bay
       rooms.push({ ...wing, number, z, floor, y: floor ? deck : curb, kind: gifts[number],
-        door: z - wing.side * 1.18 })
+        door: z + wing.side * (gifts[number] === undefined ? lockedOffset : -1.18) })
     }
 
 export const openRooms = rooms.filter(r => r.kind !== undefined)

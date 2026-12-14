@@ -1,13 +1,13 @@
 import * as T from 'three'
 import { batch, print } from '../geometry.js'
-import { bay, rooms, wings, east, west, spans, deck, curb, flights } from './layout.js'
+import { bay, rooms, wings, east, west, spans, deck, curb, flights, lockedOffset, roofLip } from './layout.js'
+import { swingAngle } from './model.js'
 import { stairSign, postcard, marquee } from './art.js'
 
 const ink = '#0b1728', steel = '#47657c', rust = '#b5402e', gold = '#ffb336', mint = '#5affdc'
 const pi = Math.PI
 
-// Reuse the hand-painted stucco, window and their UVs. Only the closed
-// rooms keep the painted wooden door. The open bays have a real aperture.
+// Preserve the hand-painted wall and window around both sizes of doorway.
 function facade(group, tex, open, tint) {
   function panel(l,r,b,t) {
     const { geometry } = print(group,r-l,t-b,(l+r)/2,(t+b)/2,0,0,tex,tint)
@@ -16,17 +16,17 @@ function facade(group, tex, open, tint) {
       uv.setXY(i, .5+(l+(r-l)*uv.getX(i))/bay, (b+(t-b)*uv.getY(i))/2.84)
     }
   }
-  if (open) {
-    panel(-bay/2,-2.02,0,2.84)
-    panel(-.34,bay/2,0,2.84)
-    panel(-2.02,-.34,2.32,2.84)
-  } else panel(-bay/2,bay/2,0,2.84)
+  const left=open ? -2.02 : lockedOffset-.516, right=open ? -.34 : lockedOffset+.516
+  panel(-bay/2,left,0,2.84)
+  panel(right,bay/2,0,2.84)
+  panel(left,right,open ? 2.32 : 2.19,2.84)
 }
 
 export function motel(scene, g, light, assets, kit, plan, placard, glow) {
   const { box } = g
   const tiles = batch(scene, 4)
   kit.signs = new Map()
+  kit.doors = new Map()
   const cards = [0,1,2,3].map(postcard)
   for (const { x,y,z,yaw,kind,number,floor } of rooms) {
     const group = new T.Group()
@@ -38,7 +38,7 @@ export function motel(scene, g, light, assets, kit, plan, placard, glow) {
     tiles.place(x,y,z,yaw)
     const open = kind !== undefined, dim = !open && number%3 === 0
     facade(group, assets.room, open, dim ? '#7094ba' : '#ffe9cf')
-    const a = open ? -1.18 : -1.456
+    const a = open ? -1.18 : lockedOffset
     if (open) {
       group.add(kit.suite.clone())
       const variant = (number + floor + (x<0 ? 1 : 0))%4
@@ -61,13 +61,28 @@ export function motel(scene, g, light, assets, kit, plan, placard, glow) {
           light.box(a+s*.155,.016,v,.35,.008,.067,mint,0,-s*.42)
       }
     } else {
-      box(0,1.41,-2.11,bay,2.84,4.19,'#256375')
-      print(group,.40,.17,a,1.89,.033,0,placard(''+number))
+      // Only the leaf swings. The collision boundary at the threshold
+      // stays in place even while a group is stepping out.
+      const leaf=kit.door.clone()
+      leaf.position.set(a-.512,0,.012)
+      group.add(leaf)
+      print(leaf,.40,.17,.512,1.90,.072,0,placard(''+number))
+      kit.doors.set(number, t=>{leaf.rotation.y=swingAngle(t)})
+      box(0,1.41,-4.16,bay,2.84,.10,'#163347')
+      box(0,.45,-4.08,bay,.9,.085,'#623222')
+      box(0,.92,-4.08,bay,.06,.12,ink)
+      box(0,-.05,-2.08,bay,.1,4.16,'#342735')
+      box(0,2.77,-2.08,bay,.1,4.16,ink)
+      for(const k of [-1,1]) {
+        box(k*2.29,1.41,-2.08,.07,2.82,4.16,'#234257')
+        box(a+k*.55,1.095,-.125,.068,2.19,.26,ink)
+      }
+      box(a,2.21,.025,1.12,.064,.16,ink)
+      box(a,.014,-.09,1.02,.028,.21,'#aa6837')
       box(a,2.52,.085,1.11,.161,.156,ink)
       light.box(a,2.52,.176,1.007,.093,.032,'#fff2a3')
       glow(group,a,2.46,.28,2.42,'#ff7d18',dim ? .13 : .44)
       for (const k of [-1,1]) box(a+k*.535,1.088,.057,.047,2.22,.105,'#392f2a')
-      g.ball(a+.393,1.01,.075,.07,.07,.07,'#ffe0a6')
     }
     for (const k of [-1,1]) {
       box(.78+k*1.165,1.515,.044,.039,1.46,.107,ink)
@@ -91,6 +106,8 @@ export function motel(scene, g, light, assets, kit, plan, placard, glow) {
     }
     box(edge,.037,0,.067,.085,27.9,gold)
     box(x+side*2.12,5.99,0,4.27,.23,27.93,ink)
+    box(edge,roofLip-.25,0,.18,.46,27.9,'#344956')
+    box(edge,roofLip-.034,0,.23,.068,27.94,rust)
     for (const { foot, dir, landing, end } of flights) {
       const flight = kit.stairs.clone()
       flight.position.set(stair,0,foot)
