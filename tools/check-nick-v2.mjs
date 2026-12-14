@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, readFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { chromium } from 'playwright'
 
-const character = process.argv.includes('--zack') ? 'Zack' : 'Nick-v2'
+const character = process.argv.includes('--max') ? 'Max' : process.argv.includes('--zack') ? 'Zack' : 'Nick-v2'
 const folder = '.test/' + character.toLowerCase()
 mkdirSync(folder, { recursive: true })
 const browser = await chromium.launch({
@@ -194,7 +194,21 @@ try {
         return [...ctx.getImageData(x,y,1,1).data.slice(0,3)]
       })
     }, points)
-  // Both survivors share the thumb UVs. Check the wrist too, where
+  if (character === 'Max') {
+    const height = await page.evaluate(() => {
+      const mesh = study.model.asset.getObjectByProperty('isSkinnedMesh',true)
+      return mesh.geometry.boundingBox.max.y
+    })
+    assert(height > 1.76 && height < 1.79, 'Expected a close crop below the other two crowns')
+    for (const side of [-1,1]) {
+      const samples = await samplePaint([[64,1625,55],[61,1610,57],[55,1600,73],
+        [40,1558,87],[0,1552,100]].map(([x,y,z])=>[side*x,y,z]))
+      for (const [r,g,b] of samples.slice(0,3))
+        assert(r>143 && g>75 && r>b+62, 'Max needs clear cheeks: '+[r,g,b])
+      for (const [r] of samples.slice(3)) assert(r<122, 'Missing chinstrap: '+r)
+    }
+  }
+  // The survivors share the thumb UVs. Check the wrist too, where
   // Zack's cuff color used to cover the skin even after the UV repair.
   const ridge = [[464,975,53],[475,969,54],[493,959,63],[510,945,70],[522,934,80],[531,927,84]]
   for (const sign of [-1,1]) {
@@ -202,7 +216,7 @@ try {
     for (const [i,[r,g,b]] of skin.entries())
       assert(r > 175 && r-b > 85, `${character} ${sign < 0 ? 'right' : 'left'} thumb sample ${i} discolored: ${[r,g,b]}`)
   }
-  if (character === 'Zack') {
+  if (character !== 'Nick-v2') {
     // Check the two yoke crossings, shoulder and strap over the back emblem.
     const leather = await samplePaint([[-150,1410,78],[-150,1511,-30],[-140,1410,-136],[-120,1234,-147]])
     // Use ratios so that the stitching shadow can still be dark leather.

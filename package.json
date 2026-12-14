@@ -16,6 +16,8 @@
     "build:study": "node tools/build.mjs --study",
     "build:nick": "node tools/build.mjs --nick && node tools/build.mjs --nick-compare",
     "build:nick-v2": "node tools/build.mjs --nick-v2",
+    "build:max": "node tools/build.mjs --max",
+    "test:max": "npm run build:max && node tools/check-nick-v2.mjs --max",
     "build:zack": "node tools/build.mjs --zack",
     "test:zack": "npm run build:zack && node tools/check-nick-v2.mjs --zack",
     "build:hands": "node tools/build.mjs --hands",

@@ -14,7 +14,8 @@ const loadout = process.argv.includes('--loadout')
 const blood = process.argv.includes('--blood')
 const v2 = process.argv.includes('--nick-v2')
 const zack = process.argv.includes('--zack')
-const nick = zack || v2 || process.argv.includes('--nick')
+const max = process.argv.includes('--max')
+const nick = max || zack || v2 || process.argv.includes('--nick')
 const comparison = process.argv.includes('--nick-compare')
 const infected = process.argv.includes('--infected')
 // Pair each entry point with its output so an isolated study cannot overwrite the game.
@@ -35,7 +36,7 @@ const [root, out] = hands
   : infected
     ? ['pulp/lineup', 'Infected Study.html']
     : nick
-      ? ['pulp/nick', zack ? 'Zack Study.html' : v2 ? 'Nick-v2 Study.html' : 'Nick Study.html']
+      ? ['pulp/nick', max ? 'Max Study.html' : zack ? 'Zack Study.html' : v2 ? 'Nick-v2 Study.html' : 'Nick Study.html']
       : study
         ? ['pulp/study', 'Viewmodel Study.html']
         : threeD
@@ -46,7 +47,7 @@ const { outputFiles } = await build({
   define: root === 'pulp' || root === 'src' ? { __AUDIO_BANK__: JSON.stringify(await audioBank(threeD ? ['nick', 'zack'] : ['nick'])) }
     : loadout ? { __AUDIO_BANK__: JSON.stringify(Object.fromEntries(Object.entries(await audioBank([]))
       .filter(([cue]) => ['rapid','rapid-load','cast','draw','rattle'].includes(cue)))) }
-    : { __NICK_V2__: JSON.stringify(v2), __ZACK__: JSON.stringify(zack) },
+    : { __NICK_V2__: JSON.stringify(v2), __ZACK__: JSON.stringify(zack), __MAX__: JSON.stringify(max) },
   bundle: true,
   write: false,
   format: 'iife',

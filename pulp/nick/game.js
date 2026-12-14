@@ -3,7 +3,7 @@ import { stage } from '../study/stage.js'
 import { createPrint, inks } from '../study/print.js'
 import { controls, printGroups, backdrops } from '../study/controls.js'
 import { loadNick, states } from './model.js'
-import { nickV2, zack } from './v2.js'
+import { nickV2, zack, max } from './v2.js'
 import { sidearm } from './carry.js'
 import { teammateCarry } from './teammate.js'
 import front from '../../art/nick/nick-front.png'
@@ -103,16 +103,16 @@ function orbit() {
 async function start() {
   const print = createPrint(config)
   const screen = stage(canvas, print)
-  const variant = __ZACK__ ? zack : __NICK_V2__ ? nickV2 : undefined
+  const variant = __MAX__ ? max : __ZACK__ ? zack : __NICK_V2__ ? nickV2 : undefined
   const art = new Image()
   art.src = variant ? front : original
   const [model, world] = await Promise.all([loadNick(print, variant), background(print), art.decode()])
   if (variant) {
     document.title = 'Last Vacancy · ' + variant.name + ' · Player Study'
-    $('.sub').textContent = __ZACK__ ? 'Survivor 02  /  Zack' : 'Survivor 01  /  Nick'
+    $('.sub').textContent = __MAX__ ? 'Survivor 03  /  Max' : __ZACK__ ? 'Survivor 02  /  Zack' : 'Survivor 01  /  Nick'
     canvas.setAttribute('aria-label',canvas.getAttribute('aria-label').replace('Nick',variant.name))
     model.attachment = teammateCarry(model.asset, [await sidearm(print)])
-    $('#reference figcaption').textContent = __ZACK__ ? 'Nick · Base design' : 'Tripo reference'
+    $('#reference figcaption').textContent = __MAX__ || __ZACK__ ? 'Nick · Base design' : 'Tripo reference'
   }
   const eye = new T.PerspectiveCamera(config.fov, 1, 0.03, 100)
   let paused = false,
