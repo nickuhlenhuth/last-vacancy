@@ -33,12 +33,16 @@ function surfaces() {
     for (let i = 0; i < (ids?.length ?? a.position.count); i += 3) {
       if (o === skin) {
         const joint = o.skeleton.bones[a.skinIndex.getX(ids[i])]
-        if (!/^Right(Hand|ForeArm)/.test(joint.name)) continue
+        if (!/Hand|Arm|Spine|Neck|Head|Shoulder/.test(joint.name)) continue
       }
+      const start = points.length
+      let near = false
       for (let j = i; j < i + 3; j++) {
         o.getVertexPosition(ids ? ids[j] : j, p).applyMatrix4(m)
+        near ||= Math.abs(p.x) < .08 && p.y > -.16 && p.y < .2 && p.z < .17 && p.z > -.55
         points.push(p.x, p.y, p.z)
       }
+      if (o === skin && !near) points.length = start
     }
   }
   collect(skin, hand)
@@ -65,43 +69,60 @@ async function review(name) {
   await pose('reverse', 1)
   await pose('palm', -1, true)
   await pose('knuckles', 1, true)
-  const mesh = await page.evaluate(surfaces)
-  assert(mesh.hand.length > 10000 && mesh.art.length > 500)
-  assert(mesh.hand.every(Number.isFinite) && mesh.art.every(Number.isFinite))
-  const hits = contacts(mesh)
-  console.log(name, 'hand triangles crossing artwork', hits)
-  assert.equal(hits, 0)
-  await page.evaluate(() => {
-    const { model, draw, view } = study
-    const { shell, wrist } = model.attachment
-    const tip = model.asset.getObjectByName('RightHandMiddle4')
-    const v = () => wrist.position.clone()
-    const reference = shell.worldToLocal(tip.getWorldPosition(v()))
-    for (const clip of model.animations) {
-      model.play(clip.name, false)
-      for (let i = 0; i < 12; i++) {
-        view.yaw = i * Math.PI / 6
-        model.seek(i / 12)
-        model.update(0)
-        const pitch = .86 * Math.cos(i * Math.PI / 6)
-        const lift = i % 2 ? .11 : 0
-        model.attachment.raise(pitch, lift)
-        const up = v().set(0,1,0).applyQuaternion(shell.getWorldQuaternion(shell.quaternion.clone()))
-        const here = shell.worldToLocal(tip.getWorldPosition(v()))
-        if (!(Math.abs(up.y - Math.cos(pitch + lift)) < .0001 && here.distanceTo(reference) < .00001))
-          throw Error('Wrist roll or fingertip drift in ' + clip.name + ' frame ' + i)
-      }
+  for (const [slot, prop] of ['Sidearm', 'Shotgun', 'Rifle'].entries()) {
+    await key(String(6 + slot))
+    if (slot) {
+      await pose(prop + '-left', -1)
+      await pose(prop + '-right', 1)
     }
-    model.play('Idle', false)
-    model.seek(.12)
-    draw(0)
-  })
+    const mesh = await page.evaluate(surfaces)
+    assert(mesh.hand.length > 10000 && mesh.art.length > 500)
+    assert(mesh.hand.every(Number.isFinite) && mesh.art.every(Number.isFinite))
+    const hits = contacts(mesh)
+    console.log(name, prop, 'body triangles crossing artwork', hits)
+    assert.equal(hits, 0)
+    await page.evaluate(({ slot, prop }) => {
+      const { model, draw, view } = study
+      const { shell, wrist, accessory } = model.attachment
+      const skin = model.asset.getObjectByProperty('isSkinnedMesh', true)
+      if (accessory.name !== prop || !accessory.visible ||
+          skin.morphTargetInfluences.some((v,i) => v !== Number(i === slot)))
+        throw Error('Incorrect attachment or contact shape for ' + prop)
+      const v = () => wrist.position.clone()
+      const local = bone => shell.worldToLocal(bone.getWorldPosition(v()))
+      const tips = []
+      for (const side of slot ? ['Left','Right'] : ['Right']) {
+        for (const name of ['', 'Middle4', 'Thumb4']) {
+          const bone = model.asset.getObjectByName(side + 'Hand' + name)
+          tips.push([bone, local(bone)])
+        }
+      }
+      if (slot && tips[0][1].z > -.18) throw Error('Support wrist missed ' + prop)
+      for (const clip of model.animations) {
+        model.play(clip.name, false)
+        for (let i = 0; i < 12; i++) {
+          model.asset.rotation.y = view.yaw = i * Math.PI / 6
+          model.seek(i / 12)
+          const pitch = .86 * Math.cos(i * Math.PI / 6)
+          const lift = i % 2 ? .11 : 0
+          model.attachment.raise(pitch, lift)
+          const up = v().set(0,1,0).applyQuaternion(shell.getWorldQuaternion(shell.quaternion.clone()))
+          if (!(Math.abs(up.y - Math.cos(pitch + lift)) < .0001) ||
+              tips.some(([bone, ref]) => !(local(bone).distanceTo(ref) < .00001)))
+            throw Error('Wrist roll or fingertip drift in ' + prop + ' ' + clip.name + ' frame ' + i)
+        }
+      }
+      model.play('Idle', false)
+      model.seek(.12)
+      draw(0)
+    }, { slot, prop })
+  }
   await key('g')
   assert(await page.evaluate(() => {
     const { model, draw } = study
     draw(0)
     const skin = model.asset.getObjectByProperty('isSkinnedMesh', true)
-    return !model.attachment.shell.visible && !skin.morphTargetInfluences[0]
+    return !model.attachment.shell.visible && skin.morphTargetInfluences.every(v => v === 0)
   }))
   for (const k of ['r','g','h']) await key(k)
   await page.setViewportSize({ width: 390, height: 844 })
@@ -111,7 +132,7 @@ async function review(name) {
   assert(await page.evaluate(() => document.querySelector('nav').getBoundingClientRect().right <= innerWidth))
   assert(await page.evaluate(() => {
     const prop = study.model.attachment.accessory
-    const tip = prop.localToWorld(prop.position.clone().set(0, 2.14, -8.42))
+    const tip = prop.localToWorld(prop.position.clone().set(0, 2.18, -26.2))
     return Math.abs(tip.project(study.eye).x) < .96
   }), 'Phone cropped the equipped hand')
 }
@@ -127,8 +148,18 @@ async function lot() {
   for (const [slot,name] of [['1','Zack'],['2','Nick-v2']]) {
     for (const k of [slot,'Enter']) await key(k)
     const result = await page.evaluate(() => {
-      const { run, tick, player } = profileLot
+      const { run, tick, player, actors } = profileLot
       stepRun(run.wait)
+      // Stage the same ground-level encounter for each portrait. Random
+      // upstairs arrivals can put the fourth flash outside this shot.
+      const marks = [[-2.3,-1.7], [1.1,-2.8], [4.8,-4.1], [-3.9,-5.2]]
+      for (const [i, [x,z]] of marks.entries()) {
+        const actor = actors[i]
+        actor.entry = null
+        actor.body.set(x,0,z)
+        actor.root.rotation.y = 0
+        actor.delay = .35 + i * .42
+      }
       const { shell, wrist } = run.carry
       for (let i = 0; i < 240 && run.ally.shots < 4; i++) tick(1/60)
       const hand = wrist.getWorldPosition(player.clone())

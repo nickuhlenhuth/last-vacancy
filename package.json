@@ -32,6 +32,8 @@
     "test:pickups": "npm run build:pickups && node tools/check-pickups.mjs",
     "build:motel": "node tools/build.mjs --motel",
     "test:skyway": "npm run build:3d && node tools/check-skyway.mjs",
+    "test:traversal": "node tools/check-routes.mjs && npm run build:3d && node tools/check-traversal.mjs",
+    "preview:traversal": "npm run build:3d && node tools/check-traversal.mjs --movie",
     "test:motel": "npm run build:motel && node tools/check-motel.mjs",
     "build:counter": "node tools/build.mjs --counter",
     "test:counter": "npm run build:counter && node tools/check-counter.mjs",

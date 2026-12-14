@@ -246,3 +246,28 @@ body[data-back='Paper'] #ui:after {
     width: 17px;
   }
 }
+
+#carry-items {
+  position: absolute;
+  z-index: 1;
+  right: var(--pad);
+  top: calc(var(--pad) + 52px);
+}
+#carry-items[hidden] {
+  display: none;
+}
+#carry-items button {
+  font-size: 16px;
+  padding: 0 12px;
+  height: 36px;
+}
+@media (max-width: 680px), (max-height: 510px) {
+  #carry-items {
+    top: 60px;
+  }
+  #carry-items button {
+    height: 32px;
+    font-size: 14px;
+    padding: 0 9px;
+  }
+}

@@ -58,7 +58,6 @@ export function navigation(walls, actors, plan) {
     p.z = clamp(p.z, -13.03+r, 11.22-r)
     const high = level(p)
     for (const b of lanes[high]) {
-      if (b.mount && p.y >= b.box.min.y+.4 && !stairAt(p.x,p.z)) continue
       const { x, z, c, s, hx, hz } = b
       const dx = p.x - x, dz = p.z - z
       const ax = c * dx - s * dz
@@ -67,6 +66,15 @@ export function navigation(walls, actors, plan) {
       const az = s * dx + c * dz
       const pz = hz + r - abs(az)
       if (pz <= 0) continue
+      if (b.mount && p.y >= b.box.min.y+.4) {
+        // Crowd separation and the partner's sidestep must not teleport
+        // somebody off a roof. Deliberate exits use walkOff or a drop link.
+        const u = clamp(ax,-hx+.001,hx-.001)-ax
+        const v = clamp(az,-hz+.001,hz-.001)-az
+        p.x += c*u+s*v
+        p.z += c*v-s*u
+        continue
+      }
       const u = px < pz ? (ax < 0 ? -px : px) : 0,
         v = px >= pz ? (az < 0 ? -pz : pz) : 0
       p.x += c * u + s * v
@@ -151,14 +159,16 @@ export function navigation(walls, actors, plan) {
   }
   // Natural walk-off from a raised surface, with room for the body at
   // ground level. The landing check also prevents dropping through walls.
-  function walkOff(p,dx,dz) {
+  function walkOff(p,dx,dz,height=0) {
     const high = level(p)
     const b = support(p.x,p.z,high)
     if (!b || support(p.x+dx,p.z+dz,high) === b) return
     const to = new T.Vector3(p.x+dx, b.box.min.y, p.z+dz)
     confine(to,.34)
     if (to.distanceToSquared(p) > 3.2 || (to.x-p.x)*dx+(to.z-p.z)*dz <= 0) return
-    return crossing('drop',p,p.clone(),to)
+    const from = p.clone()
+    from.y += height
+    return crossing('drop',from,from,to)
   }
 
   // Cache the walkable cells once. A rooftop shares the ground layer,
@@ -221,7 +231,9 @@ export function navigation(walls, actors, plan) {
     if (!a) continue
     for (const b of features[+(i>=layer)]) {
       if (abs(b.x-a.x)>b.hx+b.hz+.62 || abs(b.z-a.z)>b.hx+b.hz+.62) continue
-      const m = attempt(a,b,0,0,.58)
+      // Leave at least a cell of tolerance beyond the collision radius
+      // so a rail between grid lines still has a takeoff on both wings.
+      const m = attempt(a,b,0,0,.315+cell+.01)
       if (!m) continue
       const j = nearest(m.to)
       if (j<0 || m.to.distanceToSquared(nodes[j])>.085) continue
@@ -292,7 +304,7 @@ export function navigation(walls, actors, plan) {
       if (edge) {
         const from = edge.m.from
         if (k && !direct(p,from)) break
-        return p.distanceToSquared(from) < .035 ? { ...edge.m.to, crossing:edge.m } : from
+        return p.distanceToSquared(from) < .015 ? { ...edge.m.to, crossing:edge.m } : from
       }
       let best = Infinity, next = i
       for (const j of nodes[i].links) {

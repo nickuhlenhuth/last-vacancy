@@ -7,7 +7,7 @@ const shoveTime = 0.95
 export const shoving = (g) => g.shove > shoveTime - 0.36
 
 export function jump(g) {
-  if (!g.hp || g.mode !== 'playing' || g.finish || g.height || g.lift || g.traversal) return
+  if (!g.hp || g.mode !== 'playing' || g.finish || g.height || g.lift || g.traversal || g.run?.rescue.holding) return
   g.jumpRequested = true
 }
 
@@ -93,10 +93,8 @@ export function movePlayer(g, dt, player, keys, stick, nav, play) {
   for (let i = 0; i < steps; i++) {
     const sx = v*dx/steps, sz = v*dz/steps
     if (player.y > .4 && (sx || sz)) {
-      const fall = nav.walkOff(player,sx,sz)
+      const fall = nav.walkOff(player,sx,sz,g.height)
       if (fall) {
-        fall.from.y += g.height
-        fall.peak += g.height
         g.height = g.lift = 0
         g.traversal = fall
         break

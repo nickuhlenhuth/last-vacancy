@@ -2,7 +2,7 @@ import { MathUtils, Vector3 } from 'three'
 import { deck, spans } from './motel/layout.js'
 
 const { clamp, lerp, smoothstep } = MathUtils
-const { min, max, abs, hypot, sqrt } = Math
+const { min, max, hypot, sqrt } = Math
 
 // From the hood, over the windshield and down to the trunk. Keep the same
 // profile as court.car, including the offset of the cabin along local Z.
@@ -24,8 +24,10 @@ export function headroom(p) {
 // copies use this same clock, including a short recovery after foot contact.
 export function crossing(kind, from, edge, to) {
   const climb = kind === 'climb', drop = kind === 'drop'
+  // A pursuer starting further inside a roof first runs out to the edge.
+  const runOut = clamp((hypot(to.x-from.x,to.z-from.z)-.45)*.31,0,.31)
   const vaultRise = .48 + .62*max(0, edge.y-from.y-1.6)
-  const rise = drop ? 0 : climb ? .56 + .19*(to.y-from.y) : vaultRise
+  const rise = drop ? runOut : climb ? .56 + .19*(to.y-from.y) : vaultRise
   const peak = drop ? from.y : max(edge.y, to.y) + (climb ? .035 : .095)
   const fall = climb ? .16 : sqrt(2 * max(.04, peak-to.y) / 15)
   const duration = rise + fall + .155
@@ -39,7 +41,7 @@ export function phase(m) {
   const settle = max(0, (m.time-m.rise-m.fall)/.155)
   const plant = m.kind === 'drop' ? 0 : smoothstep(up,0,.26) * (1-smoothstep(up,.55,.94))
   const tuck = m.kind === 'drop' ? .42 * Math.sin(Math.PI*down) :
-    smoothstep(up,.22,.91) * (1-smoothstep(down,0,.91))
+    smoothstep(up,.22,.91) * (1-smoothstep(down,m.kind==='vault' ? .16 : 0,.91))
   const impact = smoothstep(down,.77,1) * (1-smoothstep(settle,0,1))
   const blend = smoothstep(m.time,0,.145) * (1-smoothstep(settle,0,1))
   return { up, down, plant, tuck, impact, blend }
@@ -57,10 +59,13 @@ export function advance(who, p, dt, play) {
   } else if (kind === 'vault') {
     // Cross the top rail at the apex, keeping forward speed into the fall.
     const fraction = hypot(edge.x-from.x,edge.z-from.z) / hypot(to.x-from.x,to.z-from.z)
-    const over = min(.72, fraction + .14)
+    const over = min(.72, max(.46, fraction + .14))
     const t = up < 1 ? over*up*up : lerp(over, 1, down*(2-down))
     p.lerpVectors(from, to, t)
-  } else p.lerpVectors(from, to, down*(1.45-.45*down))
+  } else {
+    const t = min(1,m.time/(rise+fall))
+    p.lerpVectors(from,to,t*(1.45-.45*t))
+  }
   p.y = up < 1 ? lerp(from.y, peak, smoothstep(up,.12,1)) : lerp(peak,to.y,down*down)
   if (m.time >= m.duration) {
     p.copy(to)
@@ -79,5 +84,6 @@ export function traversalView(cam, hero) {
   cam.position.y -= ((.32-.27*high)*plant + .26*tuck + .17*impact) * (1-.6*low)
   cam.rotation.x -= ((.47-.29*high)*plant+.14*tuck) * smoothstep(hero.pitch,-1,-.18)
   cam.rotation.z += .047*plant - .034*tuck
-  if (low) cam.position.y = min(cam.position.y, deck-.43)
+  if (low && m.kind === 'climb')
+    cam.position.y = lerp(cam.position.y,min(cam.position.y,deck-.43),smoothstep(low,.1,.7))
 }

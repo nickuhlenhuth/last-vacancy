@@ -23,7 +23,21 @@ An item you already own in 202 or 212 becomes double damage. The shield and doub
 
 Each wing has two staircases. The flights rise from the middle of the wing to landings by the office and rear gate bridges. Your partner and the infected can use all four flights. When a pack pursues you upstairs, a follower can take the open staircase while another climbs the nearer one. Watch both ends of the balcony.
 
-Cross either bridge to reach the opposite wing. Each room has a single exit and the railings prevent vaulting. The [original fixed encounter](../Last%20Vacancy%203D.html#study) and the illustrated 2D game keep their original layouts.
+Cross either bridge to reach the opposite wing. Each room has a single exit. The [original fixed encounter](../Last%20Vacancy%203D.html#study) and the illustrated 2D game keep their original layouts.
+
+## Climbing and vaulting
+
+Move into a car and press **Space** or tap **Jump**. Approach the doors to get onto the roof, or take a bumper to get onto the hood or trunk. You can walk across the car and step off any clear edge. Under a bridge, your survivor ducks automatically.
+
+Use the same control to climb onto beds or vault a railing or the short way across the supply counter. Push toward your exit, or face it if standing still. A balcony vault lands on the stairs below when they pass under you. Walls, posts and the lot boundary can block the move. In open space you still jump normally.
+
+Your partner and the infected can follow you over obstacles. The heights work both ways on cars and beds. A balcony vault goes down only, so the pack still needs the stairs to get upstairs.
+
+[Watch the climb and vault](art/traversal.mp4) in first person, from the side and as the infected follow. In solo play, press **G** during either move to freeze the pose. Use **WASD** and **Q/E** to move the camera, **H** to toggle the HUD and **G** to resume.
+
+The [motion curves](../pulp/traversal.js) drive the body, eye height and landing. The [pose layer](../pulp/traversal-pose.js) places wrists and feet on the existing rigs. The near view draws just the arms from the same pose. In co-op, each active update includes the start, contact, destination and time. Hand and foot contact on angled glass and thin rails is approximate.
+
+Run `npm run test:traversal` to check pursuit routes, rebuild the offline game and capture first-person, observer, infected and phone views in `.test/traversal/`. Run `npm run preview:traversal` with FFmpeg installed to rebuild the silent 24 fps video. The [offline test](../tools/check-traversal.mjs) advances the simulation on a fixed clock and keeps the individual frames for close inspection. Run `npm run test:coop` to check a guest's climb and landing from two other seats.
 
 ![The shield beside the bed in 205](art/skyway-shield.jpg)
 
@@ -37,7 +51,7 @@ The unseen interiors are an interpretation of a roadside motel. A repeated 4.65 
 
 The room origin sits at the center of the front wall on the floor. The stair origin is at the foot of the flight. The two-sided shield floats as a rigid piece about its center in the game. The export retains UVs, contact shading in red and edge wear in green. The generator bakes 32 rays per vertex with the furniture assembled. The study uses the shared print and contour passes. The game combines parts by module and adds warm lamp light in room coordinates.
 
-The [floor plan](../pulp/motel/layout.js) defines the openings, walkways, rails, landings and rewards. [Scenery](../pulp/motel/scenery.js) adds the connecting architecture, posters and signs at runtime. [Navigation](../pulp/navigation.js) keeps the two floors separate except along the stairs. Sightlines use the slabs and solid walls. [Supplies](../pulp/survival/lot.js) check floor height, distance and obstructions.
+The [floor plan](../pulp/motel/layout.js) defines the openings, walkways, rails, landings and rewards. [Scenery](../pulp/motel/scenery.js) adds the connecting architecture, posters and signs at runtime. [Navigation](../pulp/navigation.js) connects the two floors at staircases and clear vaults. Sightlines use the slabs and solid walls. [Supplies](../pulp/survival/lot.js) check floor height, distance and obstructions.
 
 ## Inspect and rebuild
 

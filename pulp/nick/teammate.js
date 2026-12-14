@@ -1,5 +1,9 @@
 import * as T from 'three'
-import pose from '../models/teammate-pose.json'
+import data from '../models/teammate-pose.json'
+import { pairedPose } from './paired.js'
+
+const shapes = ['Contact', 'Wide', 'Narrow']
+const poses = shapes.map(key => data[key])
 
 // Blender's Contact shape is a bind-space displacement. Share the buffers
 // across both costumes, but keep each actor's influence on its own mesh.
@@ -8,15 +12,19 @@ export function prepare(mesh) {
   const g = mesh.geometry
   if (!contact) {
     const count = g.attributes.position.count
-    const p = new T.BufferAttribute(new Float32Array(count * 3), 3)
-    const n = new T.BufferAttribute(new Float32Array(count * 3), 3)
-    const d = pose.edits
-    for (let i = 0; i < d.length; i += 7) {
-      p.setXYZ(d[i], d[i+1] / 1e6, d[i+2] / 1e6, d[i+3] / 1e6)
-      n.setXYZ(d[i], d[i+4] / 1e4, d[i+5] / 1e4, d[i+6] / 1e4)
+    contact = { position: [], normal: [] }
+    for (const pose of poses) {
+      const p = new T.BufferAttribute(new Float32Array(count * 3), 3)
+      const n = new T.BufferAttribute(new Float32Array(count * 3), 3)
+      const d = pose.edits
+      for (let i = 0; i < d.length; i += 7) {
+        p.setXYZ(d[i], d[i+1] / 1e6, d[i+2] / 1e6, d[i+3] / 1e6)
+        n.setXYZ(d[i], d[i+4] / 1e4, d[i+5] / 1e4, d[i+6] / 1e4)
+      }
+      p.name = n.name = shapes[contact.position.length]
+      contact.position.push(p)
+      contact.normal.push(n)
     }
-    p.name = n.name = 'Contact'
-    contact = { position: [p], normal: [n] }
   }
   g.morphTargetsRelative = true
   g.morphAttributes = contact
@@ -31,14 +39,30 @@ export function teammateCarry(asset, props) {
   const forearm = wrist.parent, arm = forearm.parent
   const shell = new T.Group()
   shell.name = 'Carry'
-  shell.position.fromArray(pose.offset)
-  shell.quaternion.fromArray(pose.rotation)
   shell.add(...props)
   shell.visible = false
-  const fingers = Object.entries(pose.fingers).map(([name, q]) =>
-    [asset.getObjectByName(name), new T.Quaternion().fromArray(q)])
-  const saved = [arm, forearm, wrist, ...fingers.map(([b]) => b)].map(b => [b, b.quaternion.clone()])
-  const animatedWrist = saved.find(([bone]) => bone === wrist)[1]
+  const paired = props.length > 2 ? pairedPose(asset, poses) : null
+  const variants = (paired ? poses : [poses[0]]).map(({ fingers, arms }) => {
+    const rotation = new T.Quaternion().fromArray(arms.Right.rotation).invert()
+    const offset = new T.Vector3().fromArray(arms.Right.position).negate().applyQuaternion(rotation)
+    const digits = Object.entries(fingers).map(([name, q]) =>
+      [asset.getObjectByName(name), new T.Quaternion().fromArray(q)])
+    return { rotation, offset, digits }
+  })
+  const joints = new Set([arm, forearm, wrist, ...(paired?.joints ?? [])])
+  for (const { digits } of variants) for (const [bone] of digits) joints.add(bone)
+  const saved = new Map([...joints].map(b => [b, b.quaternion.clone()]))
+  const animatedWrist = saved.get(wrist)
+  let index = 0, selected
+  function select(slot) {
+    if (slot === selected) return
+    selected = slot
+    index = paired && (slot === 1 || slot === 2) ? slot : 0
+    shell.position.copy(variants[index].offset)
+    shell.quaternion.copy(variants[index].rotation)
+    props.forEach((p, i) => p.visible = slot === i)
+  }
+  select(0)
   function restore() {
     if (shell.visible) for (const [bone, q] of saved) bone.quaternion.copy(q)
   }
@@ -48,10 +72,11 @@ export function teammateCarry(asset, props) {
       else shell.removeFromParent()
       shell.visible = on
     }
-    skin.morphTargetInfluences[0] = Number(on)
+    skin.morphTargetInfluences.fill(0)
     if (!on) return
+    skin.morphTargetInfluences[index] = 1
     for (const [bone, q] of saved) q.copy(bone.quaternion)
-    for (const [bone, q] of fingers) bone.quaternion.copy(q)
+    for (const [bone, q] of variants[index].digits) bone.quaternion.copy(q)
   }
 
   const back = new T.Vector3(), up = new T.Vector3(), right = new T.Vector3()
@@ -87,9 +112,10 @@ export function teammateCarry(asset, props) {
     bone.quaternion.premultiply(target.setFromUnitVectors(axis, aim))
   }
   function raise(pitch, lift) {
+    if (index) return paired.raise(index, pitch, lift)
     point(arm, forearm, pitch - .47)
     point(forearm, wrist, pitch + .16)
     orient(facing(pitch + lift))
   }
-  return { shell, wrist, accessory: props[0], apply, restore, orient, raise }
+  return { shell, wrist, get accessory() { return props[selected] }, select, apply, restore, orient, raise }
 }

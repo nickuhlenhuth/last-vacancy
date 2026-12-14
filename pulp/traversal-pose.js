@@ -19,6 +19,8 @@ export function traversalPose(root, prefix = '') {
     arm: [bone(side+'Arm'), bone(side+'ForeArm'), bone(side+'Hand')],
     leg: [bone(side+'UpLeg'), bone(side+'Leg'), bone(side+'Foot')],
     tip: bone(side+'HandMiddle1'), toe: bone(side+'ToeBase'),
+    index: root.getObjectByName(prefix+side+'HandIndex1'),
+    pinky: root.getObjectByName(prefix+side+'HandPinky1'),
   }))
   const rest = new V(), target = new V(), direction = new V(), pole = new V(), joint = new V()
   const origin = new V(), knee = new V(), end = new V(), before = new V()
@@ -64,6 +66,17 @@ export function traversalPose(root, prefix = '') {
     b.getWorldPosition(origin)
     align(b,end.sub(origin),vector(direction,x,y,z))
   }
+  // Aim the thumb inward as weight goes onto the palm. Pointing just
+  // the middle finger leaves the hand balanced on its outside edge.
+  function plantPalm({arm,index,pinky},side,weight) {
+    if (!index || !pinky) return
+    index.getWorldPosition(joint)
+    pinky.getWorldPosition(end)
+    joint.sub(end).projectOnPlane(direction).normalize()
+    pole.copy(across).multiplyScalar(-side).projectOnPlane(direction).normalize()
+    const angle = Math.atan2(direction.dot(end.crossVectors(joint,pole)),joint.dot(pole))
+    rotate(arm[2], delta.setFromAxisAngle(direction,angle*weight))
+  }
   function apply(m, low = headroom(root.position)) {
     if (!m && !low) return
     const {up:lift,down,plant,tuck,impact,blend} = m ? phase(m) :
@@ -79,8 +92,9 @@ export function traversalPose(root, prefix = '') {
     across.set(forward.z,0,-forward.x)
     const scale = root.scale.x
     const vault = m?.kind === 'vault'
-    const compress = Math.max(.23*plant+.32*tuck, .24*impact, .41*low)
-    const lean = Math.max(.61*plant+.42*tuck+.34*impact,.69*low)
+    const high = m ? smoothstep(m.edge.y-m.from.y,1.05,1.5) : 0
+    const compress = Math.max((.23-.14*high)*plant+.32*tuck, .24*impact, .41*low)
+    const lean = Math.max((.61-.3*high)*plant+.55*tuck+.34*impact,.69*low)
     hips.getWorldPosition(target)
     target.y -= compress*scale
     target.addScaledVector(forward,-.1*lean*scale)
@@ -92,27 +106,36 @@ export function traversalPose(root, prefix = '') {
       const side = i ? -1 : 1
       const {arm,leg,tip,toe} = limbs[i]
       // One knee leads over the lip, the other trails under the body.
-      const step = i ? -.16 : .19
+      const step = i ? -.22 : .23
       const fold = tuck*(vault ? .32 : .24)
       const toeHeight = (.1 + fold*(i ? .8 : 1) + plant*(i ? 0 : .14))*scale
-      vector(target,side*(.16+.12*tuck)*scale,toeHeight,(-.06+step*tuck-.15*plant)*scale).add(base)
-      if (m && !i && lift>.43 && lift<1 && !vault) {
-        const on = smoothstep(lift,.43,.9)
-        target.y = lerp(target.y,m.to.y+.1*scale,on)
+      vector(target,side*(.16+.04*tuck)*scale,toeHeight,(-.06+step*tuck-.15*plant)*scale).add(base)
+      const lead = m?.kind==='climb' && !i
+      const clear = lead ? smoothstep(lift,.37,.54)*(1-smoothstep(lift,.65,.78)) : 0
+      if (lead) {
+        // Tuck the boot back until the sole clears the lip, then plant
+        // it on the roof while the other knee comes through.
+        target.addScaledVector(forward,-.20*scale*clear)
+        target.y = lerp(target.y,m.to.y+.18*scale,smoothstep(lift,.52,.70))
+        vector(joint,.16*scale,.1*scale,-.18*scale).add(m.to)
+        target.lerp(joint,smoothstep(lift,.66,.93))
       }
-      solve(leg,target,vector(pole,side*(.12+.54*tuck),.12,1))
-      point(leg[2],toe,side*.12,-.38-.68*tuck-(i ? .5*plant : 0),1)
+      solve(leg,target,vector(pole,side*(.12+.26*tuck),.12,1))
+      point(leg[2],toe,side*.12,-.38-.68*(lead ? clear : tuck)-(i ? .5*plant : 0),1)
+      if (!m) continue
       // Spread the arms for the descent, then bend to absorb the landing.
       const reach = m && m.kind!=='drop' ? smoothstep(lift,0,.22)*(1-smoothstep(lift,i ? .51 : .59,.91)) : 0
-      const spread = tuck*(vault ? 1 : .56)
-      vector(target,side*(.32+.32*spread),.92+.21*spread-.24*impact-.34*low,
-        .18+step*spread+.2*impact).multiplyScalar(scale).add(base)
+      const spread = vault ? Math.max(tuck,.52*smoothstep(lift,.72,1)*(1-smoothstep(down,.57,.97))) : .56*tuck
+      const rear = i && !prefix
+      vector(target,side*(.32+(rear ? .09 : .26)*spread),.92+(rear ? -.21 : .23)*spread-.24*impact-.34*low,
+        .18+(rear ? -.45 : .27)*spread+.2*impact).multiplyScalar(scale).add(base)
       if (reach) {
-        vector(joint,side*.215*scale,.054,m.kind==='climb' ? .14 : -.025).add(m.edge)
+        vector(joint,side*.215*scale,.054,m.kind==='climb' ? .075 : -.025).add(m.edge)
         target.lerp(joint,reach)
       }
       solve(arm,target,vector(pole,side*.85,-.38,-.8))
-      point(arm[2],tip,side*.08,lerp(-.62,-.16,reach),.56+.44*reach)
+      point(arm[2],tip,side*(.08+.36*spread),lerp(prefix ? -.62 : -.35,-.16,reach),.56+.44*reach)
+      if (reach) plantPalm(limbs[i],side,reach)
     }
     hips.position.lerp(rest,1-weight)
     for (const {b,q} of saved) b.quaternion.slerp(q,1-weight)

@@ -51,7 +51,7 @@ The [new hands](art/nick-v2-hand.jpg) have separate finger geometry and controls
 
 Open [Zack in the Loadout Study](../Loadout%20Study.html#zack). Press **Z** to switch jackets without changing the pose, **G** to orbit and **H** for a clean view. Rebuild with `npm run build:loadout` and `npm run build:3d`. Run `node tools/check-nick-v2-game.mjs` to sample the support sleeve for both survivors in the first wave on desktop and touch.
 
-Open [Nick-v2 Study](../Nick-v2%20Study.html) or [Zack Study](../Zack%20Study.html) for **1–5** (Idle, Walk, Run, Creep and Jump). Press **G** for the teammate pose. Drag to turn, Shift-drag to pan, scroll to zoom, and press **R** to reset. Use **F** for the face, **C** for the front drawing, **B** to change the backdrop and **H** for clean view. Pause with **Space**, slow down with **S** and step with **.**.
+Open [Nick-v2 Study](../Nick-v2%20Study.html) or [Zack Study](../Zack%20Study.html) for **1–5** (Idle, Walk, Run, Creep and Jump). Press **G** to toggle Carry. Choose **6** for the pistol, **7** for the shotgun or **8** for the rifle. Drag to turn, Shift-drag to pan, scroll to zoom, and press **R** to reset. Use **F** for the face, **C** for the front drawing, **B** to change the backdrop and **H** for clean view. Pause with **Space**, slow down with **S** and step with **.**.
 
 ### Teammate pose
 
@@ -61,7 +61,17 @@ Open [Nick-v2 Study](../Nick-v2%20Study.html) or [Zack Study](../Zack%20Study.ht
 
 The solo partner and remote players share the hand pose from frame 60 of **Curl** in the [packed Blender hand study](../pulp/models/nick-v2-hand.blend). The [export tool](../tools/teammate-pose.mjs) reads its [GLB](../pulp/models/nick-v2-hand.glb), captures the wrist offset and 15 finger rotations, and matches the **Contact** shape to both full-body meshes by rest position. This preserves the newer skin paint and includes duplicate vertices along UV seams. The unseen knuckles follow the existing study. The raised arm keeps the top of the prop upright as the sleeve turns. Each actor releases the pose independently when helping or downed.
 
-Run `npm run test:teammate` after changing the hand or either body export. It rebuilds [the pose data](../pulp/models/teammate-pose.json), both studies and the offline game. The [check](../tools/check-teammate.mjs) tests all five clips and saves profile, phone and gameplay frames in `.test/teammate/`. Both full-body sidearm poses had zero hand triangles crossing the artwork. Other co-op items share the right-hand pose. Only the sidearm has this full-body intersection check. Run `npm run test:coop` to check both remote players from all three seats.
+#### Two-handed co-op poses
+
+![Nick and Zack in the two-player courtyard](art/teammate-coop.jpg)
+
+[Both profiles](art/teammate-paired.jpg) · [Arm animation](../pulp/nick/paired.js) · [Shotgun hand study in Blender](../pulp/models/nick-v2-wide.blend) · [GLB](../pulp/models/nick-v2-wide.glb) · [Rifle hand study in Blender](../pulp/models/nick-v2-arms.blend) · [GLB](../pulp/models/nick-v2-arms.glb)
+
+The two-hand studies supply both wrist poses, sleeve rotations, 30 finger joints and separate surface corrections. The full-body animation uses two-bone inverse kinematics to keep both wrists in the same frame as the artwork. The torso turn and elbow arcs are interpretations for the full-body view. The existing gait drives the shoulder height. Both arms release when a teammate climbs, helps someone or goes down. The solo partner still carries the pistol. First-person poses and inventory rules are unchanged.
+
+To regenerate the wide hand study, keep any manual Blender edits in a separate copy first. Run `blender -b --factory-startup --python-exit-code 1 -P tools/nick_hand.py -- --shotgun` with Blender 5.3. Use `--replace` only to rebuild an existing pair. Use `--rifle` in place of `--shotgun` for the narrow study.
+
+Run `npm run test:teammate` after changing a hand or body export. It rebuilds [the pose data](../pulp/models/teammate-pose.json), both studies and the offline game. The [check](../tools/check-teammate.mjs) tests wrist and fingertip stability through all five clips and saves profile, phone and gameplay frames in `.test/teammate/`. Both characters had zero body triangles crossing the artwork in the three tested idle poses. Run `npm run test:coop` to check the remote poses from all three seats.
 
 ### First-person hand comparison
 

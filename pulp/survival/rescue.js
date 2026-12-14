@@ -21,7 +21,7 @@ export function rescue({ g, run, player, ally, nav, mode, hud, notify, actions }
     return player.distanceTo(bot.body) <= reach && nav.clear(player, bot.body, .72)
   }
   function press() {
-    if (state.target !== 'ally' || g.mode !== 'playing' || !state.near) return false
+    if (state.target !== 'ally' || g.mode !== 'playing' || !state.near || g.traversal) return false
     g.trigger = false
     state.holding = true
     run.team?.help(true)

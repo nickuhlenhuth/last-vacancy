@@ -4,7 +4,7 @@ import { playerVoice } from '../src/player-voice.js'
 import { rain, effects, glow, star, reticle } from '../src/paint.js'
 import { textures, renderer, u } from './render.js'
 import { motelKit } from './motel/model.js'
-import { floorPlan, sheltered, west, east } from './motel/layout.js'
+import { counterWall, floorPlan, sheltered, west, east } from './motel/layout.js'
 import { court } from './court.js'
 import { falls } from './falls.js'
 import { blood } from './blood.js'
@@ -12,7 +12,7 @@ import { courtCast } from './court-infected.js'
 import { playerModel } from './player.js'
 import { navigation } from './navigation.js'
 import { jump, movePlayer, shove } from './movement.js'
-import { traversalView } from './traversal.js'
+import { advance, traversalView } from './traversal.js'
 import { combat } from './loadout/combat.js'
 import { slots } from './loadout/kit.js'
 import { dashboard } from './loadout/hud.js'
@@ -20,7 +20,6 @@ import { book, names } from './survival/book.js'
 import { survival } from './survival/run.js'
 import { multiplayer } from './coop/lobby.js'
 import { counter } from './counter/model.js'
-import { counterWall } from './survival/lot.js'
 import portrait from './art/survivor.webp'
 
 const el = (id) => document.getElementById(id)
@@ -359,6 +358,7 @@ function walk(dt) {
   )
   if (g.mode === 'playing') {
     if (g.hp) movePlayer(g, dt, player, keys, stick, nav, localMovement)
+    else if (g.traversal) advance(g,player,dt)
     stance()
     return
   }
@@ -431,6 +431,7 @@ function tick(dt) {
   if (g.mode === 'playing') weather.tick(dt, run && sheltered(cam.position), run?.team?.audio.active)
   g.thunder = max(0, (g.thunder || 0) - dt)
   if (g.mode === 'playing') walk(dt)
+  else if (g.traversal) advance(g,player,dt,play)
   if (!run) {
     for (const a of actors) a.tick(dt, player, g.mode === 'playing', nav, playZombie, hurt)
   } else if (g.mode === 'playing' || liveRoom()) run.tick(dt)

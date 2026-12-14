@@ -1,4 +1,5 @@
 import { windowSeconds, reviveSeconds, reach } from '../survival/rescue.js'
+import { advance } from '../traversal.js'
 
 // Every downed member has an independent deadline. Pin a hold to one seat
 // so the progress cannot jump to another teammate halfway through a rescue.
@@ -53,6 +54,7 @@ export function rescues({ team, g, run, nav, actions, hud, mode, room }) {
     if (!members.some(p => p.hero.hp)) return team.end()
     for (const p of members) {
       if (!p.down) continue
+      if (p !== me && p.hero.traversal) advance(p.hero,p.body,dt)
       const helper = members.find(other => other.help === p.id && other.hero.hp && near(other,p))
       if (!helper || helper.id !== p.helper) p.progress = 0
       p.helper = helper?.id

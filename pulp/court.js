@@ -252,7 +252,7 @@ export function court(scene, assets, kit, plan) {
   wing(3.93, 12.95, pi, 2)
   if (!plan) wing(5.84, -13.15, 0, 1)
   cars.forEach((spec, i) => {
-    const bounds = !plan && i === 1 ? [4.36,9.1,1.12,2.42,-2.775] : spec
+    const bounds = !plan && i === 1 ? [4.36,9.1,1.12,2.42,-2.775,...spec.slice(5)] : spec
     car(g, light, bounds[0], bounds[1], bounds[4], ['#1ea49f','#b9422d','#e8b650'][i])
     collisions.push(bounds)
   })

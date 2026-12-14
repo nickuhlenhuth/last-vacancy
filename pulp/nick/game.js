@@ -6,6 +6,7 @@ import { loadNick, states } from './model.js'
 import { nickV2, zack, max } from './v2.js'
 import { sidearm } from './carry.js'
 import { teammateCarry } from './teammate.js'
+import { rack, worldProp } from '../loadout/kit.js'
 import front from '../../art/nick/nick-front.png'
 import original from '../art/survivor.webp'
 import { kneeling } from './kneel.js'
@@ -111,7 +112,21 @@ async function start() {
     document.title = 'Last Vacancy · ' + variant.name + ' · Player Study'
     $('.sub').textContent = __MAX__ ? 'Survivor 03  /  Max' : __ZACK__ ? 'Survivor 02  /  Zack' : 'Survivor 01  /  Nick'
     canvas.setAttribute('aria-label',canvas.getAttribute('aria-label').replace('Nick',variant.name))
-    model.attachment = teammateCarry(model.asset, [await sidearm(print)])
+    const pistol = await sidearm(print)
+    const offset = pistol.position.clone()
+    const props = (await rack(print, pistol)).slice(0, 3).map(worldProp)
+    for (const prop of props) {
+      prop.position.copy(offset)
+      prop.scale.copy(pistol.scale)
+    }
+    model.attachment = teammateCarry(model.asset, props)
+    const buttons = [...$('#carry-items').children]
+    buttons.forEach((button, i) => button.onclick = () => {
+      if (!model.equipped) $('#carry').click()
+      model.attachment.select(i)
+      buttons.forEach(b => b.setAttribute('aria-pressed', b === button))
+      screen.resetHistory()
+    })
     $('#reference figcaption').textContent = __MAX__ || __ZACK__ ? 'Nick · Base design' : 'Tripo reference'
   }
   const eye = new T.PerspectiveCamera(config.fov, 1, 0.03, 100)
@@ -208,6 +223,7 @@ async function start() {
   )
   $('#carry').onclick = () => {
     model.equipped = !model.equipped
+    if (variant) $('#carry-items').hidden = !model.equipped
     $('#carry').setAttribute('aria-pressed', model.equipped)
     screen.resetHistory()
   }
@@ -272,6 +288,7 @@ async function start() {
     a: 'spin',
     c: 'compare',
     g: 'carry',
+    ...(variant && { 6: 'sidearm-pose', 7: 'wide-pose', 8: 'narrow-pose' }),
   }
   addEventListener('keydown', (e) => {
     if (

@@ -24,6 +24,7 @@ export const cars = [
   [3.14, 9.28, 1.12, 2.42, -1.78, 1.5425, 0, 'car'],
   [-2.6, -10.8, 1.12, 2.43, 1.01, 1.5425, 0, 'car'],
 ]
+export const counterWall = [-1.24, 4.3, .735, .44, .34, 1.29, 0, 'counter']
 export const bay = 4.65
 export const rooms = []
 export const lockedOffset = -1.456

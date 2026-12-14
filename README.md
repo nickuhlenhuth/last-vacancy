@@ -87,7 +87,7 @@ Hold **Shift** to sprint forward, then hold the right mouse button to [aim](docs
 | WASD, mouse | Move and look around. If mouse capture is blocked, drag or use the arrow keys to look. |
 | Hold Shift while moving forward | Sprint, including forward diagonals. Crouching, aiming, firing, shoving and reloading interrupt the sprint. |
 | C or hold Ctrl | Toggle crouch with C or hold Ctrl to crouch temporarily. C avoids browser shortcuts. |
-| Space | Jump. Jumping also releases a toggled crouch. |
+| Space or Jump | Jump and release a toggled crouch. In Survival, [climb onto cars or beds and vault over rails or the supply counter](docs/skyway.md#climbing-and-vaulting) by pressing toward them as you jump. |
 | 1–5 or mouse wheel | Select a slot or cycle through the loadout |
 | Hold right click or Q | Aim with a gun. Keep holding to resume aiming after a reload. |
 | Left click or Enter | Fire, slash or throw. Hold for continuous rifle fire. |

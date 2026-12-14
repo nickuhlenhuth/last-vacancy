@@ -7,6 +7,7 @@ import { chromium } from 'playwright'
 import { audioBank } from './audio-bank.mjs'
 import { fakeMic, hear, checkPair, checkParty, checkInGame, checkDeparture, checkExit } from './check-party.mjs'
 import { traceClips } from './trace-clips.mjs'
+import { cars } from '../pulp/motel/layout.js'
 
 const labels = Object.entries(await audioBank()).flatMap(([id,files]) => files.map(() => id))
 const exchanges = async page => (await page.evaluate(() => window.started))
@@ -229,7 +230,18 @@ try {
         const mount = hand.getObjectByName('Carry')
         const prop = mount?.children.find(p => p.visible)
         const up = prop && prop.position.clone().set(0,1,0).transformDirection(prop.matrixWorld)
-        poses.push([node.name, node.morphTargetInfluences[0], prop?.name, up?.y])
+        const fit = node.morphTargetInfluences
+        if (prop) {
+          const slot = mount.children.indexOf(prop)
+          if (fit[slot] !== 1) throw Error('Wrong hand shape for ' + prop.name)
+          if (slot === 1 || slot === 2) {
+            const left = node.skeleton.getBoneByName('LeftHand')
+            const p = mount.worldToLocal(left.getWorldPosition(left.position.clone()))
+            if (p.z > -.18 || p.z < -.28 || p.y < -.02 || p.y > .07)
+              throw Error('Missing support hand on ' + node.name)
+          }
+        }
+        poses.push([node.name, fit.reduce((a,b) => a+b, 0), prop?.name, up?.y])
       })
       return poses
     })
@@ -256,6 +268,34 @@ try {
     assert.equal(footsteps.length,1,'One foot contact from the moving guest')
   }
   console.log('Movement propagated across both hops')
+  // Zack climbs on the guest. Both observers should see his hand contact
+  // while the clock is stopped and then see him standing on the roof.
+  const origin = await b.evaluate(([x,z,h,,yaw])=>{
+    const {player,g} = profileLot
+    const original = [player.toArray(),g.yaw]
+    player.set(x+(h+.32)*Math.cos(yaw),0,z-(h+.32)*Math.sin(yaw))
+    g.yaw = yaw+Math.PI/2
+    return original
+  },cars[0])
+  await key(b,'Space')
+  await step(b,.37)
+  const climbing = () => profileLot.run.team.others.find(p=>p.id===1).hero.traversal?.kind==='climb'
+  await wait(host,climbing)
+  await step(host)
+  await wait(c,climbing)
+  await step(c)
+  await step(b,1)
+  const onRoof = () => profileLot.run.team.others.some(p=>p.id===1 && p.body.y>1.5 && !p.hero.traversal)
+  await wait(host,onRoof)
+  await step(host)
+  await wait(c,onRoof)
+  await b.evaluate(([pos,yaw])=>{
+    profileLot.player.fromArray(pos)
+    profileLot.g.yaw = yaw
+  },origin)
+  await step(b)
+  await wait(host,()=>profileLot.run.team.others.some(p=>p.id===1 && p.body.y===0))
+  console.log('Climb and landing propagated across both hops')
   await step(host,.7)
   const openedDoors=await host.evaluate(()=>profileLot.run.arrivals.frame())
   assert.equal(openedDoors[0][1],1)

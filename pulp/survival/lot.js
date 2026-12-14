@@ -1,5 +1,5 @@
 import * as T from 'three'
-import { deck, openRooms } from '../motel/layout.js'
+import { counterWall, deck, openRooms } from '../motel/layout.js'
 import { slots, worldProp } from '../loadout/kit.js'
 import { ammoPack, addAmmo } from '../loadout/ammo.js'
 import { flare } from '../pickups/flare.js'
@@ -13,8 +13,7 @@ const V = T.Vector3
 const mint = '#74ffdc',
   gold = '#ffcb42',
   ink = '#091220'
-export const station = new V(-1.24, 0, 4.3)
-export const counterWall = [station.x, station.z, 0.735, 0.44, 0.34, 1.29, 0, 'counter']
+export const station = new V(counterWall[0], 0, counterWall[1])
 
 export async function lot({ scene, g, run, player, actors, survivor, counter, cam, ally, hud, notify, shield, signs, nav }) {
   counter.position.copy(station)

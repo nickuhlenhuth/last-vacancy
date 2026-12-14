@@ -149,7 +149,10 @@ export function squad(options) {
     for (let i=0; i<3; i++) hero.reserve[i] = s.grants[i] - me.spent[i]
     // A throw still winding up has reserved a charge locally.
     if (!g.toss) hero.stock[4] = s.grants[3] - me.spent[4]
-    if (!hero.hp) me.body.fromArray(s.pose[0])
+    if (!hero.hp) {
+      me.body.fromArray(s.pose[0])
+      if (!s.pose[8]) hero.traversal = null
+    }
   }
   function snapshot() {
     return { ...map.frame(), players:members.map(status), elapsed:g.elapsed, exchange:run.dialogue.cue }

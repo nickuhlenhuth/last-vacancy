@@ -21,7 +21,8 @@ For two or three human players, choose **Online co-op** and follow the [room and
 | Enter or Space in the book | Open, choose Survival, then confirm the selected character |
 | 1, 2 or 3 in selection | Choose Nick, Zack or Max. The left and right arrows cycle through the roster. |
 | WASD and mouse | Move and look. Drag or use arrow keys if mouse capture is unavailable. |
-| Shift, C, Space | Sprint forward, toggle crouch, jump |
+| Shift, C | Sprint forward, toggle crouch |
+| Space or Jump | Jump in the open, [climb onto a car or bed, or vault over a railing or the counter](skyway.md#climbing-and-vaulting) |
 | Click or Enter, right click or Q, R | Attack, aim, reload |
 | Hold E or the Revive button | Help a nearby downed partner for 2 seconds |
 | V or middle click | Shove nearby infected back |

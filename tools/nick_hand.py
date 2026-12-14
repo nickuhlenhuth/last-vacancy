@@ -7,8 +7,9 @@ from mathutils import Matrix as M, Vector as V, Quaternion as Q
 from mathutils.bvhtree import BVHTree
 
 models = Path(__file__).resolve().parents[1] / 'pulp/models'
-paired = '--rifle' in sys.argv
-dest = models / ('nick-v2-arms' if paired else 'nick-v2-hand')
+wide = '--shotgun' in sys.argv
+paired = wide or '--rifle' in sys.argv
+dest = models / ('nick-v2-wide' if wide else 'nick-v2-arms' if paired else 'nick-v2-hand')
 if '--replace' not in sys.argv and any(dest.with_suffix(e).exists() for e in ('.blend','.glb')):
     raise FileExistsError('Save any hand edits before using --replace')
 bpy.ops.wm.open_mainfile(filepath=str(models / 'nick-v2.blend'))
@@ -128,10 +129,10 @@ gesture('Right', frame((-.17,-1,0),(-1,.17,0)),frame((.17,-.093,-1),(.025,1,0)),
 
 # The second wrist shares the existing SupportRig coordinate frame. Its
 # sleeve leaves the frame towards the same off-camera elbow as the game.
-support = V((-3.5,76,-283))
+support = V((-3.5,58.5,-265) if wide else (-3.5,76,-283))
 if paired:
     gesture('Left',frame((.06,-1,0),(1,.06,0)),frame((1,.335,.055),(.055,-.02,-1)),
-            support+V((15,-19,-8)),(-.78,-.60,.46),{
+            support+V((19 if wide else 15,-19,-8)),(-.78,-.60,.46),{
         'Index':  [(17,17,5), (3,26,1), (-9,22,1)],
         'Middle': [(19,23,0), (2,23,0), (-10,21,1)],
         'Ring':   [(22,21,-3), (5,22,-3), (-11,21,-2)],
@@ -160,7 +161,7 @@ def triangles(obj):
 def proxy():
     original=set(scene.objects)
     bpy.ops.import_scene.gltf(filepath=str(models/('loadout.glb' if paired else 'viewmodel.glb')))
-    ref=scene.objects['Rifle' if paired else 'Sidearm']
+    ref=scene.objects['Shotgun' if wide else 'Rifle' if paired else 'Sidearm']
     ref.parent=None
     ref.matrix_world = M.Translation(local((-3.5,66,-48))) @ M.Scale(.0178,4)
     bpy.context.view_layer.update()
@@ -193,7 +194,7 @@ def relax(art, points, faces):
         points=[p.copy() for p in base]
         for i in active:
             x,y,z=points[i]
-            web=max(0,1-((x+38)/27)**2-((y-65)/24)**2-((z+302)/32)**2)
+            web=max(0,1-((x+38)/27)**2-((y-support.y+11)/24)**2-((z-support.z+19)/32)**2)
             points[i]+=V((4,10,0))*web**2
     for step in range(65):
         shift=delta.copy()
@@ -222,9 +223,9 @@ def relax(art, points, faces):
                 # Keep the support palm on the underside of its contact
                 # patch and preserve the thumb web as the fingers fold.
                 u=p.x+3.5
-                v=p.y-76
+                v=p.y-support.y
                 r=min(1,(step+3)/22)
-                width=24*r
+                width=(28 if wide else 24)*r
                 if v>-2 and abs(u)<width:
                     if v+2<width-abs(u):
                         move.y-=v+2

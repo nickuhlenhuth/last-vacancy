@@ -60,6 +60,8 @@ export function teammates(scene, survivor, player, sources) {
       const helping = p.help != null
       lowered = T.MathUtils.clamp(lowered + dt * (!hero.hp || helping ? 3 : -3), 0, 1)
       model.equipped = !lowered && !hero.traversal
+      const slot = hero.slot
+      attachment.select(slot)
       const clip = lowered || hero.traversal ? 'Idle' : hero.height ? 'Jump' : hero.duck > .5 && !headroom(body) ? 'Creep'
         : distance < dt * .12 ? 'Idle' : hero.sprint > .5 ? 'Run' : 'Walk'
       model.play(clip)
@@ -73,8 +75,6 @@ export function teammates(scene, survivor, player, sources) {
       }
       pose.apply(lowered, helping)
       if (!lowered) crossing.apply(hero.traversal)
-      const slot = hero.slot
-      props.forEach((prop,i) => prop.visible = i === slot)
       flash.visible = model.equipped && p.flash > 0 && slot < 3
       if (model.equipped && slot < 3) {
         attachment.raise(T.MathUtils.clamp(hero.pitch, -.86, .86), p.flash)

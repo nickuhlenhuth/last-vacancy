@@ -132,7 +132,7 @@ input[type='range'] {
   }
 }
 @media (pointer: coarse) {
-  body:is([data-mode='playing'], [data-mode='frame']) #touchbar {
+  body:is([data-mode='playing'], [data-mode='frame']):not(.clean) #touchbar {
     display: flex;
     position: absolute;
     bottom: max(78px, 15%);
