@@ -17,8 +17,11 @@ if (relay && process.argv.includes('--standalone')) throw new Error('Relay crede
 const fixture = relay && await (await import('./test-relay.mjs')).testRelay()
 const directory = '.test/coop'
 mkdirSync(directory, { recursive:true })
+// Match the public site. Root-relative requests would hit the personal site.
+const mount = '/zombie/'
 const server = createServer((req,res) => {
-  const path = req.url === '/' ? '/index.html' : req.url
+  if (!req.url.startsWith(mount)) return res.writeHead(404).end()
+  const path = '/' + (req.url.slice(mount.length) || 'index.html')
   if (fixture && path === '/api/ice') return fixture.ice(req,res)
   if (!/^\/(assets\/)?[\w.-]+$/.test(path) || !existsSync('dist'+path)) return res.writeHead(404).end()
   res.setHeader('Content-Type', {
@@ -29,7 +32,7 @@ const server = createServer((req,res) => {
   else createReadStream('dist'+path).pipe(res)
 })
 await new Promise(resolve => server.listen(0,'127.0.0.1',resolve))
-const url = 'http://127.0.0.1:' + server.address().port + '/'
+const url = 'http://127.0.0.1:' + server.address().port + mount
 const browser = await chromium.launch({
   channel:existsSync('/Applications/Google Chrome.app') ? 'chrome' : undefined,
   args:['--enable-unsafe-swiftshader', '--disable-features=WebRtcHideLocalIpsWithMdns'],

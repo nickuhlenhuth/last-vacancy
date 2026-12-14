@@ -19,7 +19,7 @@ const reasons = {
 async function servers(pass) {
   // The TURN addresses bundled with PeerJS have been retired.
   if (!pass) return [{ urls:['stun:stun.l.google.com:19302','stun:stun.cloudflare.com:3478'] }]
-  const response = await fetch('/api/ice', {
+  const response = await fetch('./api/ice', {
     method:'POST', redirect:'error', signal:AbortSignal.timeout(7000),
     headers:{ Authorization:'Bearer ' + pass },
   })

@@ -54,7 +54,8 @@ const { outputFiles } = await build({
   target: ['safari16', 'chrome110'],
   ...(web && {
     outdir: 'dist', entryNames: 'assets/[name]-[hash]', assetNames: 'assets/[name]-[hash]',
-    publicPath: '/', minify: true,
+    // Serve the same build at the app root and under /zombie/ on the site.
+    publicPath: './', minify: true,
     // Compress models once at build time. The file hash covers the bytes
     // actually served, and the standalone game retains the original GLBs.
     plugins: [{
@@ -111,7 +112,7 @@ if (web) {
   for (const file of outputFiles) {
     await mkdir(dirname(file.path), { recursive: true })
     await writeFile(file.path, file.contents)
-    const url = '/' + relative('dist', file.path)
+    const url = './' + relative('dist', file.path)
     if (url.endsWith('.js')) game = '<script src="' + url + '"></script>'
     if (url.endsWith('.gz')) preload.push('<link rel="preload" as="fetch" crossorigin href="' + url + '">')
   }

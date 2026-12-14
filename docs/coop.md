@@ -21,6 +21,8 @@ Two or three friends can play Survival on separate internet connections. Use Chr
 
 ## Hosting on Vercel
 
+[Play at realitynick.com/zombie](https://realitynick.com/zombie). The personal site adds the trailing slash and proxies the game, assets and optional relay to the Last Vacancy production deployment. Keep browser requests relative to the page so the same build works at the deployment root and under `/zombie/`.
+
 Run `npm ci`, then `npm run build:web`. The deployable site is in **dist/**. For a local web preview run `python3 -m http.server 8080 --bind 127.0.0.1 --directory dist` and open [localhost](http://127.0.0.1:8080/). Invite links use the current site address. For a local preview share the code with another copy of the game.
 
 For a Git-based Vercel project, [vercel.json](../vercel.json) specifies the build and output directory and caches hashed assets. For a static CLI upload, deploy the built **dist/** folder. This keeps Blender sources and study files out of the upload. See [Vercel's build settings](https://vercel.com/docs/project-configuration/vercel-json#outputdirectory) and [CLI upload limits](https://vercel.com/docs/limits#static-file-uploads). The web build compresses models losslessly and fetches them in parallel. The standalone build uses `npm run build:3d` and embeds all the assets.
