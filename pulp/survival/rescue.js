@@ -44,7 +44,7 @@ export function rescue({ g, run, player, ally, nav, mode, hud, notify, actions }
   function display() {
     if (!state.target) return
     const me = state.target === 'player'
-    const name = run.team ? state.name : names[1-run.role]
+    const name = run.team ? state.name : names[run.partner]
     const seconds = Math.ceil(state.left)
     const hint = me ? (state.near ? name+' is reviving you' : run.team ? 'Waiting for a teammate' : name+' is coming')
       : state.near ? (state.holding ? 'Reviving '+name : 'Stay close to revive') : 'Reach your teammate'
@@ -95,7 +95,7 @@ export function rescue({ g, run, player, ally, nav, mode, hud, notify, actions }
         g.hp = 60
         state.shield = 2
       } else ally.revive()
-      notify(me ? names[1-run.role]+' saved you!' : names[1-run.role]+' is back up!')
+      notify(me ? names[run.partner]+' saved you!' : names[run.partner]+' is back up!')
       play('select')
       hud()
       return
@@ -106,7 +106,7 @@ export function rescue({ g, run, player, ally, nav, mode, hud, notify, actions }
     if (!g.hp) return lose('Rescue time expired')
     bot.dead = true
     reset()
-    notify(names[1-run.role]+' died  /  You’re alone')
+    notify(names[run.partner]+' died  /  You’re alone')
     hud()
   }
   reset()

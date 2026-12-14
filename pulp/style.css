@@ -333,7 +333,7 @@ body[data-mode='ready'] #tools {
   background: #54838a70;
   flex: 1;
 }
-:is(#nick-card, #zack-card) {
+:is(#nick-card, #zack-card, #max-card) {
   display: flex;
   align-items: center;
   gap: 1.62em;
@@ -344,7 +344,7 @@ body[data-mode='ready'] #tools {
   text-align: left;
   box-shadow: 0.35em 0.38em 0 #020b11;
 }
-:is(#nick-photo, #zack-photo) {
+:is(#nick-photo, #zack-photo, #max-photo) {
   display: block;
   width: 8em;
   height: 7.65em;
@@ -386,7 +386,7 @@ body[data-mode='ready'] #tools {
   width: 1.32em;
   height: 0.83em;
 }
-:is(#nick-card, #zack-card):is(:hover, :focus-visible) {
+:is(#nick-card, #zack-card, #max-card):is(:hover, :focus-visible) {
   background: #153448;
 }
 #game #trigger:hover,
@@ -460,7 +460,7 @@ body[data-mode='ready'] #tools {
     font-size: 3.9em;
     margin-bottom: 0.55em;
   }
-  :is(#nick-card, #zack-card) {
+  :is(#nick-card, #zack-card, #max-card) {
     font-size: 2.19em;
   }
   #game #trigger {

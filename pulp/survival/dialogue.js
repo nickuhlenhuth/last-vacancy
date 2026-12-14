@@ -8,6 +8,16 @@ export const exchanges = {
   break:  [['T18','T20'], ['T17','T19']],
 }
 
+// Max uses Nick's recordings with Zack. Only use takes where neither
+// speaker calls him Nick. Two characters sharing a voice skip the exchange.
+const voiceRole = p => p.choice === 2 ? 0 : p.choice
+const forMax = new Set(['T1','T2','T6','T9','T13','T14','T16','T17','T19','T20'])
+function takes(kind, a, b) {
+  if (!Object.hasOwn(exchanges,kind) || voiceRole(a) === voiceRole(b)) return []
+  const pool = exchanges[kind][voiceRole(a)] ?? []
+  return a.choice === 2 || b.choice === 2 ? pool.filter(id => forMax.has(id)) : pool
+}
+
 export function dialogue({ g, run, player, actors, nav, voice, names }) {
   const counts = {}
   let opener = 1
@@ -17,7 +27,7 @@ export function dialogue({ g, run, player, actors, nav, voice, names }) {
   function reset() {
     solo = [
       { id:0, choice:run.role, hero:g, body:player },
-      { id:1, choice:1-run.role, hero:run.ally, body:run.ally.body, get dead() { return this.hero.dead } },
+      { id:1, choice:run.partner, hero:run.ally, body:run.ally.body, get dead() { return this.hero.dead } },
     ]
     previous = new WeakMap()
     longShot = null
@@ -32,7 +42,7 @@ export function dialogue({ g, run, player, actors, nav, voice, names }) {
   function partner(p) {
     let best, distance = Infinity
     for (const other of members()) {
-      if (other.choice === p.choice || !alive(other)) continue
+      if (voiceRole(other) === voiceRole(p) || !alive(other)) continue
       const d = p.body.distanceToSquared(other.body)
       if (d < distance) { best = other; distance = d }
     }
@@ -51,8 +61,7 @@ export function dialogue({ g, run, player, actors, nav, voice, names }) {
   function play({ kind, id, first, second }) {
     const a = members().find(p => p.id === first)
     const b = members().find(p => p.id === second)
-    if (!a || !b || a.choice === b.choice || !Object.hasOwn(exchanges,kind) ||
-        !exchanges[kind][a.choice]?.includes(id)) return
+    if (!a || !b || !takes(kind,a,b).includes(id)) return
     const valid = () => g.mode === 'playing' && members().includes(a) && members().includes(b) &&
       !a.dead && alive(b) && (kind === 'down' ? !a.hero.hp : alive(a)) &&
       (kind !== 'break' || run.phase === 'break')
@@ -66,7 +75,8 @@ export function dialogue({ g, run, player, actors, nav, voice, names }) {
     play(packet)
   }
   function start(kind, a, b) {
-    const pool = exchanges[kind][a.choice]
+    const pool = takes(kind,a,b)
+    if (!pool.length) return
     const key = kind + a.choice
     const index = counts[key] ?? 0
     counts[key] = index + 1
@@ -138,7 +148,7 @@ export function dialogue({ g, run, player, actors, nav, voice, names }) {
       if (witness && witness.body.distanceTo(impressive.body) <= 12 &&
           nav.clear(witness.body,impressive.body,1.2)) start('praise',witness,impressive)
     } else if (waveClear) {
-      const first = group.find(p => p.choice === opener && alive(p))
+      const first = group.find(p => voiceRole(p) === opener && alive(p))
       const other = first && partner(first)
       if (other) {
         start('break',first,other)

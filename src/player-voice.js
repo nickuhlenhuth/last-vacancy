@@ -1,7 +1,12 @@
 import { say, stopLine } from './audio.js'
 import { banter } from './banter.js'
 
-const clip = (name, id) => name === 'Zack' ? 'zack/' + id : id
+// Max shares Nick's recordings. Substitute reactions that omit Nick's name.
+const maxLines = { A4: 'A3', B12: 'H2' }
+function clip(name, id) {
+  if (name === 'Zack') return 'zack/' + id
+  return name === 'Max' ? maxLines[id] ?? id : id
+}
 
 export function playerVoice(toggle) {
   const key = 'last-vacancy-player-voice'
@@ -10,7 +15,7 @@ export function playerVoice(toggle) {
   try { enabled = localStorage.getItem(key) !== 'off' } catch {}
   let speaker = 'Nick', conversation, remaining = 0
   function speak(name, id, spatial) {
-    const duration = say(clip(name, id), spatial)
+    const duration = say(clip(name, id), spatial, name === 'Max' ? .94 : 1)
     if (duration) remaining = duration + .12
     return duration
   }

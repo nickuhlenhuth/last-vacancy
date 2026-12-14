@@ -404,7 +404,7 @@ function dialogue(dt) {
   voice.tick(dt, { running: g.sprint > 0.5, inView, count, safe, cleared: g.finish > 0 })
   if (run?.team) {
     for (const p of run.team.others) hearTeammate(p.hero, p.body, p.choice)
-  } else if (run) hearTeammate(run.ally, run.ally.body, 1 - run.role)
+  } else if (run) hearTeammate(run.ally, run.ally.body, run.partner)
 }
 function tick(dt) {
   if (g.mode === 'frame') {
@@ -581,7 +581,7 @@ function events() {
   el('nick-card').onclick = start
   if (run) {
     el('survival').disabled = false
-    el('to-book').hidden = el('zack-card').hidden = el('end-book').hidden = false
+    el('to-book').hidden = el('zack-card').hidden = el('max-card').hidden = el('end-book').hidden = false
     el('to-book').onclick = el('end-book').onclick = () => online.menu()
     el('survival').onclick = () => {
       wake()
@@ -590,7 +590,7 @@ function events() {
     }
     el('nick-card').querySelector('small').textContent = 'Tough · +20 HP'
     el('nick-card').ariaLabel = 'Select Nick, extra health'
-    for (const [choice, id] of ['nick-card', 'zack-card'].entries()) {
+    for (const [choice, id] of names.map(name => name.toLowerCase()+'-card').entries()) {
       el(id).onclick = () => {
         play('select')
         online.choose(choice)
@@ -781,9 +781,9 @@ function events() {
       }
       if (g.mode === 'ready') {
         if (k==='Escape') return mode('book')
-        if (/^Digit[12]$/.test(k)) return online.choose(Number(k[5]) - 1)
+        if (/^Digit[123]$/.test(k)) return online.choose(Number(k[5]) - 1)
         if (k === 'ArrowLeft' || k === 'ArrowRight')
-          return online.choose(1 - run.choice)
+          return online.choose((run.choice + names.length + (k === 'ArrowLeft' ? -1 : 1)) % names.length)
       }
       if (g.mode==='playing' && k==='KeyE') {
         e.preventDefault()

@@ -16,7 +16,7 @@ const V = T.Vector3
 const Q = T.Quaternion
 
 export async function partner(scene, print, player, actors, nav, actions, rigs) {
-  // Nick and Zack share the bind pose, joint order and clips. Keep one
+  // The survivors share the bind pose, joint order and clips. Keep one
   // independent set of bones for the partner and swap skins at check-in.
   const skins = rigs.map(rig => rig.asset.getObjectByProperty('isSkinnedMesh', true))
   const asset = clone(rigs[0].asset)
@@ -27,7 +27,7 @@ export async function partner(scene, print, player, actors, nav, actions, rigs) 
   const pose = kneeling(asset)
   let lowered = 0
   scene.add(asset)
-  // The two body materials are already prepared by survivorBody.
+  // The body materials are already prepared by survivorBody.
   attachment.accessory.traverse((o) => {
     if (o.isMesh)
       o.material.fragmentShader = o.material.fragmentShader.replace(
@@ -121,7 +121,7 @@ export async function partner(scene, print, player, actors, nav, actions, rigs) 
     pose.restore()
     steps.restore()
     lowered = 0
-    const look = skins[1 - role]
+    const look = skins[role]
     skin.geometry = look.geometry
     skin.material = look.material
     skin.name = look.name

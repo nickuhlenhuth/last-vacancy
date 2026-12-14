@@ -3,7 +3,7 @@
 const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
 const randomId = size => Array.from(crypto.getRandomValues(new Uint8Array(size)),
   n => alphabet[n % alphabet.length]).join('')
-const address = code => 'last-vacancy-1-' + code
+const address = code => 'last-vacancy-2-' + code
 export const validCode = code => /^[A-HJ-NP-Z2-9]{8}$/.test(code)
 const reasons = {
   'peer-unavailable': 'Room not found. Check the code and try again.',
@@ -84,7 +84,7 @@ export function connect(code, handlers, pass) {
   function message(id, data) {
     if (!data || typeof data.type !== 'string') return
     if (host) {
-      if (data.type === 'ready' && !room.live && [0,1].includes(data.choice)) {
+      if (data.type === 'ready' && !room.live && [0,1,2].includes(data.choice)) {
         const p = room.roster.find(p => p.id === id)
         p.choice = data.choice
         p.ready = data.ready === true
@@ -134,7 +134,7 @@ export function connect(code, handlers, pass) {
           return
         }
         id = links.has(1) ? 2 : 1
-        room.roster.push({ id, choice: id % 2, ready: false })
+        room.roster.push({ id, choice: id, ready: false })
         links.set(id, link)
         lobby()
       } else {

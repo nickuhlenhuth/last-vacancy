@@ -144,9 +144,19 @@ export async function playerModel(hand, study = false) {
       const preview = g.run?.avatar?.preview(scene) ?? model
       asset.visible = preview === model
       const mobile = g.w < g.h * 0.89
-      const x = mobile ? 0.51 : 0.701,
-        y = mobile ? (document.body.classList.contains('in-room') ? 0.45 : 0.383) : 0.485
-      const screenH = mobile ? Math.min(0.512, (g.w / g.h) * 1.29) : 0.855
+      const x = mobile ? 0.51 : 0.701
+      let y = mobile ? 0.383 : 0.485
+      let screenH = mobile ? Math.min(0.512, (g.w / g.h) * 1.29) : 0.855
+      if (mobile && g.run) {
+        // Reserve the room header and three cards, including the rotation hint.
+        // The check-in type scales with min(1vw, .56vh).
+        const room = document.body.classList.contains('in-room')
+        const unit = Math.min(g.w / g.h, .56) / 100
+        const top = room ? .135 + 70 / g.h : .065 + 30 / g.h
+        const bottom = 1 - unit * (room ? 63 : 71)
+        y = (top + bottom) / 2
+        screenH = Math.min(screenH, bottom - top)
+      }
       preview.asset.rotation.y = 0.48 + angle + 0.033 * Math.sin(t * 0.89)
       preview.update(dt)
       camera.aspect = ratio.value = g.w / g.h

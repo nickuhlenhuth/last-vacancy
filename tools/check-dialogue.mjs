@@ -3,7 +3,7 @@ import { Vector3 } from 'three'
 import { dialogue, exchanges } from '../pulp/survival/dialogue.js'
 import { readVoice } from './audio-bank.mjs'
 
-const names = ['Nick', 'Zack']
+const names = ['Nick', 'Zack', 'Max']
 const { lines } = await readVoice()
 const team = Object.keys(lines).filter(id => lines[id].category === 'team')
 const reached = new Set()
@@ -12,7 +12,7 @@ function trial(role = 0) {
   const g = { ...hero(), clock:0, mode:'playing', yaw:0 }
   const player = new Vector3()
   const ally = { ...hero(), body:new Vector3(2,0,0) }
-  const run = { role, phase:'horde', ally }
+  const run = { role, partner:role === 1 ? 0 : 1, phase:'horde', ally }
   const nav = { clear:() => true }
   const actors = [-1,0,1].map(z => ({ hp:1, body:new Vector3(-2,0,z), delay:1 }))
   const calls = []
@@ -144,6 +144,27 @@ for (const role of [0,1]) {
   director.receive({ ...packet, seq:3, id:'H1' })
   director.receive({ ...packet, seq:4, second:5 })
   assert.equal(calls.length,2)
+}
+{
+  const { g, ally, run, step, calls, director } = trial(2)
+  g.hp = 0
+  step()
+  assert.equal(calls.at(-1).first,'Max')
+  assert.equal(calls.at(-1).id,'T9')
+  g.hp = 60
+  step()
+  assert.equal(calls.at(-1).id,'T13')
+  ally.hp = 0
+  step()
+  assert.equal(calls.length,2, 'Zack has no downed take without Nick’s name')
+  ally.hp = 60
+  step()
+  assert.equal(calls.at(-1).id,'T16')
+  run.phase = 'break'
+  step(24)
+  assert.equal(calls.at(-1).id,'T17')
+  director.receive({ seq:100, kind:'praise', id:'T3', first:1, second:0 })
+  assert.equal(calls.length,4, 'Reject a teammate cue that calls Max Nick')
 }
 assert.deepEqual(reached,new Set(team))
 console.log('Verified all', reached.size, 'exchanges, roles, timing, rescue priority and co-op cue validation.')

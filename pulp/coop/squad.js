@@ -1,6 +1,6 @@
 import * as T from 'three'
 import { play, playShot } from '../../src/audio.js'
-import { el, names } from '../survival/book.js'
+import { el, names, survivors } from '../survival/book.js'
 import { station } from '../survival/lot.js'
 import { catalog } from '../survival/store.js'
 import { pushBack, shove } from '../movement.js'
@@ -18,11 +18,11 @@ export function squad(options) {
     const body = local ? player : new T.Vector3()
     body.set([0, -2.75, .64][id], 0, [6.9, 3.55, 3.55][id])
     nav.constrain(body)
-    const maxHp = choice === 1 ? 100 : 120
+    const { maxHp, quick } = survivors[choice]
     const hero = local ? g : { hp:maxHp, kills:0, criticals:0, slot:g.slot, yaw:0, pitch:g.pitch,
       height:0, lift:0, sprint:0, duck:0, shove:0, mode:'playing',
       stock:[...g.stock], reserve:[...g.reserve] }
-    const bag = local ? run : { maxHp, cash:0, quick:false, armor:false, magnet:false,
+    const bag = local ? run : { maxHp, cash:0, quick, armor:false, magnet:false,
       barrier:0, power:0, owned:[...run.owned] }
     return { id, name:'P'+(id+1)+' '+names[choice], choice, body, hero, bag, flash:0,
       dead:false, down:0, progress:0, help:null, shield:0, spent:[0,0,0,0,0] }

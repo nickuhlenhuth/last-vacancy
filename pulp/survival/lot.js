@@ -208,7 +208,7 @@ export async function lot({ scene, g, run, player, actors, survivor, counter, ca
         bills += value
         scene.remove(d.sprite)
         drops.splice(i, 1)
-        notify((mine ? 'You' : names[1 - run.role]) + ' picked up  /  +$' + bills + (bot.dead ? '' : ' each'))
+        notify((mine ? 'You' : names[run.partner]) + ' picked up  /  +$' + bills + (bot.dead ? '' : ' each'))
         play('coin')
       }
     }
@@ -376,7 +376,7 @@ export async function lot({ scene, g, run, player, actors, survivor, counter, ca
     } else if (!bot.dead && bot.body.distanceTo(player) > .8 && !run.rescue.near) {
       const status = bot.hp ? 'AI' : 'DOWN · ' + Math.ceil(run.rescue.left) + 's'
       tag(bot.body, bot.body.y + (bot.hp ? 1.94 : 1.3),
-        names[1-run.role].toUpperCase() + '  /  ' + status,
+        names[run.partner].toUpperCase() + '  /  ' + status,
         bot.hp ? mint : '#ff7451', !bot.hp)
     }
     if (!run.rescue.target && (run.phase === 'break' || run.near))

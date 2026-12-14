@@ -8,7 +8,7 @@ float pen(float d, float width, float aa) {
 float cuffOffset(vec3 p) {
   return p.z+.25-.38*p.y-.173*p.x;
 }
-vec3 racingSleeve(vec3 col,vec3 p) {
+vec3 jacketSleeve(vec3 col,vec3 p) {
   float cuff=cuffOffset(p);
   float aa=max(.16,.5*fwidth(cuff));
   // Keep the painted folds and stitches. Fit Zack's jacket colors from
@@ -18,6 +18,13 @@ vec3 racingSleeve(vec3 col,vec3 p) {
   vec3 trim=vec3(.035,.079,.14);
   trim=mix(trim,vec3(.99,.90,.71),pen(cuff-14.,2.4,aa));
   trim=mix(trim,vec3(1.,.28,.085),pen(cuff-24.,4.,aa));
+  if(maxSleeves) {
+    // Cream sleeve with the letter jacket's red and ivory knit and gold piping.
+    fabric=vec3(1.,.845,.62)*clamp(.065+1.95*k,0.,1.17);
+    trim=mix(vec3(.043,.053,.09),vec3(.86,.073,.092),pen(cuff-19.,8.,aa));
+    trim=mix(trim,vec3(1.,.845,.62),pen(cuff-19.,4.,aa));
+    trim=mix(trim,vec3(1.,.54,.07),pen(cuff-32.,1.4,aa));
+  }
   trim*=clamp(.27+1.7*k,0.,1.1);
   vec3 jacket=mix(trim,fabric,smoothstep(39.-aa,39.+aa,cuff));
   return mix(col,jacket,smoothstep(-2.-aa,-2.+aa,cuff));
@@ -81,7 +88,7 @@ vec3 leatherAndSkin(vec3 col,vec3 p,vec3 n,vec3 v,float light, bool finger) {
     leather*=1.-.38*pen(cuff-1.,.68,aa);
     leather+=vec3(.14,.09,.057)*pow(rim,2.)*light;
     // Fade the close-up grain before the wrist detail ends at 158 mm.
-    if(zackSleeves) fade*=1.-smoothstep(98.,158.,length(p));
+    if(zackSleeves || maxSleeves) fade*=1.-smoothstep(98.,158.,length(p));
     col=mix(col,leather,cloth*fade);
   }
   if(cloth<1.) {

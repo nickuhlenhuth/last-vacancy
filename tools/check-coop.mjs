@@ -129,6 +129,7 @@ try {
   const c = await open('third',true)
   await join(c,code)
   await wait(host,()=>document.querySelectorAll('#party .ready').length === 3)
+  assert.match(await host.textContent('#party'), /P3 · Max/)
   await snap(host,'lobby')
   await snap(c,'mobile-lobby')
   const extra = await open('extra',false,'#join-'+code)
@@ -169,7 +170,11 @@ try {
     initial.push(s)
     assert.equal(s.slot,0)
     assert.equal(s.live.length,4)
-    assert.equal(s.hp,i===1 ? 100 : 120)
+    assert.equal(s.hp,i===0 ? 120 : 100)
+    assert.equal(s.quick,i===2)
+    assert.equal(await page.evaluate(()=>inspectLot().survivor.name), ['Nick','Zack','Max'][i])
+    assert.deepEqual(await page.evaluate(()=>profileLot.run.team.members.map(p=>[p.choice,p.bag.quick])),
+      [[0,false],[1,false],[2,true]])
     assert.equal(s.left,6)
   }
   console.log('All three started with pistols on the same countdown')
@@ -332,7 +337,7 @@ try {
   await step(host,.14)
   await wait(b,()=>inspectRun().rescue.near)
   await wait(c,()=>inspectRun().rescue.target==='player')
-  // Both Nicks fell. The host should pick one exchange with the living
+  // Nick and Max fell. The host should pick one exchange with the living
   // Zack and the repeated world frames should play it once on each device.
   for (const page of [b,c]) await step(page,2.6)
   for (const page of [b,c]) assert.deepEqual((await exchanges(page)).slice(-2), ['T9','zack/T9'])
@@ -381,6 +386,9 @@ try {
   await key(c,'Escape')
   await mode(c,'book')
   await wait(host,()=>document.querySelector('#party').innerText.includes('VACANT'))
+  // A guest can switch to Max in a different seat for the next run.
+  await key(b,'3')
+  await wait(host,()=>document.querySelector('#party').textContent.includes('P2 · Max'))
   await key(b,'Enter')
   await wait(host,()=>!document.querySelector('#trigger').disabled)
   await key(host,'Enter')
@@ -396,6 +404,8 @@ try {
   await wait(b,()=>inspectRun().wave===1)
   assert.equal((await state(b)).cash,0)
   assert.equal((await state(b)).hp,100)
+  assert.equal((await state(b)).quick,true)
+  assert.equal(await b.evaluate(()=>inspectLot().survivor.name),'Max')
   await key(host,'p')
   await step(host,.4)
   await wait(b,()=>profileLot.actors[0].delay < .3)

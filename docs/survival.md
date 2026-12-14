@@ -8,7 +8,7 @@ For two or three human players, choose **Online co-op** and follow the [room and
 
 ## First night at the motel
 
-1. Open the cover. Choose **Survival** and select a survivor. [Nick](art/nick-v2-selection.jpg) starts with 120 HP. [Zack](art/zack-selection.jpg) starts with 100 HP and moves 15% faster. The other survivor joins you as your AI partner.
+1. Open the cover. Choose **Survival** and select a survivor. [Nick](art/nick-v2-selection.jpg) starts with 120 HP. [Zack](art/zack-selection.jpg) starts with 100 HP and moves 15% faster. [Max](art/max-selection.jpg) starts with 100 HP and Quick Hands, which increases reload speed by 50%. In solo play, Zack joins Nick or Max. Nick joins Zack.
 2. Choose **Enter the lot**. You start with a pistol equipped and a knife in slot **4**. You can move immediately. The countdown above the courtyard gives you **5 seconds** before wave one arrives and the turquoise register opens for purchases.
 3. Each infected has a **1 in 3 chance** to drop a [mint cash bundle](pickups.md). Walk over it to collect it. **Both survivors earn $15 for each pickup**, whoever reaches it first. Each has a separate wallet. Cash stays put after a body disappears. The oldest unclaimed bills expire if more than 48 are loose.
 4. The [yellow number at the top](art/survival-wave.jpg) shows the current wave. After the last kill, it stays on the wave you cleared while a separate timer counts down **15 seconds**. Find gear behind cars, near reception and along the outer walks. A red case restores up to 40 HP. A yellow power pack doubles damage for 15 seconds. Return to the counter for gear or upgrades. The shop pauses combat and the countdown.
@@ -19,7 +19,7 @@ For two or three human players, choose **Online co-op** and follow the [room and
 | Input | Action |
 | --- | --- |
 | Enter or Space in the book | Open, choose Survival, then confirm the selected character |
-| 1 or 2 in selection | Choose Nick or Zack. The left and right arrows switch between them. |
+| 1, 2 or 3 in selection | Choose Nick, Zack or Max. The left and right arrows cycle through the roster. |
 | WASD and mouse | Move and look. Drag or use arrow keys if mouse capture is unavailable. |
 | Shift, C, Space | Sprint forward, toggle crouch, jump |
 | Click or Enter, right click or Q, R | Attack, aim, reload |

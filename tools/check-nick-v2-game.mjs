@@ -34,6 +34,7 @@ try {
       })
       await pick('#interact')
       await mode('store')
+      if (name === 'Max') assert.match(await page.textContent('#items'), /Quick hands.*Owned/i)
       await pick('#items button:nth-child(2)')
       await pick('#leave')
       await mode('playing')
@@ -51,14 +52,14 @@ try {
         for (let i = 0; i < pixels.length; i += 4) sum += pixels[i+2] - pixels[i]
         return sum / (24 * 24)
       })
-      await snap(name === 'Nick' ? 'live' : 'zack-live')
+      await snap(name === 'Nick' ? 'live' : name.toLowerCase()+'-live')
       assert(name === 'Zack' ? blueMinusRed > 20 : blueMinusRed < -10,
         name + ' first-person sleeve has the wrong color, blue minus red = ' + blueMinusRed)
     }
     const checkPartner = async () => {
       assert(await page.evaluate(() => {
-        const { avatar, rigs, role } = profileLot.run
-        const other = rigs[1-role].asset.getObjectByProperty('isSkinnedMesh',true)
+        const { avatar, rigs, partner: index } = profileLot.run
+        const other = rigs[index].asset.getObjectByProperty('isSkinnedMesh',true)
         const world = avatar.model.asset.parent
         const partner = world.getObjectByProperty('geometry',other.geometry)
         return partner && partner !== other && partner.material === other.material
@@ -78,9 +79,10 @@ try {
       const zack = name === 'Zack'
       const data = await state()
       assert.equal(data.survivor.name, name)
-      assert.equal(data.mesh, zack ? 'Zack' : 'Nick-v2')
+      assert.equal(data.mesh, name === 'Nick' ? 'Nick-v2' : name)
       assert.equal(data.survivor.triangles, 94000)
-      assert.equal(data.maxHp, zack ? 100 : 120)
+      assert.equal(data.maxHp, name === 'Nick' ? 120 : 100)
+      assert.equal(data.quick, name === 'Max')
       assert.equal(data.pace, zack ? 1.15 : 1)
       assert.equal(await page.locator(id+'-card').getAttribute('aria-pressed'),'true')
       assert.equal(await page.locator('#team-name').textContent(), name)
@@ -89,7 +91,7 @@ try {
         const image = selector => getComputedStyle(document.querySelector(selector)).backgroundImage
         const face = image(id+'-photo')
         return face.includes('data:image/png') && face === image('#portrait') && face === image('#team-photo')
-          && image('#nick-photo') !== image('#zack-photo')
+          && new Set(['#nick-photo','#zack-photo','#max-photo'].map(image)).size === 3
       },id))
     }
     await page.goto(pathToFileURL('Last Vacancy 3D.html').href+'#survival-qa')
@@ -97,7 +99,7 @@ try {
     await pick('#front-cover')
     await pick('#survival')
     await mode('ready')
-    assert.equal(await page.locator('.check-in .roster-name').count(),2)
+    assert.equal(await page.locator('.check-in .roster-name').count(),3)
     await checkSelection('Nick')
     await pick('#zack-card')
     await checkSelection('Zack')
@@ -122,8 +124,13 @@ try {
       await key('ArrowLeft')
       await checkSelection('Nick')
       await key('2')
-      await key('3')
       await checkSelection('Zack')
+      await key('3')
+      await checkSelection('Max')
+      await key('ArrowRight')
+      await checkSelection('Nick')
+      await key('ArrowLeft')
+      await checkSelection('Max')
       assert.equal(await page.getAttribute('#colors [aria-pressed=true]', 'data-color'), '1')
       await key('1')
       await checkSelection('Nick')
@@ -203,12 +210,27 @@ try {
       await pick('#pause')
       await mode('paused')
       await pick('#freeze')
+    } else await key('t')
+    await mode('ready')
+    await pick('#max-card')
+    await checkSelection('Max')
+    await snap('max')
+    await pick('#trigger')
+    await mode('playing')
+    await checkPartner()
+    assert.equal((await state()).layer,4)
+    assert.equal((await state()).quick,true)
+    await checkSleeve('Max')
+    if (phone) {
+      await pick('#pause')
+      await mode('paused')
+      await pick('#freeze')
       await mode('ready')
       await pick('#to-book')
       await mode('book')
     }
     assert.deepEqual(errors,[])
-    console.log('Nick and Zack passed',phone?'touch':'desktop')
+    console.log('Nick, Zack and Max passed',phone?'touch':'desktop')
     await page.close()
   }
 } finally {

@@ -14,7 +14,9 @@ Nick and Zack trade lines in 3D Survival, with an AI partner or with friends. Se
 
 Ordinary conversations have a 22-second cooldown. Calls about a crowd can interrupt them and have a 14-second cooldown after any emergency or rescue. A new down or revival takes priority. Switching off **Player voice** or pausing cancels pending replies.
 
-In co-op, the host selects one Nick and one Zack. Each device plays its own local clips with teammates positioned in stereo. Two survivors playing the same character keep their individual reactions. There’s no exchange between them.
+In co-op, the host pairs Zack with Nick or Max for each conversation. Each device plays its own local clips with teammates positioned in stereo. Two survivors playing the same character keep their individual reactions. There’s no exchange between them.
+
+[Max](max.md) reuses Nick’s voice at 94% playback speed. He and Zack can use T1, T2, T6, T9, T13, T14, T16, T17, T19 and T20. These exchanges never call Max by Nick’s name. Max also substitutes A3 for A4 and H2 for B12 in solo reactions. Nick and Max skip paired conversations because they share a voice.
 
 ## Recordings
 

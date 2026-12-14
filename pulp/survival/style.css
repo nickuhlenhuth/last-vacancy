@@ -369,10 +369,10 @@ body.survival[data-mode='book'] #tools {
 .survival #game .check-in h1 {
   font-size: 6.55em;
 }
-#zack-card {
-  margin-top: 0.85em;
+#zack-card, #max-card {
+  margin-top: .64em;
 }
-.survival :is(#nick-photo, #zack-photo, #portrait, #team-photo) {
+.survival :is(#nick-photo, #zack-photo, #max-photo, #portrait, #team-photo) {
   background-color: #194453;
   background-image: var(--nickFace);
   background-size: cover;
@@ -382,10 +382,14 @@ body.survival[data-mode='book'] #tools {
 .survival.zack :is(#portrait, #team-photo) {
   background-image: var(--zackFace);
 }
-.survival :is(#zack-card, #nick-card) {
-  font-size: .89em;
+.survival #max-photo,
+.survival.max :is(#portrait, #team-photo) {
+  background-image: var(--maxFace);
 }
-.survival :is(#zack-card, #nick-card)[aria-pressed='false'] {
+.survival :is(#zack-card, #nick-card, #max-card) {
+  font-size: .8em;
+}
+.survival :is(#zack-card, #nick-card, #max-card)[aria-pressed='false'] {
   border-color: #42626e;
 }
 .survival [aria-pressed='false'] .selected-mark {
@@ -404,7 +408,7 @@ body.survival[data-mode='book'] #tools {
   .survival #game .check-in h1 {
     display: none;
   }
-  .survival :is(#zack-card, #nick-card) {
+  .survival :is(#zack-card, #nick-card, #max-card) {
     font-size: 1.4em;
   }
   .survival .roster-name {
@@ -419,7 +423,7 @@ body.survival[data-mode='book'] #tools {
     font-size: 4em;
   }
   .survival .turn-hint {
-    bottom: 31%;
+    bottom: min(65vw, 36.4vh);
   }
 }
 

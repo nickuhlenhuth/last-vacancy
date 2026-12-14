@@ -205,7 +205,7 @@ float lineAt(float t,float w){
   return (1.-smoothstep(w-aa,w+aa,abs(fract(t)-.5)))*(1.-smoothstep(.29,.62,aa));
 }
 #ifdef PAINTED_SURVIVOR
-  uniform bool zackSleeves;
+  uniform bool zackSleeves, maxSleeves;
   ${skinShader}
 #endif
 float halftone(float light){
@@ -412,7 +412,7 @@ void main(){
       c+=wear*relief.y*(.04+.14*l)*mix(pigment,paper,.55);
     #else
       if(length(handPoint)<158.) c=leatherAndSkin(c,handPoint,n,v,l,st.y<1./9.);
-      if(zackSleeves) c=racingSleeve(c,handPoint);
+      if(zackSleeves || maxSleeves) c=jacketSleeve(c,handPoint);
     #endif
   #endif
   c+=flash*vec3(1.,.54,.135)*(.17+.55*coldEnd)*(.22+ao);
@@ -423,6 +423,7 @@ void main(){
 export function createPrint(settings) {
   const uniforms = {
     zackSleeves: { value: false },
+    maxSleeves: { value: false },
     flareCenter: { value: new T.Vector2() },
     flash: { value: 0 },
     tile: { value: paperTile(2048) },

@@ -69,14 +69,17 @@ export async function survival(options) {
     options.voice.select(names[role])
     // The main arm, support hand and throwing hand share this print setting.
     survivor.print.uniforms.zackSleeves.value = role === 1
-    run.maxHp = role ? 100 : 120
-    run.pace = role ? 1.15 : 1
-    g.hp = run.maxHp
-    ally.reset(role)
+    survivor.print.uniforms.maxSleeves.value = role === 2
+    const { maxHp, pace, quick, partner } = survivors[role]
+    Object.assign(run, { maxHp, pace, quick, partner })
+    g.hp = maxHp
+    ally.reset(partner)
     run.dialogue.reset()
-    document.body.classList.toggle('zack', !!role)
-    el('nick-card').ariaPressed = String(role === 0)
-    el('zack-card').ariaPressed = String(!!role)
+    for (const [i, name] of names.entries()) {
+      const id = name.toLowerCase()
+      document.body.classList.toggle(id, i === role)
+      el(id+'-card').ariaPressed = String(i === role)
+    }
     label('team-name', names[role])
     el('team-name').previousElementSibling.textContent = 'Survivor 0' + (role + 1) + ' · You'
     hud()
@@ -97,7 +100,6 @@ export async function survival(options) {
       cash: 0,
       collected: 0,
       armor: false,
-      quick: false,
       magnet: false,
       power: 0,
       barrier: 0,
@@ -151,7 +153,7 @@ export async function survival(options) {
     if (run.team) run.team.display()
     else label(
       'partner',
-      names[1 - run.role] +
+      names[run.partner] +
         ' · AI   /   ' +
         (ally.state.dead ? 'Dead' : !ally.state.hp ? 'Down · '+Math.ceil(aid.left)+'s' :
           (aid.target === 'player' ? (aid.near ? 'Reviving you' : 'On the way') : ally.state.hp+' HP')) +

@@ -6,11 +6,16 @@ import twoSeats from '../art/brothers-two-seats.webp'
 import holdTheLine from '../art/brothers-hold-the-line.webp'
 import nickFace from '../art/nick-portrait.png'
 import zackFace from '../art/zack-portrait.png'
-import { nickV2, zack } from '../nick/v2.js'
+import maxFace from '../art/max-portrait.png'
+import { nickV2, zack, max } from '../nick/v2.js'
 import { play, wake } from '../../src/audio.js'
 
 export const el = (id) => document.getElementById(id)
-export const survivors = [nickV2, zack]
+export const survivors = [
+  { ...nickV2, maxHp:120, pace:1, quick:false, partner:1 },
+  { ...zack, maxHp:100, pace:1.15, quick:false, partner:0 },
+  { ...max, maxHp:100, pace:1, quick:true, partner:1 },
+]
 export const names = survivors.map(survivor => survivor.name)
 export const pad = (n) => String(n).padStart(2, '0')
 export const badges = {
@@ -35,7 +40,7 @@ export function save() {
 export function book() {
   const deskView = el('desk')
   document.body.classList.add('survival')
-  const art = { cover, desk, panel, lastBus, twoSeats, holdTheLine, nickFace, zackFace }
+  const art = { cover, desk, panel, lastBus, twoSeats, holdTheLine, nickFace, zackFace, maxFace }
   for (const [key, url] of Object.entries(art))
     document.body.style.setProperty('--' + key, 'url(' + url + ')')
   el('stamps').innerHTML = Object.entries(badges)

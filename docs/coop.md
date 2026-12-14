@@ -6,7 +6,7 @@ Two or three friends can play Survival on separate internet connections. Use Chr
 
 1. Open the book and choose **Online co-op**. One person selects **Host a room**.
 2. On a site, **Copy invite** copies a link. From a local file, **Copy code** copies the eight-character room code. Share it privately. Anyone with the code can request a seat.
-3. Guests follow the invite and select **Join room**, or enter the code under **Online co-op**. Everyone picks Nick or Zack. Duplicates are fine. P1, P2 and P3 identify players even when they look alike.
+3. Guests follow the invite and select **Join room**, or enter the code under **Online co-op**. The three seats default to Nick, Zack and [Max](max.md), in that order. Anyone can pick any survivor. Duplicates are fine. P1, P2 and P3 identify players even when they look alike.
 4. Guests select **Ready up**. The host waits for everyone they want to invite, then selects **Enter the lot**. New players can join again at the next lobby.
 5. Everyone enters with a pistol equipped. The host starts a shared **5-second countdown** automatically. The register opens for purchases when wave one arrives. Click the scene if your browser needs permission to capture the mouse.
 

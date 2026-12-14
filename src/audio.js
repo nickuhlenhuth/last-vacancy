@@ -51,12 +51,13 @@ export function stopLine() {
   effects.gain.setTargetAtTime(1, ctx.currentTime, 0.08)
 }
 
-export function say(id, teammate) {
+export function say(id, teammate, rate = 1) {
   const clip = clips.get(id)?.[0]
   if (!ctx || !clip || muted || suspended || (teammate && voice)) return 0
   stopLine()
   const source = ctx.createBufferSource()
   voice = source
+  source.playbackRate.value = rate
   source.buffer = clip.buffer
   const level = ctx.createGain()
   level.gain.value = clip.gain * 1.28 * (teammate?.gain ?? 1)
@@ -74,7 +75,7 @@ export function say(id, teammate) {
   }
   const delay = 0.13
   source.start(ctx.currentTime + delay, clip.offset)
-  return delay + clip.buffer.duration - clip.offset
+  return delay + (clip.buffer.duration - clip.offset) / rate
 }
 
 // In/out points in the original ElevenLabs recordings, in seconds. Split

@@ -12,7 +12,7 @@ Open [Last Vacancy 3D.html](Last%20Vacancy%203D.html) in Chrome and choose **Onl
 
 ## Play solo Survival
 
-Open **[Last Vacancy 3D.html](Last%20Vacancy%203D.html)** in Chrome with WebGL 2. The game works offline. Open the book, choose **Survival**, then select [Nick](docs/art/nick-v2-selection.jpg) or [Zack](docs/art/zack-selection.jpg) and enter the lot. You start with a pistol equipped. The first wave arrives **5 seconds** after you enter the lot.
+Open **[Last Vacancy 3D.html](Last%20Vacancy%203D.html)** in Chrome with WebGL 2. The game works offline. Open the book, choose **Survival**, then select [Nick](docs/art/nick-v2-selection.jpg), [Zack](docs/art/zack-selection.jpg) or [Max](docs/art/max-selection.jpg) and enter the lot. You start with a pistol equipped. The first wave arrives **5 seconds** after you enter the lot.
 
 Each balcony has two staircases. One leads to the office end and the other to the rear gate end. Watch both directions for infected. Two bridges connect the wings, so you can circle the courtyard upstairs. Look for **mint stars** over eight open rooms and walk inside for gear, shields or double damage. [Watch the climb to room 205](docs/art/skyway.mp4) · [Room guide and map notes](docs/skyway.md)
 
@@ -34,7 +34,7 @@ Press **P** or tap **Pause** and switch **Player voice** off to silence survivor
 
 ## Inspect the survivors
 
-Press **1** for Nick or **2** for Zack and drag to turn the model. In solo play, press **G** to freeze the scene and inspect your survivor, then **G** again to resume. Both use the [Nick-v2 rig](docs/nick.md#nick-v2). Compare their five movement loops in [Nick-v2 Study.html](Nick-v2%20Study.html) and [Zack Study.html](Zack%20Study.html).
+Press **1** for Nick, **2** for Zack or **3** for [Max](docs/max.md) and drag to turn the model. In solo play, press **G** to freeze the scene and inspect your survivor, then **G** again to resume. All three use the [Nick-v2 rig](docs/nick.md#nick-v2). Compare their five movement loops in [Nick-v2 Study.html](Nick-v2%20Study.html), [Zack Study.html](Zack%20Study.html) and [Max Study.html](Max%20Study.html).
 
 Open [Nick Hand Study.html](Nick%20Hand%20Study.html) to compare both first-person arms with Nick-v2’s body rig. Select **Rifle** or **Sidearm**, then toggle **Fit B** to see the effect of the extra pose correction. Watch the [rifle comparison](docs/art/nick-rifle-study.mp4) or [sidearm comparison](docs/art/nick-hand-study.mp4), or read the [hand study notes](docs/nick.md#first-person-hand-comparison).
 
