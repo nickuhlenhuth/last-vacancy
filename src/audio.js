@@ -9,6 +9,7 @@ const levels = {
   'sidearm-load': 0.55, 'scatter-load': 0.67, 'rapid-load': 0.56,
   shoot: 1, hit: 0.82, kill: 1.08, shove: 0.6, ouch: 0.88, reload: 0.5,
   step: 0.18, fall: 0.67, grunt: 0.54, growl: 0.54, thunder: 0.56, win: 0.72, lose: 0.72,
+  'door-open': .88, 'door-close': .95, gate: .92,
 }
 async function loadClips(bank) {
   const decoder = new OfflineAudioContext(1, 1, 44100)
@@ -214,6 +215,63 @@ export function ambience(button) {
   return { tick, thunder }
 }
 
+// Keep the low end of short impacts directional on speakers too. Reduce
+// the level at the far ear without summing the two delayed HRTF channels.
+const active = new Set()
+let view
+function balance({at,left,right}) {
+  if (!view) return
+  const x=at.x-view[12], y=at.y-view[13], z=at.z-view[14]
+  const side=(x*view[0]+y*view[1]+z*view[2])/Math.max(.8,Math.hypot(x,y,z))
+  left.gain.value=1-.46*Math.max(0,side)
+  right.gain.value=1+.46*Math.min(0,side)
+}
+
+// Use the actual view, including spectator mode. A world-space source
+// stays put as the listener turns during a creak or a ringing impact.
+export function listen(cam) {
+  if (!ctx) return
+  cam.updateMatrixWorld()
+  const m = cam.matrixWorld.elements
+  view = m
+  ctx.listener.setPosition(m[12],m[13],m[14])
+  ctx.listener.setOrientation(-m[8],-m[9],-m[10],m[4],m[5],m[6])
+  for (const cue of active) {
+    if (ctx.currentTime>=cue.end) active.delete(cue)
+    else balance(cue)
+  }
+}
+
+export function playArrival(kind, at) {
+  if (!ctx || muted || suspended || !['door-open','door-close','gate','roof'].includes(kind)) return
+  const pan = ctx.createPanner()
+  pan.panningModel = 'HRTF'
+  pan.distanceModel = 'inverse'
+  pan.refDistance = 3
+  pan.rolloffFactor = .46
+  pan.setPosition(at.x, at.y, at.z)
+  const split=ctx.createChannelSplitter(2), merge=ctx.createChannelMerger(2)
+  const left=ctx.createGain(), right=ctx.createGain()
+  pan.connect(split)
+  split.connect(left,0).connect(merge,0,0)
+  split.connect(right,1).connect(merge,0,1)
+  merge.connect(effects)
+  const cue={at,left,right,end:ctx.currentTime+1.3}
+  active.add(cue)
+  balance(cue)
+  const rate = .95 + Math.random() * .09
+  if (kind === 'gate') {
+    // The loose bars rebound a few times as the climber transfers weight.
+    sample('rattle', pan, ctx.currentTime + .073, .71 * rate)
+    const rebound = ctx.createGain()
+    rebound.gain.value = .42
+    rebound.connect(pan)
+    sample('gate', rebound, ctx.currentTime + .29, 1.15 * rate)
+    sample('rattle', rebound, ctx.currentTime + .39, .83 * rate)
+  }
+  startEffect(kind, pan, 0, kind === 'gate' ? rate * .84 : rate)
+}
+
 export function hearPlayer(track) {
   const stream = new MediaStream([track])
   // Chrome needs a media element to pull remote WebRTC samples into Web
@@ -265,7 +323,7 @@ function startEffect(type, stereo, id, rate) {
   // Pair a dry transient with an outdoor tail, and air with the blade's ring.
   if (type === 'scatter') sample('report', stereo, now, 1.07)
   if (type === 'slice') sample('swipe', stereo, now)
-  if (sampled && type !== 'win' && type !== 'mag-seat' && type !== 'brass-fall') return sampled
+  if (sampled && type !== 'gate' && type !== 'win' && type !== 'mag-seat' && type !== 'brass-fall') return sampled
   function env(source, gain, dur, delay, filter, attack = 0.003) {
     const dest = ctx.createGain(),
       at = now + delay
@@ -297,6 +355,35 @@ function startEffect(type, stereo, id, rate) {
     env(o, gain, dur, delay, null, attack)
   }
   switch (type) {
+    case 'roof': {
+      // One heavy impact on both surfaces, with a second heel just behind.
+      const boot = ctx.createGain()
+      boot.gain.value = 3
+      boot.connect(stereo)
+      sample('step',boot,now,.8*rate)
+      tone(128*rate,43,.55,.25)
+      band(186,.93,.28)
+      band(800,.38,.14)
+      tone(92*rate,49,.33,.21,.054)
+      band(350,.52,.23,.058)
+      break
+    }
+    case 'gate':
+      // Low vibration of the frame underneath the sharper metallic clanks.
+      for(const t of [0,.04,.14,.31,.38]) {
+        if (!sampled) band(2600,.42,.15,t)
+        band(364,.52,.27,t,3)
+        band(721,.32,.2,t,7)
+      }
+      break
+    // Fallbacks for browsers where local MP3 decoding is unavailable.
+    case 'door-open':
+    case 'door-close':
+      band(1650,.52,.08)
+      band(430,.54,.14,.037)
+      if (type==='door-close') tone(146,71,.35,.23)
+      else band(770,.31,.32,.09,6,.06)
+      break
     case 'brass-out':
       band(4150,.21,.044,0,1.35,.001)
       tone(3120*rate,3050*rate,.042,.061,.003)

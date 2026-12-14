@@ -9,7 +9,10 @@ function cycle() {
   const actors=[], run={wave:1,team:{members:[]}}, player=new Vector3()
   const nav={constrain() {}}
   const doors=rooms.filter(r=>r.kind===undefined).map(r=>[r.number,()=>{}])
-  const routes=arrivals({actors,player,run,nav,doors})
+  const sent=[],heard=[]
+  run.team.sendArrival=(kind,at)=>sent.push([kind,at.toArray()])
+  const sound=(kind,at)=>heard.push([kind,at.toArray()])
+  const routes=arrivals({actors,player,run,nav,doors,sound})
   routes.begin()
   const first=routes.choose(0)
   const a={hp:1,entry:first,delay:0,body:first.from}
@@ -22,6 +25,8 @@ function cycle() {
   a.hp=0
   routes.update(.7,true)
   assert.deepEqual(routes.frame(),[])
+  assert.deepEqual(heard.map(([kind])=>kind),['door-open','door-close'])
+  assert.deepEqual(heard,sent)
   run.team.members.push({body:first.to})
   const rest=Array.from({length:10},(_,i)=>routes.choose(i+2))
   assert(rest.every(r=>r.to.distanceTo(first.to)>=4.2))
@@ -38,6 +43,7 @@ export async function checkArrivals(page,snap) {
     const {run,actors,player}=profileLot
     player.set(0,0,1)
     run.arrivals.reset()
+    window.sources=[]
     run.wave=wave-1
     run.phase='break'
     run.wait=.01
@@ -126,6 +132,10 @@ export async function checkArrivals(page,snap) {
     assert(angle(closing)>0 && angle(closing)<1)
     assert.equal(closing.live[pack.indexOf(pair[1])].entry,undefined)
     assert.equal(angle(await frame(.47)),0)
+    if(wave===1) {
+      const at=[r.x,r.y+1.05,r.door]
+      assert.deepEqual(await page.evaluate(()=>window.sources),[at,at])
+    }
     if(wave===1) await view('closed')
   }
   const wave=await begin(5,.1)
@@ -133,7 +143,12 @@ export async function checkArrivals(page,snap) {
   assert(g>=0 && r>=0)
   assert(wave[g].from[2]<gate.z && wave[r].from[1]>6)
   const [gx]=wave[g].from, [rx,ry,rz]=wave[r].from
+  const cueCount=pos=>page.evaluate(pos=>window.sources.filter(p=>
+    p.every((v,i)=>Math.abs(v-pos[i])<.001)).length,pos)
+  const top=[gx,gate.top,gate.z]
+  assert.equal(await cueCount(top),0)
   const climb=await frame(1.51)
+  assert.equal(await cueCount(top),1)
   assert.equal(climb.live[g].vault,'vault')
   assert(climb.live[g].p[1]>1 && climb.live[g].p[2]<gate.z)
   await observe('gate-climb',[gx+1.35,1.86,-11.35],[gx,2.12,gate.z])
@@ -146,10 +161,13 @@ export async function checkArrivals(page,snap) {
   },g)
   assert.deepEqual(cash,wave[g].to)
   const drop=await frame(.69)
+  assert.equal(await cueCount(wave[r].to),0)
   assert.equal(drop.live[r].vault,'vault')
   assert(drop.live[r].p[1]>deck)
   await observe('roof-drop',[rx-Math.sign(rx)*8,4.2,rz-2.6],[rx-Math.sign(rx)*3,ry,rz])
   const landed=await frame(1.17)
+  assert.equal(await cueCount(top),1)
+  assert.equal(await cueCount(wave[r].to),1)
   for(const i of [g,r]) {
     assert(!landed.live[i].entry && !landed.live[i].vault)
     assert.equal(landed.live[i].p[1],wave[i].to[1])

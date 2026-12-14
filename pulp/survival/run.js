@@ -1,4 +1,4 @@
-import { play } from '../../src/audio.js'
+import { play, playArrival } from '../../src/audio.js'
 import { badges, record, save, el, names, survivors, pad } from './book.js'
 import { lot, station } from './lot.js'
 import { waves, waveSize } from './waves.js'
@@ -22,7 +22,7 @@ export async function survival(options) {
   const ally = await partner(scene, survivor.print, player, actors, nav, actions, rigs)
   const pickups = await lot({ ...options, run, ally, notify })
   const aid = run.rescue = rescue({ ...options, run, ally, notify })
-  run.arrivals = arrivals({ ...options, run, ally })
+  run.arrivals = arrivals({ ...options, run, ally, sound:playArrival })
   const director = waves({ ...options, run, ally })
   run.dialogue = dialogue({ ...options, run, names })
   const counter = store({ ...options, run })

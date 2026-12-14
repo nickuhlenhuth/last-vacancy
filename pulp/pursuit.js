@@ -20,7 +20,7 @@ export function pursue(a, dt, player, sim, nav, play, harm) {
     if (a.traversal) {
       const error = a.traversal.yaw-root.rotation.y
       root.rotation.y += T.MathUtils.clamp(atan2(sin(error),cos(error)), -dt*10, dt*10)
-      advance(a,body,dt,play)
+      advance(a,body,dt,a.entry?.kind==='roof' ? null : play)
       if (!a.traversal) a.entry=null
       a.walk = max(0,a.walk-dt*5)
       return

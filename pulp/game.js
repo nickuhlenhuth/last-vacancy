@@ -1,5 +1,5 @@
 import * as T from 'three'
-import { ambience, play, wake, volume } from '../src/audio.js'
+import { ambience, play, wake, volume, listen } from '../src/audio.js'
 import { playerVoice } from '../src/player-voice.js'
 import { rain, effects, glow, star, reticle } from '../src/paint.js'
 import { textures, renderer, u } from './render.js'
@@ -475,6 +475,7 @@ function camera() {
     cam.rotation.set(watching.hero.pitch, watching.hero.yaw, 0, 'YXZ')
   }
   if (!free) traversalView(cam,watching?.hero ?? g)
+  if (run) listen(cam)
 }
 function draw() {
   camera()

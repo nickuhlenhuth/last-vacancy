@@ -8,6 +8,14 @@ The eight furnished rooms stay open. The other rooms have a recessed interior, a
 
 The rear gate faces the gap behind the bridge. Roof arrivals vault a low parapet onto either bridge or drop into the gap between the stairs. The gate and roof share the existing animated vault and landing. The gate gets a longer pull-up. The director skips occupied entrances and checks both ends of each route against survivors. It can use another room if a special entrance is blocked. If no route is clear, the wave waits. Collectibles from a fall during an entrance are placed at the reachable exit.
 
+## Directional audio
+
+[Listen in stereo](art/entrances.mp3) to a door opening and shutting on the left, a gate rattling on the right and a landing just left of center. The preview raises the in-game levels by 2 dB.
+
+The door sounds once at the beginning of the swing and once when the latch returns to the frame. The gate rattles at hand contact. The roof thud replaces the ordinary landing step and plays at the actual landing point, including on a bridge. The host sends the cue and its location once over the reliable channel. Each client renders the sound from the active camera, including when spectating. The mix uses Web Audio HRTF spatialization, extra left-right separation and distance attenuation. The gameplay cues follow the main sound and pause controls and remain audible with environmental ambience disabled.
+
+The three variations each of the opening, closing and gate sounds are [ElevenLabs recordings](../public/audio/entrances/). Receipts in the [manifest](../public/audio/manifest.json) total 63 credits. The landing combines the existing boot recordings with two low impacts. All sounds play locally.
+
 ## Model and study
 
 The door uses the proportions and red paint of the old painted facade. The unseen back repeats the raised panels, hardware and kick plate. The origin is on the left hinge. The packed [Blender file](../pulp/models/motel-door.blend) includes the swing. The [runtime mesh](../pulp/models/motel-door.glb) uses the same pivot with the motion driven by the game. Rebuilding archives the prior files under the ignored motel-door-history directory. Preserve hand edits there before replacing the working model.
@@ -26,6 +34,9 @@ npm run test:motel
 npm run test:skyway
 npm run test:survival
 npm run test:coop
+node tools/check-entrance-audio.mjs
 ```
+
+Add `--preview` to the audio check to regenerate the MP3 with FFmpeg. The test measures both channels before and after turning mid-rattle, distance falloff and silence when muted or paused.
 
 The Skyway test checks the mix, occupied entrances, early cancellation, both floors, a shared opening and closing, the player boundary, both vault routes and a reachable reward. It also walks through all eight public rooms and checks pursuit on both flights of each wing. After a 3D build, run `node tools/check-skyway.mjs --movie` with FFmpeg installed to regenerate the preview from the game camera.

@@ -250,6 +250,9 @@ try {
     await step(guest,.6)
     assert.deepEqual(await guest.evaluate(()=>profileLot.run.arrivals.frame()),openedDoors)
   }
+  const doorSounds = async page => (await page.evaluate(()=>window.started))
+    .map(i=>labels[i]).filter(id=>id==='door-open'||id==='door-close')
+  for (const page of all) assert.deepEqual(await doorSounds(page),['door-open'])
   // Use a fixed clear sightline for the guest input and reward checks.
   await host.evaluate(()=>{
     const a=profileLot.actors[1]
@@ -354,6 +357,12 @@ try {
   })
   await step(host,.1)
   for (const page of all) await wait(page,()=>inspectRun().phase==='break' && inspectRun().left===0)
+  await step(host,.7)
+  for (const page of all) {
+    await wait(page,()=>profileLot.run.phase==='break' && profileLot.run.wait<14.5)
+    assert.deepEqual(await doorSounds(page),['door-open','door-close','door-open','door-close'])
+  }
+  console.log('Exactly one opening and closing sound per door on all three devices')
   await teleport(b,[-1,0,6.7])
   await teleport(c,[-2.35,0,6.7])
   await host.evaluate(()=>{

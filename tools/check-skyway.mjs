@@ -56,6 +56,14 @@ const browser = await chromium.launch({
 })
 try {
   const page = await browser.newPage({offline:true, viewport:{width:1440,height:810}})
+  await page.addInitScript(()=>{
+    const place=PannerNode.prototype.setPosition
+    window.sources=[]
+    PannerNode.prototype.setPosition=function (...xyz) {
+      window.sources.push(xyz)
+      return place.apply(this,xyz)
+    }
+  })
   const errors=[]
   page.on('pageerror',e=>{errors.push(e.message); console.error(e)})
   page.on('console',m=>{if(m.type()==='error') errors.push(m.text())})

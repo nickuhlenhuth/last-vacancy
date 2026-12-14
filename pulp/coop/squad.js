@@ -1,5 +1,5 @@
 import * as T from 'three'
-import { play, playShot } from '../../src/audio.js'
+import { play, playShot, playArrival } from '../../src/audio.js'
 import { el, names, survivors } from '../survival/book.js'
 import { station } from '../survival/lot.js'
 import { catalog } from '../survival/store.js'
@@ -33,6 +33,8 @@ export function squad(options) {
   g.yaw = Math.atan2(player.x, player.z + 2)
   const others = members.filter(p => p !== me)
   const team = { host, members, me, others, audio:room.audio, tick, publish, receive, display, attack, hit, impact,
+    // One reliable event per contact, independent of the replaceable movement snapshots.
+    sendArrival: (cue,at) => send({ type:'arrival', cue, at:xyz(at) }),
     target, harm, collect, tell, announce, buy, needs, spent, blast, remove, end,
     dispose:models.hide, push: () => { if (!host) send({ type:'push', pose:pose(me) }) } }
   const aid = rescues({ ...options, team })
@@ -269,6 +271,7 @@ export function squad(options) {
         }
       }
     } else if (type === 'world') apply(data)
+    else if (type === 'arrival' && vector(data.at)) playArrival(data.cue,new T.Vector3().fromArray(data.at))
     else if (type === 'impact') resolve(p,data)
     else if (type === 'end') { apply(data.frame); end() }
     else if (type === 'receipt') {

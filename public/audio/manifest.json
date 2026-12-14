@@ -1326,6 +1326,153 @@
           "credits": 5
         }
       ]
+    },
+    "door-open": {
+      "category": "entrances",
+      "duration_seconds": 0.7,
+      "prompt": "One old wooden motel door opens quickly. Sharp metal latch clicks free immediately, followed by a short gritty squeak of rusty hinges swinging inward. Natural, recognizable real door opening only, no closing sound. Close, isolated dry game Foley. No footsteps, voice, ambience or music.",
+      "assets": [
+        {
+          "variation": 1,
+          "file": "entrances/door-open-01.mp3",
+          "request": {
+            "text": "One old wooden motel door opens quickly. Sharp metal latch clicks free immediately, followed by a short gritty squeak of rusty hinges swinging inward. Natural, recognizable real door opening only, no closing sound. Close, isolated dry game Foley. No footsteps, voice, ambience or music.",
+            "duration_seconds": 0.7,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-14T05:21:02.467Z",
+          "bytes": 12163,
+          "sha256": "5b910a69209ab1c46c055876d798646f14f3ba0eb61636d7df23150cd99e403c",
+          "credits": 7
+        },
+        {
+          "variation": 2,
+          "file": "entrances/door-open-02.mp3",
+          "request": {
+            "text": "One old wooden motel door opens quickly. Sharp metal latch clicks free immediately, followed by a short gritty squeak of rusty hinges swinging inward. Natural, recognizable real door opening only, no closing sound. Close, isolated dry game Foley. No footsteps, voice, ambience or music.",
+            "duration_seconds": 0.7,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-14T05:21:03.841Z",
+          "bytes": 12163,
+          "sha256": "36f8432ea6194f8e4576b03c778bc000056f33aab9305e21914b3374aaa1ad55",
+          "credits": 7
+        },
+        {
+          "variation": 3,
+          "file": "entrances/door-open-03.mp3",
+          "request": {
+            "text": "One old wooden motel door opens quickly. Sharp metal latch clicks free immediately, followed by a short gritty squeak of rusty hinges swinging inward. Natural, recognizable real door opening only, no closing sound. Close, isolated dry game Foley. No footsteps, voice, ambience or music.",
+            "duration_seconds": 0.7,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-14T05:21:05.993Z",
+          "bytes": 12163,
+          "sha256": "93e5182fab5429ca69a97afb8ae7baa406ca2ca3b59890a21bc198d7b5379fd7",
+          "credits": 7
+        }
+      ]
+    },
+    "door-close": {
+      "category": "entrances",
+      "duration_seconds": 0.6,
+      "prompt": "One solid wooden hotel door shuts firmly, the instant hollow wooden THUNK of the door hitting its frame and a crisp little latch clack at the very start. Short natural woody resonance dies away. Dry isolated close Foley. No opening, creak, voices, footsteps or music.",
+      "assets": [
+        {
+          "variation": 1,
+          "file": "entrances/door-close-01.mp3",
+          "request": {
+            "text": "One solid wooden hotel door shuts firmly, the instant hollow wooden THUNK of the door hitting its frame and a crisp little latch clack at the very start. Short natural woody resonance dies away. Dry isolated close Foley. No opening, creak, voices, footsteps or music.",
+            "duration_seconds": 0.6,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-14T05:21:06.747Z",
+          "bytes": 10492,
+          "sha256": "966225c305fae0a3c2d200aac193b82821d19927f42b40b351972b4e49581cf0",
+          "credits": 6
+        },
+        {
+          "variation": 2,
+          "file": "entrances/door-close-02.mp3",
+          "request": {
+            "text": "One solid wooden hotel door shuts firmly, the instant hollow wooden THUNK of the door hitting its frame and a crisp little latch clack at the very start. Short natural woody resonance dies away. Dry isolated close Foley. No opening, creak, voices, footsteps or music.",
+            "duration_seconds": 0.6,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-14T05:21:07.436Z",
+          "bytes": 10492,
+          "sha256": "491f33b37716b87b0c85fc107c85812544320fc2c7d9149830be2c2512712db0",
+          "credits": 6
+        },
+        {
+          "variation": 3,
+          "file": "entrances/door-close-03.mp3",
+          "request": {
+            "text": "One solid wooden hotel door shuts firmly, the instant hollow wooden THUNK of the door hitting its frame and a crisp little latch clack at the very start. Short natural woody resonance dies away. Dry isolated close Foley. No opening, creak, voices, footsteps or music.",
+            "duration_seconds": 0.6,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-14T05:21:07.947Z",
+          "bytes": 10492,
+          "sha256": "f8165f62a0de85579469ace5a6f955899cddf4930cb65a97294a7314446194da",
+          "credits": 6
+        }
+      ]
+    },
+    "gate": {
+      "category": "entrances",
+      "duration_seconds": 0.85,
+      "prompt": "A loose steel security gate is grabbed and shaken hard once. Immediate loud metallic KLANG, a rapid uneven rattle of heavy iron bars clattering against the metal frame, then a short ringing decay. Close realistic dry isolated game Foley, no squeaking hinge, voices, music or background.",
+      "assets": [
+        {
+          "variation": 1,
+          "file": "entrances/gate-01.mp3",
+          "request": {
+            "text": "A loose steel security gate is grabbed and shaken hard once. Immediate loud metallic KLANG, a rapid uneven rattle of heavy iron bars clattering against the metal frame, then a short ringing decay. Close realistic dry isolated game Foley, no squeaking hinge, voices, music or background.",
+            "duration_seconds": 0.85,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-14T05:21:08.479Z",
+          "bytes": 14671,
+          "sha256": "56a11035a031fa7d43233adbfe25cdca69155339ac240c740cdcc42846857210",
+          "credits": 8
+        },
+        {
+          "variation": 2,
+          "file": "entrances/gate-02.mp3",
+          "request": {
+            "text": "A loose steel security gate is grabbed and shaken hard once. Immediate loud metallic KLANG, a rapid uneven rattle of heavy iron bars clattering against the metal frame, then a short ringing decay. Close realistic dry isolated game Foley, no squeaking hinge, voices, music or background.",
+            "duration_seconds": 0.85,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-14T05:21:09.281Z",
+          "bytes": 14671,
+          "sha256": "aace20766bb4739da5b5fbb076aa6156ed5b49f2fd546bae68d21799ab12e783",
+          "credits": 8
+        },
+        {
+          "variation": 3,
+          "file": "entrances/gate-03.mp3",
+          "request": {
+            "text": "A loose steel security gate is grabbed and shaken hard once. Immediate loud metallic KLANG, a rapid uneven rattle of heavy iron bars clattering against the metal frame, then a short ringing decay. Close realistic dry isolated game Foley, no squeaking hinge, voices, music or background.",
+            "duration_seconds": 0.85,
+            "model_id": "eleven_text_to_sound_v3",
+            "prompt_influence": 0.42
+          },
+          "generatedAt": "2026-12-14T05:21:11.172Z",
+          "bytes": 14671,
+          "sha256": "1234870a56755e6a82b37b90b90e04807c9297601e29aa1b7467b9db35cd0d12",
+          "credits": 8
+        }
+      ]
     }
   }
 }

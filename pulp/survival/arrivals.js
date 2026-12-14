@@ -27,8 +27,11 @@ const gates = [-9.35,-5.74,-.35,1.7,4.5,6.2,8.52].map(x=>({
 // two gate climbers and one roof drop. A full doorway never stalls a wave.
 const pattern = ['pair','follow','room','room','gate','door','roof','room','door','gate','room','door']
 const floors = [0,0,1,0,0,1,0,0,1,1,1,0]
-export function arrivals({ actors, player, ally, run, nav, doors }) {
-  const states = [...doors].map(([room,turn])=>({room,turn,open:0,target:0}))
+export function arrivals({ actors, player, ally, run, nav, doors, sound }) {
+  const states = [...doors].map(([room,turn])=>{
+    const {x,y,door}=rooms.find(r=>r.number===room)
+    return {room,turn,open:0,target:0,at:new V(x,y+1.05,door)}
+  })
   const probe = new V()
   let pair
   function begin() {
@@ -76,6 +79,10 @@ export function arrivals({ actors, player, ally, run, nav, doors }) {
       d.turn(0)
     }
   }
+  function cue(kind,at) {
+    sound(kind,at)
+    run.team?.sendArrival(kind,at)
+  }
   function update(dt,authority) {
     for(const d of states) {
       if (authority) {
@@ -84,8 +91,21 @@ export function arrivals({ actors, player, ally, run, nav, doors }) {
         d.target=+actors.some(a=>a.hp && a.entry?.room===d.room && (a.delay<.25 || d.open>0))
       }
       if (d.open===d.target) continue
+      const shut=d.open===0
       d.open+=MathUtils.clamp(d.target-d.open,-dt/.625,dt/.5)
       d.turn(d.open)
+      if (authority && shut && d.open>0) cue('door-open',d.at)
+      if (authority && !shut && d.open===0) cue('door-close',d.at)
+    }
+    if (!authority) return
+    for (const a of actors) {
+      const m=a.traversal
+      if (!a.hp || !a.entry || !m || m.sounded) continue
+      // First palm contact on the gate, first foot contact after a roof drop.
+      const gate=a.entry.kind==='gate'
+      if (m.time < (gate ? m.rise*.26 : m.rise+m.fall)) continue
+      m.sounded=true
+      cue(gate ? 'gate' : 'roof',gate ? m.edge : m.to)
     }
   }
   function frame() {
