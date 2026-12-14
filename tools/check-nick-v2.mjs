@@ -210,7 +210,11 @@ try {
       const hair = await samplePaint([[8,1601,113],[19,1600,109],[28,1597,105],
         ...[1593,1588,1583,1578,1573,1568].map(y=>[33,y,101])]
         .map(([x,y,z])=>[side*x-4,y,z]))
-      for (const [r] of hair) assert(r<134, 'Gap between mustache and beard: '+r)
+      // Ginger highlights at the lip are lighter than the vertical strips.
+      // Check contrast against bare skin just outside the mustache.
+      const [[skin]] = await samplePaint([[side*33-4,1608,99]])
+      for (const [i,[r]] of hair.entries())
+        assert(r < (i < 3 ? .8*skin : 134), 'Gap between mustache and beard: '+r)
     }
   }
   // The survivors share the thumb UVs. Check the wrist too, where

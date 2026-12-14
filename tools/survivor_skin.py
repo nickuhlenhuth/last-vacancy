@@ -89,6 +89,13 @@ def ramp(a,b,t):
     t = np.clip((t-a)/(b-a),0,1)
     return t*t*(3-2*t)
 
+# Both palettes take the same scalar brush values for hair, brows and beard.
+def ginger_blond(t):
+    return np.column_stack((.057+2.86*t, .024+1.62*t, .010+.79*t+.55*t*t))
+
+def auburn(t):
+    return np.column_stack((.035+2.21*t, .013+1.12*t, .007+.46*t+.40*t*t))
+
 def satchel(sample):
     """Trace the raised leather and both adjusters on Nick's right side."""
     x,y,z,arm = sample.T

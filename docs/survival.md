@@ -78,7 +78,7 @@ Your partner prioritizes nearby attackers and enemies closing in on you. They ca
 
 ![Zack firing in profile](art/teammate-zack.jpg)
 
-The four stamps reward three personal kills in four seconds, five headshots in a run, an unhurt wave and clearing wave five. The best wave and stamps persist across runs. Cash, gear and upgrades reset. Solo Survival pairs one human with an AI partner. Zack has [his own voice](art/zack-voice.mp3) and [84 lines](zack-lines.md). Nick and Zack have [20 conversations](team-lines.md) during fights, rescues and breaks. [Listen to five of them](art/nick-zack.mp3). Look for the [ginger-blond hair and striped teal jacket](nick.md#zack).
+The four stamps reward three personal kills in four seconds, five headshots in a run, an unhurt wave and clearing wave five. The best wave and stamps persist across runs. Cash, gear and upgrades reset. Solo Survival pairs one human with an AI partner. Zack has [his own voice](art/zack-voice.mp3) and [84 lines](zack-lines.md). Nick and Zack have [20 conversations](team-lines.md) during fights, rescues and breaks. [Listen to five of them](art/nick-zack.mp3). Look for the [auburn hair and striped teal jacket](nick.md#zack).
 
 ## Build and verify
 

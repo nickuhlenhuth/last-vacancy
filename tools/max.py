@@ -5,12 +5,12 @@ import numpy as np
 from math import sqrt
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from survivor_skin import open_copy, paint_skin, export, ramp, satchel, smooth
+from survivor_skin import open_copy, paint_skin, export, ramp, satchel, smooth, ginger_blond
 
 body, surface, node = open_copy('Max')
 mesh = body.data
 mesh.name = 'Max • letter jacket and chinstrap'
-mesh.materials[0].name = 'Max • cardinal wool, cream sleeves, auburn hair'
+mesh.materials[0].name = 'Max • cardinal wool, cream sleeves, ginger-blond hair'
 
 def mustache(x,y,z,feather):
     # The mouth is 4 mm off the rig centerline. Arch just under the nose,
@@ -103,11 +103,8 @@ def pigment(sample,base):
     if y.max()<1535:
         return np.clip(col,0,1)
 
-    # Zack's warm highlights in a deeper auburn. Keep the naturally darker
-    # roots, printed waves, brows and the soft transition at the temples.
+    # Keep the printed roots and soft transition at the temples.
     tone = .72*r+.28*g
-    def auburn(t):
-        return rgb(.035+2.21*t,.013+1.12*t,.007+.46*t+.40*t*t)
     locks = ramp(.265,.118,r-g)*ramp(.67,.43,r)
     temple = ramp(59,72,ax)*ramp(1621,1650,y)*ramp(64,34,z)
     nape = ramp(-16,-48,z)*ramp(1588,1620,y)
@@ -116,12 +113,12 @@ def pigment(sample,base):
     # Short, closely clipped grain replaces the long highlights on the quiff.
     grain = np.sin(1.3*x+.8*z+.4*y)*np.cos(1.12*y-.95*z)
     crop = ramp(1680,1724,y)
-    value = (.032+.49*tone)*(1-.43*crop) + crop*(.058+.025*grain)
-    ink(hair,auburn(value))
+    value = (.032+.49*tone)*(1-.14*crop) + crop*(.048+.028*grain)
+    ink(hair,ginger_blond(value))
     u = abs(x+5)
     arch = np.where(x>0,1669.5,1667.8)+.14*(u-17)
     brow = ramp(9,17,u)*ramp(60,52,u)*ramp(6,2,abs(y-arch))*ramp(58,76,z)
-    ink(brow*ramp(.44,.17,r),auburn(.075+.5*tone))
+    ink(brow*ramp(.44,.17,r),ginger_blond(.075+.5*tone))
     # Deep hazel, retaining the ink rim and the glint on both shared irises.
     dx = u-32.1
     dy = np.where(x>0,y-1662.6,(y-1661.07)/.95)
@@ -156,13 +153,13 @@ def pigment(sample,base):
     band = ramp(-1.5,1.5,edge)*ramp(1540,1546,y)*ramp(10,21,z)
     band *= ramp(16,33,z + .48*ax-14)
     whiskers = .023+.56*tone+.018*np.sin(1.31*y+.44*x+.6*z)
-    ink(band,auburn(whiskers*.73))
+    ink(band,ginger_blond(whiskers*.79))
     # Brush outwards over the upper lip, turning down beside the mouth.
     # Match the chinstrap at the join without carrying stubble onto the cheeks.
     sweep = abs(x+4)+.63*(y-1601)*ramp(34,16,abs(x+4))
     grain = .018*np.sin(1.54*sweep+.3*y)+.011*np.cos(2.37*sweep-.2*y)
-    hair = .052+.155*tone+grain+.022*ramp(1595,1604,y)
-    ink(mustache(x,y,z,1.7)*(1-band),auburn(hair))
+    hair = .068+.165*tone+grain+.038*ramp(1595,1604,y)
+    ink(mustache(x,y,z,1.7)*(1-band),ginger_blond(hair))
     return np.clip(col,0,1)
 
 paint_skin(body,surface,node,pigment)

@@ -16,7 +16,7 @@ Choose **Enter the lot**. Press **G** to freeze and [look at Nick in the courtya
 
 ![Zack in profile, at rest, from behind and running](art/zack.jpg)
 
-Zack shares Nick’s facial features, satchel and 65-joint skeleton. [Zayhawk voices Zack](zack-lines.md). He has Nick’s short waves in ginger blond, with darker roots and a matching beard and brows. The [gray irises](art/zack-eyes.jpg) share the corrected eye UVs. His striped teal racing jacket and navy jeans distinguish him from Nick across the lot. A winged lightning patch on the back repeats on the chest so teammates can recognize the outfit from either side.
+Zack shares Nick’s facial features, satchel and 65-joint skeleton. [Zayhawk voices Zack](zack-lines.md). Zack has auburn waves with golden highlights. His beard and brows pick up a subtler shade of gold. [Max](max.md) has a ginger-blond close crop. The [gray irises](art/zack-eyes.jpg) share the corrected eye UVs. His striped teal racing jacket and navy jeans distinguish him from Nick across the lot. A winged lightning patch on the back repeats on the chest so teammates can recognize the outfit from either side.
 
 The [front strap](art/zack-strap-front.jpg), [rear strap](art/zack-strap-back.jpg), buckles and pouch retain Nick’s leather finish. The script traces their edges in the rest pose and restores the original texels after applying all the jacket graphics. The study test samples the exported strap color at both shoulder panels, the top of the shoulder and the back emblem.
 

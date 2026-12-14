@@ -4,7 +4,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from survivor_skin import open_copy, paint_skin, export, ramp, satchel, smooth
+from survivor_skin import open_copy, paint_skin, export, ramp, satchel, smooth, auburn, ginger_blond
 
 body, surface, node = open_copy('Zack')
 mesh = body.data
@@ -84,19 +84,26 @@ def pigment(sample,base):
         ink(zone & (upper|lower), cream)
     badge(6,1234,89,(z<-55)&~sleeve)
     badge(120,1302,31,(z>29)&~sleeve)
-    # Work in the bind pose so the ginger-blond locks and whiskers follow
+    # Work in the bind pose so the auburn locks and whiskers follow
     # the original ink. Keep dark roots, warm tips and a deeper beard.
     if y.max()>1535:
         tone = .72*r + .28*g
-        def blonde(t):
-            return rgb(.057+2.86*t, .024+1.62*t, .010+.79*t+.55*t*t)
+        def honey(t, strength):
+            # Warm the highlights on the waves and keep the roots auburn.
+            warm = auburn(t)
+            tips = ginger_blond(t)*[1.,1.16,1.08]
+            amount = strength*ramp(.045,.29,t)
+            return warm + amount[:,None]*(tips-warm)
         locks = ramp(.265,.118,r-g)*ramp(.67,.43,r)
         crown = ramp(1701,1718,y)
         temple = ramp(59,72,ax)*ramp(1621,1650,y)*ramp(64,34,z)
         nape = ramp(-16,-48,z)*ramp(1588,1620,y)
         hair = np.maximum(crown,np.maximum(temple,nape))
         hair *= np.maximum(locks,ramp(1725,1736,y))
-        ink(hair, blonde(tone*(.63+.42*ramp(1674,1754,y))))
+        # Soften the strongest highlights to preserve the ink on each wave.
+        value = tone*(.63+.42*ramp(1674,1754,y))
+        value *= 1-.24*ramp(.13,.46,value)
+        ink(hair, honey(value,.55))
         # Trace the beard from the sideburn to the tip of the chin.
         cheek = 1595 + .010*(x+4)**2
         jaw = ramp(1538,1549,y)*ramp(16,39,z)*ramp(cheek+10,cheek-2,y)
@@ -106,12 +113,12 @@ def pigment(sample,base):
         # Slightly denser roots below the mouth. Keep the warm tips
         # and fade back to the original colour along the moustache.
         fullness = ramp(1602,1574,y)
-        ink((.89+.06*fullness)*beard, blonde(tone*(.65-.085*fullness)))
+        ink((.89+.06*fullness)*beard, honey(tone*(.49-.025*fullness),.24))
         # Follow the asymmetry of the original brows and avoid the lashes.
         u = abs(x+5)
         arch = np.where(x>0,1669.5,1667.8)+.14*(u-17)
         brow = ramp(9,17,u)*ramp(60,52,u)*ramp(6,2,abs(y-arch))*ramp(58,76,z)
-        ink(brow*ramp(.44,.17,r), blonde(.071+.52*tone))
+        ink(brow*ramp(.44,.17,r), honey(.071+.52*tone,.28))
         # The left socket shares the right iris UVs. Reconstruct both in
         # the same frame, preserving the upper lid and a dark pupil.
         dx = u-32.1
